@@ -2,12 +2,12 @@
 
 # Esoteric Tarot 3D
 
-**The First 78/78 Image-Verified 3D Tarot Dataset, Deterministic Golden Dawn Engine, Zero-Dependency MCP Server & Anti-Sycophancy AI Agent Skill**
+**AI That Actually *Sees* the Cards — Visual-Storytelling 1909 Rider–Waite Dataset (Full 78-Card Deck), Golden Dawn Sightline Engine, Zero-Dependency MCP Server & Anti-Sycophancy Skill**
 
 [English](README.md) · [简体中文](README_ZH.md) · [Interactive Live Demo](https://gloriaowowo.github.io/esoteric-tarot-3d/) · [Hugging Face Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![RWS 1909 Verified: 78/78](https://img.shields.io/badge/RWS%201909%20Verified-78%2F78-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
+[![Full Deck: 78 Cards](https://img.shields.io/badge/1909%20RWS%20Full%20Deck-78%20Cards-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-esoteric--tarot--3d-yellow.svg)](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 [![MCP Server](https://img.shields.io/badge/MCP-Zero--Dep%20Stdio%20JSON--RPC%202.0-purple.svg)](scripts/mcp_server.py)
 [![Python Stdlib Only](https://img.shields.io/badge/Python%20Deps-Zero%20(Stdlib%20Only)-orange.svg)](scripts/tarot_engine.py)

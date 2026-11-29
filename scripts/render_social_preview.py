@@ -190,11 +190,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
 
   .subtitle {
-    font-size: 18px;
+    font-size: 17.5px;
     line-height: 1.55;
     font-weight: 300;
-    color: rgba(224, 227, 238, 0.78);
-    max-width: 440px;
+    color: rgba(224, 227, 238, 0.8);
+    max-width: 472px;
     margin-bottom: 40px;
   }
 
@@ -272,15 +272,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
         <!-- Left card rushes left -->
         <path d="M 162 72 Q 112 52 60 66" stroke="#e8837c" stroke-width="1.9" marker-end="url(#arr-coral)" />
-        <text x="114" y="42" text-anchor="middle" fill="#e8837c" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">RUSHES LEFT</text>
+        <text x="114" y="42" text-anchor="middle" fill="#e8837c" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">RUSHES AWAY</text>
 
         <!-- Center card looks down-left, turning back on right -->
         <path d="M 354 64 Q 312 46 270 66" stroke="#8ad8ea" stroke-width="1.9" marker-end="url(#arr-cyan)" />
-        <text x="315" y="34" text-anchor="middle" fill="#8ad8ea" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">BLIND TO RIGHT</text>
+        <text x="315" y="34" text-anchor="middle" fill="#8ad8ea" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">STUCK IN LOSS</text>
 
         <!-- Right card shines lantern arc leftward toward Center's back -->
         <path d="M 526 70 Q 464 40 406 60" stroke="#e8c87e" stroke-width="2.1" marker-end="url(#arr-gold)" />
-        <text x="480" y="38" text-anchor="middle" fill="#e8c87e" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">★ LIGHTS BLINDSPOT</text>
+        <text x="478" y="38" text-anchor="middle" fill="#e8c87e" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">★ LIGHTS THE WAY OUT</text>
       </svg>
 
       <div class="cards-row">
@@ -310,26 +310,24 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
-      <div class="dignity-foot">
-        Golden Dawn Dignity: <strong>+1 Dignified</strong>
-        <span>·</span>
-        Deterministic Visual Sightlines
+      <div class="dignity-foot" style="font-family:'Baskerville','Georgia',serif;font-style:italic;font-size:13.5px;color:#ead7a8;letter-spacing:0.2px;width:576px;">
+        “He stares at what’s spilled—blind to the lantern lighting the bridge behind him.”
       </div>
     </div>
 
     <!-- RIGHT: Luxury minimal editorial typography -->
     <div class="editorial">
-      <div class="eyebrow">Open-Source Dataset · MCP · Agent Skill</div>
+      <div class="eyebrow">Tarot Dataset · MCP Server · Agent Skill</div>
       <div class="title">Esoteric<br/><span class="accent">Tarot 3D</span></div>
       <div class="subtitle">
-        Image-verified 1909 Rider–Waite visual geometry,<br/>
-        Golden Dawn dignities &amp; anti-sycophancy engine.
+        AI that actually <em style="color:#f3dc9f;font-style:normal;font-weight:400;">sees</em> the cards—reading sightlines,<br/>
+        hidden symbols &amp; Golden Dawn as one living story.
       </div>
 
       <div class="stats">
         <div class="stat">
-          <div class="num">78/78</div>
-          <div class="lbl">Verified Scans</div>
+          <div class="num">78</div>
+          <div class="lbl">Full Deck</div>
         </div>
         <div class="stat-div"></div>
         <div class="stat">
