@@ -86,23 +86,23 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     gap: 24px;
-    margin-top: 68px;
+    margin-top: 52px;
     position: relative;
     z-index: 2;
   }
 
   .tarot-card {
     position: relative;
-    width: 174px;
+    width: 170px;
     border-radius: 10px;
-    padding: 5px;
+    padding: 4px;
     background: linear-gradient(160deg, rgba(232, 200, 128, 0.72), rgba(118, 95, 48, 0.35));
     box-shadow:
       0 26px 52px rgba(0, 0, 0, 0.68),
       0 6px 16px rgba(0, 0, 0, 0.45);
   }
   .tarot-card.center {
-    transform: translateY(-10px) scale(1.03);
+    transform: translateY(-8px) scale(1.03);
     background: linear-gradient(160deg, rgba(242, 214, 146, 0.92), rgba(148, 118, 58, 0.45));
     box-shadow:
       0 32px 64px rgba(0, 0, 0, 0.78),
@@ -111,49 +111,64 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .tarot-card img {
     display: block;
     width: 100%;
-    height: 292px;
+    height: 278px;
     object-fit: cover;
     border-radius: 6px;
+  }
+
+  .lantern-glow {
+    position: absolute;
+    top: 104px;
+    left: 416px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(245, 214, 120, 0.34) 0%, rgba(245, 214, 120, 0.08) 48%, transparent 74%);
+    pointer-events: none;
+    z-index: 4;
   }
 
   .card-captions {
     display: flex;
     justify-content: center;
     gap: 24px;
-    margin-top: 18px;
+    margin-top: 14px;
     width: 100%;
   }
   .cap {
-    width: 174px;
+    width: 170px;
     text-align: center;
   }
   .cap .name {
     font-family: "Baskerville", "Georgia", serif;
-    font-size: 15px;
+    font-size: 14.5px;
     letter-spacing: 0.3px;
     color: #efe7d4;
   }
   .cap .meta {
-    margin-top: 3px;
-    font-size: 11px;
+    margin-top: 2px;
+    font-size: 10.5px;
     letter-spacing: 0.9px;
     text-transform: uppercase;
-    color: rgba(186, 193, 212, 0.68);
+    color: rgba(186, 193, 212, 0.65);
   }
 
-  .dignity-foot {
-    margin-top: 22px;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    color: rgba(218, 188, 122, 0.86);
-    border-top: 1px solid rgba(218, 188, 122, 0.18);
-    padding-top: 12px;
-    width: 540px;
+  .story-quote {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(218, 188, 122, 0.22);
+    width: 576px;
     text-align: center;
+    font-family: "Baskerville", "Georgia", serif;
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.48;
+    color: #f3e4bc;
+    letter-spacing: 0.15px;
   }
-  .dignity-foot span {
-    color: rgba(244, 239, 228, 0.65);
-    margin: 0 8px;
+  .story-quote em {
+    font-style: italic;
+    color: #e8c87e;
   }
 
   /* RIGHT EDITORIAL COPY */
@@ -271,17 +286,19 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </defs>
 
         <!-- Left card rushes left -->
-        <path d="M 162 72 Q 112 52 60 66" stroke="#e8837c" stroke-width="1.9" marker-end="url(#arr-coral)" />
-        <text x="114" y="42" text-anchor="middle" fill="#e8837c" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">RUSHES AWAY</text>
+        <path d="M 164 62 Q 114 44 64 56" stroke="#e8837c" stroke-width="2" marker-end="url(#arr-coral)" />
+        <text x="116" y="34" text-anchor="middle" fill="#e8837c" font-size="11.5" font-weight="600" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">01 · RUSHES AWAY</text>
 
         <!-- Center card looks down-left, turning back on right -->
-        <path d="M 354 64 Q 312 46 270 66" stroke="#8ad8ea" stroke-width="1.9" marker-end="url(#arr-cyan)" />
-        <text x="315" y="34" text-anchor="middle" fill="#8ad8ea" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">STUCK IN LOSS</text>
+        <path d="M 352 54 Q 312 38 272 56" stroke="#8ad8ea" stroke-width="2" marker-end="url(#arr-cyan)" />
+        <text x="315" y="26" text-anchor="middle" fill="#8ad8ea" font-size="11.5" font-weight="600" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">02 · STUCK IN LOSS</text>
 
         <!-- Right card shines lantern arc leftward toward Center's back -->
-        <path d="M 526 70 Q 464 40 406 60" stroke="#e8c87e" stroke-width="2.1" marker-end="url(#arr-gold)" />
-        <text x="478" y="38" text-anchor="middle" fill="#e8c87e" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">★ LIGHTS THE WAY OUT</text>
+        <path d="M 524 60 Q 464 32 408 50" stroke="#f0d186" stroke-width="2.2" marker-end="url(#arr-gold)" />
+        <text x="484" y="30" text-anchor="middle" fill="#f0d186" font-size="11.5" font-weight="600" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">03 · ★ LIGHTS THE WAY</text>
       </svg>
+
+      <div class="lantern-glow"></div>
 
       <div class="cards-row">
         <div class="tarot-card">
@@ -310,8 +327,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
-      <div class="dignity-foot" style="font-family:'Baskerville','Georgia',serif;font-style:italic;font-size:13.5px;color:#ead7a8;letter-spacing:0.2px;width:576px;">
-        “He stares at what’s spilled—blind to the lantern lighting the bridge behind him.”
+      <div class="story-quote">
+        “One rushes away, one mourns what spilled—<br/>
+        <em>blind to the lantern lighting the bridge behind him.</em>”
       </div>
     </div>
 
