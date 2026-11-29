@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "esoteric-tarot-3d-pilot-5",
+  "generated_at": "2026-11-29",
+  "provenance": {
+    "primary_texts": [
+      "A.E. Waite, The Pictorial Key to the Tarot (1910, Public Domain)",
+      "Hermetic Order of the Golden Dawn, Book T (Public Domain)",
+      "Aleister Crowley, Liber 777 (1909, via adamblvck/open_777, MIT)",
+      "Tarotoo RWS Golden Dawn correspondences (MIT)"
+    ],
+    "image_source": "1909 Rider-Waite-Smith scans via metabismuth/tarot-json (MIT / US Public Domain)",
+    "license": "MIT"
+  },
+  "cards": [
+    {
+      "identity": {
+        "id": "major_00",
+        "number": 0,
+        "name_en": "The Fool",
+        "name_zh": "愚者",
+        "arcana": "major",
+        "suit": null,
+        "rank": "major",
+        "rws_image_file": "m00.jpg"
+      },
+      "dim1_esoteric": {
+        "book_t_title_en": "The Spirit of Aether",
+        "book_t_title_zh": "以太之灵",
+        "element_primary": "Air",
+        "court_dual_element": null,
+        "astrology": {
+          "attribution_type": "element_mother_letter",
+          "planet": "Uranus (modern overlay; classical Golden Dawn attributes pure Air)",
+          "zodiac": null,
+          "decan_number": null,
+          "zodiac_degrees": null,
+          "astrological_essence_zh": "金色黎明原典归属纯风元素（三大母字母之一 Aleph），代表尚未落入具体形式的原始气息与潜能；现代占星常叠加天王星的突变与破格特质。"
+        },
+        "kabbalah": {
+          "tree_node_type": "path",
+          "sephirah_number": null,
+          "sephirah_name": null,
+          "sephirah_zh": null,
+          "path_number": 11,
+          "path_connects": ["1_Kether", "2_Chokmah"],
+          "hebrew_letter": "א",
+          "hebrew_letter_name": "Aleph",
+          "hebrew_letter_meaning": "Ox (牛 / 生命吐息)",
+          "pillar": "Bridge_Mercy_Mildness",
+          "four_worlds": "Atziluth",
+          "king_scale_color": "Bright pale yellow"
+        },
+        "eastern_resonance": {
+          "wuxing_affinity": "风木初发 / 混元未判之气（非严格等同，仅作象征参照）",
+          "iching_hexagram_resonance": [
+            {
+              "number": 4,
+              "name_zh": "山水蒙",
+              "rationale_zh": "童蒙未凿、带着纯真与无知踏入世界，既藏生机也需防失足。"
+            },
+            {
+              "number": 25,
+              "name_zh": "天雷无妄",
+              "rationale_zh": "不带预设机心、顺应本真冲动而行，但若盲动则成“无妄之灾”。"
+            }
+          ]
+        }
+      },
+      "dim2_visual_clairvoyant": {
+        "source_deck": "RWS_1909_Pamela_Colman_Smith",
+        "verified_by_image_inspection": true,
+        "spatial_geometry": {
+          "figure_count": 1,
+          "primary_gaze_direction": "up_left",
+          "body_facing": "left",
+          "motion_vector": "toward_left",
+          "spatial_openness": "cliff_threshold",
+          "interpersonal_dynamic": "solitary_with_animal",
+          "horizon_or_exit_cue_zh": "脚下即是向左坠落的悬崖边缘，人物未低头看路，反而仰首望向左上方天空；背对右上方太阳。"
+        },
+        "color_and_atmosphere": {
+          "dominant_colors": ["bright_yellow", "white", "red_orange", "black", "ice_blue"],
+          "sky_weather": "solid_bright_yellow_clear",
+          "light_source": "white_sun_top_right",
+          "temperature": "warm",
+          "sensory_tone_zh": "高饱和明亮黄底带来极度轻盈、敞开、近乎失重的清晨感，但脚下陡峭悬崖与仰头视线制造出强烈的“零防备临界张力”。",
+          "sensory_tone_en": "Luminous, weightless morning openness paired with zero-guard precipice tension."
+        },
+        "iconography": [
+          {
+            "object_en": "Precipice / Cliff Edge",
+            "object_zh": "悬崖边缘",
+            "position_in_frame": "bottom_left",
+            "visual_detail": "棕黄色嶙峋岩崖在画面左侧突然中断，青年右脚已抬起迈向空处。",
+            "symbolic_meaning_zh": "未知的跃迁临界点：既代表信任直觉跨出舒适区，也提示对现实风险的盲区。"
+          },
+          {
+            "object_en": "White Rose",
+            "object_zh": "白玫瑰",
+            "position_in_frame": "mid_right_hand",
+            "visual_detail": "人物左手轻捏一朵盛开的白玫瑰，姿态松弛无防备。",
+            "symbolic_meaning_zh": "纯净意愿、尚未被世俗算计污染的初心与低欲望状态。"
+          },
+          {
+            "object_en": "Small White Dog",
+            "object_zh": "跃起的白犬",
+            "position_in_frame": "bottom_right",
+            "visual_detail": "一只白色小狗在青年脚后跃起吠叫，目光仰望青年。",
+            "symbolic_meaning_zh": "本能直觉的守护或最后一声现实警示——取决于相邻牌决定它是“同行伙伴”还是“劝阻信号”。"
+          },
+          {
+            "object_en": "Wand & Patterned Satchel",
+            "object_zh": "黑杖与花纹小包袱",
+            "position_in_frame": "top_right_shoulder",
+            "visual_detail": "细长黑杖斜扛在右肩，末端挂着极小的绣花行囊，几乎没有任何沉重行李。",
+            "symbolic_meaning_zh": "轻装上阵、尚未被过往经验包袱拖累，也暗示准备不足或携带的资源有限。"
+          },
+          {
+            "object_en": "White Rising Sun",
+            "object_zh": "右上角白日",
+            "position_in_frame": "top_right",
+            "visual_detail": "纯白色太阳在人物脑后右上方放射黑色射线。",
+            "symbolic_meaning_zh": "更高层的本源意识在背后照耀，但人物背对着它前行，尚不自知自己从何而来。"
+          }
+        ],
+        "clairvoyant_hooks_zh": [
+          "注意他不是往右走，而是向左迈向悬崖——在传统排阵中，若左侧紧邻危险/终结牌，他的‘仰头不看路’就是最致命的盲区。",
+          "行囊小到几乎装不下任何现实保障，说明这件事靠的不是存量资源，而是轻装重启的勇气。",
+          "白狗在脚后跃起：若问卜者正纠结要不要孤注一掷，留意身边那个看起来渺小但一直在提醒你的本能或熟人。"
+        ],
+        "waite_1910_desc_excerpt": "With light step, as if earth and its trammels had little power to restrain him, a young man in gorgeous vestments pauses at the brink of a precipice among the great heights of the world; he surveys the blue distance before him—its expanse of sky rather than the prospect below."
+      },
+      "dim3_interpretation": {
+        "core_archetype_zh": "未受污染的跃迁与盲目边界",
+        "core_archetype_en": "Unburdened Leap & Blind Threshold",
+        "upright_core_zh": "一段尚未被既有剧本定义的全新起点，核心能量是轻装、开放、愿意在没有 100% 确定性时迈出第一步。",
+        "upright_shadow_warning_zh": "正位愚者并非纯吉牌：它的盲区在于‘仰头看天却不看脚下悬崖’，容易低估现实代价、缺乏落地预案，或把逃避责任包装成‘随心出发’。",
+        "reversed_5d_matrix": {
+          "blocked": "极想重启或跳出旧框架，但被恐惧、顾虑或他人眼光死死按在悬崖边不敢迈步。",
+          "internalized": "外表维持稳妥人设，内心却已对现状产生强烈的出走冲动与荒诞感。",
+          "excessive": "鲁莽、轻率、毫无风险评估的冲动豪赌，听不进任何劝阻。",
+          "delayed": "新机会的窗口尚未真正打开，现在贸然辞职/表白/下注时机过早。",
+          "shadow_or_release": "从天真幻想中被拉回现实，被迫正视自己一直在回避的基础功课。"
+        },
+        "domain_slices": {
+          "love_relationship": "一段打破常规、新鲜轻松的暧昧或开端；但也警示一方可能只享受当下的无拘束，尚未准备好承担长期承诺。",
+          "career_decision": "跨界试水、从零起步或跳出既有赛道的好信号；但务必检查现金流与底线预案，别靠一腔浪漫裸奔。",
+          "inner_psyche": "允许自己以‘初学者心态’放下旧标签，承认‘我不知道答案’反而能打开新视野。"
+        },
+        "anti_cliche_rules_zh": [
+          "禁止只说‘大胆去追梦，宇宙会接住你’——必须同时点出画面里的悬崖风险与现实准备度。",
+          "禁止在缺乏上下文时把愚者简化成‘傻/天真’的贬义词，需先看邻牌尊贵度判断是‘自由突破’还是‘盲目失足’。"
+        ],
+        "cross_card_hooks_zh": [
+          "愚者面朝左迈步：若左侧紧邻高塔、宝剑十等冲击牌，说明正一头撞向看不见的坑；若左侧紧邻星星、太阳等开放牌，则是轻装奔向开阔局。",
+          "作为纯风元素，遇土元素牌（星币）受克（风土相克），容易出现‘想法很自由但现实条件卡死’的拉扯。"
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "major_09",
+        "number": 9,
+        "name_en": "The Hermit",
+        "name_zh": "隐士",
+        "arcana": "major",
+        "suit": null,
+        "rank": "major",
+        "rws_image_file": "m09.jpg"
+      },
+      "dim1_esoteric": {
+        "book_t_title_en": "The Magus of the Voice of Power; The Prophet of the Eternal",
+        "book_t_title_zh": "力量之声的魔法师 / 永恒先知",
+        "element_primary": "Earth",
+        "court_dual_element": null,
+        "astrology": {
+          "attribution_type": "zodiac",
+          "planet": "Mercury (ruler of Virgo)",
+          "zodiac": "Virgo",
+          "decan_number": null,
+          "zodiac_degrees": null,
+          "astrological_essence_zh": "归属处女座（变动土元素，水星守护）：不是冷漠逃世，而是精密审视、筛选杂质、用务实洞察把经验沉淀成可指引他人的微光。"
+        },
+        "kabbalah": {
+          "tree_node_type": "path",
+          "sephirah_number": null,
+          "sephirah_name": null,
+          "sephirah_zh": null,
+          "path_number": 20,
+          "path_connects": ["4_Chesed", "6_Tiphareth"],
+          "hebrew_letter": "י",
+          "hebrew_letter_name": "Yod",
+          "hebrew_letter_meaning": "Hand (手 / 创世之种点)",
+          "pillar": "Bridge_Mercy_Mildness",
+          "four_worlds": "Yetzirah",
+          "king_scale_color": "Yellowish green"
+        },
+        "eastern_resonance": {
+          "wuxing_affinity": "艮土止静 / 退藏于密（非严格等同，仅作象征参照）",
+          "iching_hexagram_resonance": [
+            {
+              "number": 52,
+              "name_zh": "艮为山",
+              "rationale_zh": "立于雪山之巅、止其所当止，通过主动暂停与静观看清局势。"
+            },
+            {
+              "number": 33,
+              "name_zh": "天山遁",
+              "rationale_zh": "非失败式逃避，而是看清时势后的策略性抽离与保全内在清醒。"
+            }
+          ]
+        }
+      },
+      "dim2_visual_clairvoyant": {
+        "source_deck": "RWS_1909_Pamela_Colman_Smith",
+        "verified_by_image_inspection": true,
+        "spatial_geometry": {
+          "figure_count": 1,
+          "primary_gaze_direction": "down_left",
+          "body_facing": "left",
+          "motion_vector": "static_grounded",
+          "spatial_openness": "high_summit",
+          "interpersonal_dynamic": "solitary",
+          "horizon_or_exit_cue_zh": "立于画面底部覆盖白雪的山巅，身体朝左、低头凝视左上方高举的提灯，灯光照亮其左侧区域。"
+        },
+        "color_and_atmosphere": {
+          "dominant_colors": ["slate_blue_grey", "ash_grey", "gold_yellow", "snow_white"],
+          "sky_weather": "solid_muted_slate_grey_still",
+          "light_source": "six_pointed_star_in_lantern",
+          "temperature": "cold",
+          "sensory_tone_zh": "清冷、静谧、万籁俱寂的高海拔空气；整张牌几乎全为灰蓝冷色调，唯独星灯与手杖发出克制而坚定的金黄微光。",
+          "sensory_tone_en": "Cold alpine stillness in muted grey-blue, punctuated solely by the golden star-lantern and staff."
+        },
+        "iconography": [
+          {
+            "object_en": "Lantern with Six-Pointed Star",
+            "object_zh": "内含六芒星的提灯",
+            "position_in_frame": "upper_left",
+            "visual_detail": "右手高举黑色提灯，灯内发光体并非普通蜡烛，而是清晰的金色六芒星（所罗门之印）。",
+            "symbolic_meaning_zh": "智慧与经验的定向微光：它只能照亮脚前一小步，而不是整条终点路；六芒星象征上下相应、理性与直觉的整合。"
+          },
+          {
+            "object_en": "Grey Hooded Cloak",
+            "object_zh": "灰色兜帽长袍",
+            "position_in_frame": "center",
+            "visual_detail": "厚重素雅的灰色斗篷遮住全身与头顶，毫无华丽装饰。",
+            "symbolic_meaning_zh": "主动屏蔽外界噪音与社交表演，进入低耗能、去伪存真的独处状态。"
+          },
+          {
+            "object_en": "Golden Staff",
+            "object_zh": "金色长杖",
+            "position_in_frame": "center_vertical",
+            "visual_detail": "左手紧握一根与身同高的金色长杖，垂直稳稳抵在雪峰上。",
+            "symbolic_meaning_zh": "多年沉淀的真实经验与自我支撑力——不是虚弱无助的孤独，而是站得住脚的独立。"
+          },
+          {
+            "object_en": "Snow-Capped Mountain Peak",
+            "object_zh": "白雪山巅",
+            "position_in_frame": "bottom",
+            "visual_detail": "脚下是起伏的白色雪峰轮廓，远离山谷人群。",
+            "symbolic_meaning_zh": "已经历攀登而抵达的清醒高度：看得更远、更客观，但也伴随高处不胜寒的距离感。"
+          }
+        ],
+        "clairvoyant_hooks_zh": [
+          "隐士的提灯举向画面左侧：如果这张牌落在排阵右侧，他的灯火正直接照向左边那张牌，是在‘替你照亮左边那个盲点或过往课题’。",
+          "他垂目看灯而非看远方——说明当下不需要焦虑三年后的终局，只需要看清眼前能落地的一小步。",
+          "Waite 原典特别指出：隐士站在高处亮灯不是为了藏私，而是暗示‘我所抵达的清醒处，你也能走上来’。"
+        ],
+        "waite_1910_desc_excerpt": "It is a star which shines in the lantern. I have said that this is a card of attainment, and to extend this conception the figure is seen holding up his beacon on an eminence... His beacon intimates that 'where I am, you also may be.'"
+      },
+      "dim3_interpretation": {
+        "core_archetype_zh": "主动抽离与定向微光",
+        "core_archetype_en": "Deliberate Solitude & Focused Illumination",
+        "upright_core_zh": "主动从喧嚣和催促中后撤一步，通过独立复盘、筛选事实或向真正有经验的前辈请教，找到属于自己的判断标准。",
+        "upright_shadow_warning_zh": "正位隐士也可能演变成过度挑剔（处女座阴影）、习惯性冷处理、用‘我需要冷静’回避必要沟通。",
+        "reversed_5d_matrix": {
+          "blocked": "明明极度需要独处和复盘，却被外界社交、杂事或焦虑裹挟，根本静不下来。",
+          "internalized": "陷入孤立、封闭与过度反刍，拒绝外界善意帮助，把独处变成了自我放逐。",
+          "excessive": "过度审慎、吹毛求疵、为了等一个‘完美答案’而无限拖延行动。",
+          "delayed": "一段漫长的蛰伏与沉淀期即将结束，是时候下山把思考转化为行动了。",
+          "shadow_or_release": "不愿面对真相而选择装糊涂，或抗拒听取资深人士给出的刺耳忠告。"
+        },
+        "domain_slices": {
+          "love_relationship": "双方或其中一方需要心理空间与诚实内省；关系节奏偏慢、偏理性克制，不适合强行逼问或情绪轰炸。",
+          "career_decision": "适合深耕专业、独立研究、复盘过往项目或找行业老手一对一请教，而非盲目跟风热点或广撒网社交。",
+          "inner_psyche": "停止从外界评价里找答案，把注意力收回到‘我真实验证过的经验是什么’。"
+        },
+        "anti_cliche_rules_zh": [
+          "禁止把隐士一律解读成‘孤独寂寞/单身运’——必须区分‘高质量主动独处’与‘逃避型孤立’。",
+          "禁止忽略灯里的六芒星与雪峰高度：隐士是有底气、有判断力的老练者，不是迷茫的新手。"
+        ],
+        "cross_card_hooks_zh": [
+          "隐士提灯朝左：当他出现在三牌阵最右侧时，视觉上就像一位提灯者正在回照中间牌的盲区或背后。",
+          "作为土元素牌，遇水元素（圣杯）得水土滋养（沉静疗愈、把情绪理顺）；遇风元素（宝剑）受风土相克（容易陷入想太多而停滞的内耗）。"
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "major_16",
+        "number": 16,
+        "name_en": "The Tower",
+        "name_zh": "高塔",
+        "arcana": "major",
+        "suit": null,
+        "rank": "major",
+        "rws_image_file": "m16.jpg"
+      },
+      "dim1_esoteric": {
+        "book_t_title_en": "The Lord of the Hosts of the Mighty",
+        "book_t_title_zh": "强者之军的主宰",
+        "element_primary": "Fire",
+        "court_dual_element": null,
+        "astrology": {
+          "attribution_type": "planet",
+          "planet": "Mars",
+          "zodiac": null,
+          "decan_number": null,
+          "zodiac_degrees": null,
+          "astrological_essence_zh": "归属火星（纯火元素）：毫无缓冲的突发爆破、切断腐朽结构与虚妄骄傲的雷霆之力。"
+        },
+        "kabbalah": {
+          "tree_node_type": "path",
+          "sephirah_number": null,
+          "sephirah_name": null,
+          "sephirah_zh": null,
+          "path_number": 27,
+          "path_connects": ["7_Netzach", "8_Hod"],
+          "hebrew_letter": "פ",
+          "hebrew_letter_name": "Peh",
+          "hebrew_letter_meaning": "Mouth (口 / 爆发之言)",
+          "pillar": "Bridge_Mercy_Severity",
+          "four_worlds": "Atziluth",
+          "king_scale_color": "Scarlet"
+        },
+        "eastern_resonance": {
+          "wuxing_affinity": "震雷烈火 / 破旧立新之震荡（非严格等同，仅作象征参照）",
+          "iching_hexagram_resonance": [
+            {
+              "number": 51,
+              "name_zh": "震为雷",
+              "rationale_zh": "“震惊百里”，突发巨变迫使人瞬间惊醒，虽惊惧但能打破僵死假象。"
+            },
+            {
+              "number": 23,
+              "name_zh": "山地剥",
+              "rationale_zh": "根基早已虚空的旧结构彻底剥落崩塌，无法再靠修修补补维持。"
+            }
+          ]
+        }
+      },
+      "dim2_visual_clairvoyant": {
+        "source_deck": "RWS_1909_Pamela_Colman_Smith",
+        "verified_by_image_inspection": true,
+        "spatial_geometry": {
+          "figure_count": 2,
+          "primary_gaze_direction": "mixed",
+          "body_facing": "falling",
+          "motion_vector": "downward_fall",
+          "spatial_openness": "storm_chaotic",
+          "interpersonal_dynamic": "shared_crisis",
+          "horizon_or_exit_cue_zh": "闪电自右上方劈落，将塔顶金冠击飞向左上方；两名人物头朝下分别向画面左右两侧坠落，毫无抓手。"
+        },
+        "color_and_atmosphere": {
+          "dominant_colors": ["pitch_black", "flame_yellow", "crimson_red", "stone_grey", "cold_blue"],
+          "sky_weather": "pitch_black_lightning_storm",
+          "light_source": "lightning_bolt_top_right",
+          "temperature": "high_contrast",
+          "sensory_tone_zh": "黑夜、骤雷、烈火与失重下坠构成极强感官冲击，没有一点温柔缓冲，是全副牌最具‘瞬间撕破假象’震慑力的画面。",
+          "sensory_tone_en": "Violent nocturnal shock: jagged lightning, fire, and headfirst freefall against pitch black."
+        },
+        "iconography": [
+          {
+            "object_en": "Lightning Bolt & Dislodged Crown",
+            "object_zh": "闪电与被劈飞的王冠",
+            "position_in_frame": "top_center_to_right",
+            "visual_detail": "锯齿状亮黄色闪电从右上方直击石塔顶端，把代表世俗权威与傲慢的金冠彻底掀飞。",
+            "symbolic_meaning_zh": "外力真相或突发事件精准击碎自以为稳固的控制欲、头衔与虚假前提。"
+          },
+          {
+            "object_en": "22 Golden Yods",
+            "object_zh": "22 滴金色火花（希伯来字母 Yod）",
+            "position_in_frame": "left_and_right_mid_air",
+            "visual_detail": "空中散落 22 滴金色火滴（右侧 10 滴、左侧 12 滴），精确呼应卡巴拉 22 条路径与希伯来字母。",
+            "symbolic_meaning_zh": "崩塌并非纯粹无意义的毁灭，其中散落着真实启示的火花——但必须先承受旧壳炸裂的剧痛。"
+          },
+          {
+            "object_en": "Two Falling Figures",
+            "object_zh": "两名头朝下坠落的人物",
+            "position_in_frame": "mid_left_and_mid_right",
+            "visual_detail": "左侧人物穿红袍蓝裤惊恐张口，右侧人物戴小王冠穿蓝袍同样头朝下坠落，双臂张开抓空。",
+            "symbolic_meaning_zh": "无论原有身份高低，当虚假共识或脆弱结构塌陷时，身处其中的人都无法靠硬撑幸免。"
+          },
+          {
+            "object_en": "Grey Stone Tower on Rocky Peak",
+            "object_zh": "孤峰上的灰色石塔",
+            "position_in_frame": "center_vertical",
+            "visual_detail": "高耸狭长、没有门户只有三个冒火黑窗的封闭石塔建在陡峭尖岩上。",
+            "symbolic_meaning_zh": "早就不接地气、缺乏透气与修正机制的僵化结构（Waite 称之为‘虚假之屋 House of Falsehood’）。"
+          }
+        ],
+        "clairvoyant_hooks_zh": [
+          "石塔本身建在极其狭窄尖锐的孤峰上、且没有底部门户——崩塌从来不是纯粹倒霉，而是这座‘塔’本身就建在脆弱前提上。",
+          "留意那 22 滴金色火花：崩塌发生的瞬间，往往也是某句憋了很久的真话（希伯来字母 Peh = 口）终于炸出来的时刻。",
+          "两个人一起头朝下掉下来：如果问的是关系或合作，说明原本维系双方体面的那层外壳已经保不住了。"
+        ],
+        "waite_1910_desc_excerpt": "I agree rather with Grand Orient that it is the ruin of the House of We, when evil has prevailed therein, and above all that it is the rending of a House of Doctrine. I understand the reference is, however, to a House of Falsehood."
+      },
+      "dim3_interpretation": {
+        "core_archetype_zh": "虚假结构的强制瓦解与真相爆破",
+        "core_archetype_en": "Forced Collapse of False Structures",
+        "upright_core_zh": "突发冲击、计划被打碎、隐瞒已久的真相曝光或长期维持的脆弱平衡彻底崩盘。它很痛、不可控，但炸掉的往往是早该拆掉的危房。",
+        "upright_shadow_warning_zh": "切忌把高塔美化成轻松的‘小变动’——它通常伴随真实的挫败感、体面扫地、情绪震荡或现实损失，当下首要任务是止损和撤离危房，而非硬保旧面子。",
+        "reversed_5d_matrix": {
+          "blocked": "明知结构已经摇摇欲坠，却拼命死守旧关系/旧岗位/旧执念，拒绝放手导致危机拖延发酵。",
+          "internalized": "外在生活看似风平浪静，内心世界、信念或三观正经历剧烈的无声塌方。",
+          "excessive": "因恐惧失控而自己先动手掀桌子，制造不必要的二次破坏。",
+          "delayed": "勉强避开了最惨烈的正面冲击，或者真正的爆雷被推迟了，但隐患并未根除。",
+          "shadow_or_release": "最猛烈的冲击波已经过去，正在废墟中清点还能保留的真实资产。"
+        },
+        "domain_slices": {
+          "love_relationship": "突发争吵、真相揭穿、滤镜彻底碎裂或关系形态被迫重构；靠粉饰太平维持的局面已走不下去。",
+          "career_decision": "裁员、架构剧变、核心项目突然叫停或老板/合作方突发变故；别把希望押在‘还能回到从前’，立刻做 Plan B 与止损。",
+          "inner_psyche": "某个支撑你多年的错误信念或执念被现实一锤砸醒，虽然难受，却是彻底清醒的转折点。"
+        },
+        "anti_cliche_rules_zh": [
+          "严格禁止一味讨好式圆场（例如说‘高塔其实是宇宙送给你的温柔礼物，一切都是最好的安排’）——必须先诚实承认冲击、失控与阵痛，再谈清场后的重建空间。",
+          "禁止恐吓式预言（如‘必然有血光之灾/大难临头’），要把焦点拉回到‘哪座早就摇晃的危房/错误前提正在瓦解’。"
+        ],
+        "cross_card_hooks_zh": [
+          "高塔作为强火星火元素，遇水元素（圣杯）构成水火相克（情绪极度剧烈震荡）；遇风元素（宝剑）风助火势（言语冲突或突发消息瞬间引爆）。",
+          "高塔之后紧跟的牌极其关键：它直接显示崩塌清空之后，真正留下来的是什么。"
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "cups_05",
+        "number": 5,
+        "name_en": "Five of Cups",
+        "name_zh": "圣杯五",
+        "arcana": "minor",
+        "suit": "cups",
+        "rank": "pip",
+        "rws_image_file": "c05.jpg"
+      },
+      "dim1_esoteric": {
+        "book_t_title_en": "Lord of Loss in Pleasure",
+        "book_t_title_zh": "欢愉失落之主",
+        "element_primary": "Water",
+        "court_dual_element": null,
+        "astrology": {
+          "attribution_type": "decan",
+          "planet": "Mars",
+          "zodiac": "Scorpio",
+          "decan_number": 1,
+          "zodiac_degrees": "0°-10° Scorpio",
+          "astrological_essence_zh": "火星落天蝎座第一旬（入庙）：极具穿透力的深层情感刺痛、不甘、懊悔与爱恨交织的执着，伤口虽深却也藏着彻底断舍离的决绝力量。"
+        },
+        "kabbalah": {
+          "tree_node_type": "sephirah",
+          "sephirah_number": 5,
+          "sephirah_name": "Geburah",
+          "sephirah_zh": "严厉 / 力量",
+          "path_number": null,
+          "path_connects": null,
+          "hebrew_letter": null,
+          "hebrew_letter_name": null,
+          "hebrew_letter_meaning": null,
+          "pillar": "Severity",
+          "four_worlds": "Briah",
+          "king_scale_color": "Orange"
+        },
+        "eastern_resonance": {
+          "wuxing_affinity": "水火相战于阴宫 / 情志郁结（非严格等同，仅作象征参照）",
+          "iching_hexagram_resonance": [
+            {
+              "number": 47,
+              "name_zh": "泽水困",
+              "rationale_zh": "情志受困、聚焦匮乏与失落，但困中仍有可渡之桥，关键在心念是否转身。"
+            },
+            {
+              "number": 41,
+              "name_zh": "山泽损",
+              "rationale_zh": "虽有所损（三杯已覆），却非全盘皆失（两杯犹存），须认损止损。"
+            }
+          ]
+        }
+      },
+      "dim2_visual_clairvoyant": {
+        "source_deck": "RWS_1909_Pamela_Colman_Smith",
+        "verified_by_image_inspection": true,
+        "spatial_geometry": {
+          "figure_count": 1,
+          "primary_gaze_direction": "down_left",
+          "body_facing": "left",
+          "motion_vector": "static_grounded",
+          "spatial_openness": "still_plain",
+          "interpersonal_dynamic": "solitary",
+          "horizon_or_exit_cue_zh": "黑袍人面朝左低头死盯脚前倒地的三个杯子，完全背对着右侧身后完好立着的两个杯子与通往对岸城堡的石桥。"
+        },
+        "color_and_atmosphere": {
+          "dominant_colors": ["solid_black", "overcast_lavender_grey", "gold_yellow", "river_blue", "spilled_red_green"],
+          "sky_weather": "flat_overcast_grey_lavender",
+          "light_source": "ambient_overcast",
+          "temperature": "muted_neutral",
+          "sensory_tone_zh": "阴沉、安静、沉重而停滞的哀悼气氛——没有暴风雨的喧嚣，而是一种把头埋进黑斗篷里反复咀嚼遗憾的窒息感。",
+          "sensory_tone_en": "Heavy, muted overcast stillness; quiet mourning and fixation on loss."
+        },
+        "iconography": [
+          {
+            "object_en": "Three Spilled Cups (Red & Green Liquid)",
+            "object_zh": "三只倾倒的圣杯（红绿液体）",
+            "position_in_frame": "bottom_left",
+            "visual_detail": "前景左侧三只金杯横倒在地，杯口分别流出红色与绿色液体渗入地面。",
+            "symbolic_meaning_zh": "已经覆水难收的损失与遗憾；红色象征热情/心血，绿色常被图景派解读为嫉妒、苦涩或变质的情绪。"
+          },
+          {
+            "object_en": "Two Upright Cups",
+            "object_zh": "两只直立的圣杯",
+            "position_in_frame": "bottom_right_behind_figure",
+            "visual_detail": "在黑袍人脚后右侧，仍有两只完整直立的金杯未被碰倒，只是完全落在他的视线盲区里。",
+            "symbolic_meaning_zh": "并未全盘失去的残存价值、支持或新可能——你不是一无所有，只是现在不肯回头看。"
+          },
+          {
+            "object_en": "Black Cloak",
+            "object_zh": "全黑长斗篷",
+            "position_in_frame": "center",
+            "visual_detail": "人物从肩到脚裹在密不透风的黑色斗篷中，只露出低垂的侧额与黑发。",
+            "symbolic_meaning_zh": "沉浸在哀伤与自我包裹中，暂时封闭对外界的感知接收。"
+          },
+          {
+            "object_en": "River, Stone Bridge & Distant Castle",
+            "object_zh": "河流、石桥与对岸城堡",
+            "position_in_frame": "midground_across",
+            "visual_detail": "一条蓝色河流横向流过，右侧有拱形石桥跨河，河对岸左侧坐落着明亮的黄色城堡。",
+            "symbolic_meaning_zh": "出路和安全归宿（城堡）明明就在那里，但必须先转身面向右侧、走过石桥，才能跨过情绪之河抵达彼岸。"
+          }
+        ],
+        "clairvoyant_hooks_zh": [
+          "最核心的图景反转在空间路径上：城堡明明在他面前的左对岸，但桥却在他背后的右侧——想走出悲伤，直线死磕过去没有路，必须先‘转身面对背后那两只立杯’才能过桥。",
+          "三倒二立的比例（3:2）：损失确实占了大半（60%），所以别硬说‘没什么好难过的’，但确实还留着 40% 的底牌。",
+          "留意倒地液体是红绿双色：问卜者卡住的可能不只是单纯的难过，还混杂着不甘心、委屈或带刺的怨怼（火星落天蝎特质）。"
+        ],
+        "waite_1910_desc_excerpt": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding. It is a card of loss, but something remains over; three have been taken, but two are left."
+      },
+      "dim3_interpretation": {
+        "core_archetype_zh": "聚焦匮乏的哀悼与盲区里的余温",
+        "core_archetype_en": "Fixated Grief & Overlooked Remnants",
+        "upright_core_zh": "真实的失落、期待落空与情绪懊悔；痛点往往不仅在于‘失去了什么’，更在于注意力被死死锁在沉没成本上，从而错过了身后仍在运作的退路与支持。",
+        "upright_shadow_warning_zh": "过度沉溺于受害者叙事或反复咀嚼‘如果当初……’，会在无意间让剩下那两只完好的杯子也无人问津。",
+        "reversed_5d_matrix": {
+          "blocked": "压抑悲伤、强装没事，拒绝给自己一段正常的哀悼时间，导致情绪在暗处持续发炎。",
+          "internalized": "外人看不出异样，内心却长期背负隐秘的愧疚、遗憾与自我责备。",
+          "excessive": "深陷怨怼与自我否定，把局部挫败放大成全盘人生失败。",
+          "delayed": "终于开始抬头转身，慢慢接受‘覆水难收’的事实，准备收拾残局往前走。",
+          "shadow_or_release": "从旧伤中松手、看见手里还握着的资源，开始尝试过桥开启下一阶段。"
+        },
+        "domain_slices": {
+          "love_relationship": "失恋哀悼、关系中的失望与翻旧账；容易只盯着对方没做到的部分，而忽略眼前真实存在的连接或其他可能性。",
+          "career_decision": "错失机会、项目受挫或预期回报落空后的沮丧；先盘点手里剩下的筹码（人脉/技能/现有业务），别因一次失败否定全部积累。",
+          "inner_psyche": "允许自己为失去的东西好好难过一场，但设一个截止线——然后抬头清点‘还剩下什么’。"
+        },
+        "anti_cliche_rules_zh": [
+          "禁止只讲悲观失落而漏掉身后的‘两只立杯 + 石桥 + 城堡’——那是圣杯五最核心的转机结构。",
+          "也禁止轻飘飘地说‘别难过了往前看吧’——必须先承认三杯已覆（60% 损失）的真实痛感与火星天蝎的不甘。"
+        ],
+        "cross_card_hooks_zh": [
+          "黑袍人面朝左下方、背对右侧：若右侧紧邻积极或指引牌（如隐士、太阳、星币王后），说明现实里的援手或出路就在背后，只差问卜者肯转身。",
+          "作为水元素（且含火星天蝎的烈性），在元素尊贵度中若紧邻火元素牌会触发水火相克（懊悔变成焦躁冲动）；紧邻土元素则得水土滋养（有助于情绪落地平复）。"
+        ]
+      }
+    },
+    {
+      "identity": {
+        "id": "swords_12",
+        "number": 12,
+        "name_en": "Knight of Swords",
+        "name_zh": "宝剑骑士",
+        "arcana": "minor",
+        "suit": "swords",
+        "rank": "court",
+        "rws_image_file": "s12.jpg"
+      },
+      "dim1_esoteric": {
+        "book_t_title_en": "Lord of the Wind and the Breezes (Book T Knight/King) / Prince of the Chariot of the Winds (Book T Prince)",
+        "book_t_title_zh": "狂风与微风之主（金色黎明骑士）/ 驭风战车王子",
+        "element_primary": "Air",
+        "court_dual_element": {
+          "rws_common": "Fire of Air (风中之火：思想与决断的高速冲锋与执行力)",
+          "golden_dawn_book_t": "Air of Air (若按 Waite 将 Book T 的 Prince 对应 RWS Knight) / Fire of Air (若按骑马图像对应 Book T 的 Knight)",
+          "lineage_note_zh": "学术考据提示：金色黎明原典宫廷四阶为 Knight(火，骑马)、Queen(水)、Prince(风，战车)、Princess(土)；Waite 在 RWS 中改称 King/Queen/Knight/Page，现代伟特主流多按骑马动势将 Knight 视为‘风中之火’，而严格卡巴拉对照亦常参考‘风中之风’。本数据集同时保留两系标注以避免混淆。"
+        },
+        "astrology": {
+          "attribution_type": "court_zodiac_span",
+          "planet": "Mercury / Mars resonance",
+          "zodiac": "20° Taurus – 20° Gemini (if Fire of Air) / 20° Capricorn – 20° Aquarius (if Air of Air)",
+          "decan_number": null,
+          "zodiac_degrees": "20° Taurus - 20° Gemini (RWS Knight as Fire of Air)",
+          "astrological_essence_zh": "极速切割、直言不讳、思想化为利刃的突进能量；追求效率、真相与胜负，但极容易忽略弯道与人心感受。"
+        },
+        "kabbalah": {
+          "tree_node_type": "court_world_bridge",
+          "sephirah_number": null,
+          "sephirah_name": null,
+          "sephirah_zh": null,
+          "path_number": null,
+          "path_connects": null,
+          "hebrew_letter": null,
+          "hebrew_letter_name": null,
+          "hebrew_letter_meaning": null,
+          "pillar": "Bridge_Mercy_Severity",
+          "four_worlds": "Yetzirah",
+          "king_scale_color": "Bright pale yellow (Air) / Scarlet-flashed"
+        },
+        "eastern_resonance": {
+          "wuxing_affinity": "庚金锐气 / 迅雷疾风（非严格等同，仅作象征参照）",
+          "iching_hexagram_resonance": [
+            {
+              "number": 43,
+              "name_zh": "泽天夬",
+              "rationale_zh": "刚决果断、当断则断，但也警示‘壮于前趾’——冲得太急反易出纰漏。"
+            },
+            {
+              "number": 34,
+              "name_zh": "雷天大壮",
+              "rationale_zh": "声势凌厉、一往无前，须防‘羝羊触藩’式有进无退的蛮冲。"
+            }
+          ]
+        }
+      },
+      "dim2_visual_clairvoyant": {
+        "source_deck": "RWS_1909_Pamela_Colman_Smith",
+        "verified_by_image_inspection": true,
+        "spatial_geometry": {
+          "figure_count": 1,
+          "primary_gaze_direction": "left",
+          "body_facing": "left",
+          "motion_vector": "toward_left",
+          "spatial_openness": "storm_chaotic",
+          "interpersonal_dynamic": "solitary_with_animal",
+          "horizon_or_exit_cue_zh": "全副武装的白马骑士高举长剑、身体极度前倾，以全副牌最快的速度向画面左侧全力冲锋；披风与树木全部剧烈倒向右侧。"
+        },
+        "color_and_atmosphere": {
+          "dominant_colors": ["steel_silver_blue", "sky_blue", "crimson_red", "white", "storm_cloud_white"],
+          "sky_weather": "high_wind_jagged_clouds",
+          "light_source": "bright_windy_daylight",
+          "temperature": "high_contrast",
+          "sensory_tone_zh": "狂风呼啸、马蹄疾驰、金属冷光与刺眼红披风交织，画面充满肾上腺素飙升的速度感、锋利感与毫不留情的压迫力。",
+          "sensory_tone_en": "High-velocity storm charge; sharp steel, whipping wind, and relentless forward momentum."
+        },
+        "iconography": [
+          {
+            "object_en": "Raised Upright Sword",
+            "object_zh": "高举前指的长剑",
+            "position_in_frame": "top_left",
+            "visual_detail": "骑士右臂伸直将长剑举过头顶斜指左上方，毫无收势与防御动作。",
+            "symbolic_meaning_zh": "绝对的进攻姿态、尖锐直接的表达、快刀斩乱麻的决断，但几乎不留回旋余地。"
+          },
+          {
+            "object_en": "Galloping White Horse with Butterflies & Birds",
+            "object_zh": "疾驰白马与蝴蝶飞鸟马具",
+            "position_in_frame": "center_to_bottom_left",
+            "visual_detail": "白马四蹄腾空怒目奔腾，马鞍与缰绳上饰有清晰的蝴蝶与飞鸟图腾。",
+            "symbolic_meaning_zh": "纯粹理智/信念驱动下的极速奔涌（蝴蝶与鸟代表风元素与敏锐思绪），几乎刹不住车。"
+          },
+          {
+            "object_en": "Wind-Bent Trees & Jagged Clouds",
+            "object_zh": "被狂风吹弯的树与锯齿云",
+            "position_in_frame": "bottom_left_and_top",
+            "visual_detail": "左下角树木被强风剧烈吹向右侧，天空云层呈锋利锯齿状撕裂。",
+            "symbolic_meaning_zh": "顶风硬冲或自带风暴气场——所到之处必掀波澜，环境阻力越强冲劲越猛。"
+          },
+          {
+            "object_en": "Streaming Red Cloak & Plume",
+            "object_zh": "向后狂舞的红披风与红羽",
+            "position_in_frame": "mid_right_to_top_right",
+            "visual_detail": "鲜红色披风与头盔红羽在骑士身后被气流笔直拉向右侧。",
+            "symbolic_meaning_zh": "‘风中之火’的视觉铁证：看似冷静的宝剑牌，内里却烧着极强的好胜心、急躁与情绪烈度。"
+          }
+        ],
+        "clairvoyant_hooks_zh": [
+          "全副牌里冲锋速度最猛的一张，而且是**向画面左侧急冲**——如果左侧是另一张人物牌，意味着你（或对方）正带着极具攻击性的言语/决策直扑过去；如果左侧已经到牌阵边缘，则像是急着逃离或冲出当前局势。",
+          "骑士嘴微张像在呐喊，披风血红——这不是冷静客观的学者，而是‘自以为绝对正确、急着立刻解决或摊牌’的战士。",
+          "马蹄几乎飞离地面，脚下没有任何停靠空间：提醒检查自己是不是只顾着赢下辩论/抢占速度，却完全没看刹车在哪。"
+        ],
+        "waite_1910_desc_excerpt": "He is riding in full course, as if scattering his enemies. In the design he is really a prototypical hero of romantic chivalry. He might almost be Galahad, whose sword is swift and sure because he is clean of heart."
+      },
+      "dim3_interpretation": {
+        "core_archetype_zh": "极速破局的利刃与无刹车的冲锋",
+        "core_archetype_en": "Relentless Breakthrough & Unbraked Charge",
+        "upright_core_zh": "雷厉风行的行动力、直奔主题的沟通、迅速切入核心问题或果断摊牌；在需要打破僵局、抢时间窗口时极强。",
+        "upright_shadow_warning_zh": "正位也自带极高‘误伤率’：说话太直伤人、决策过于仓促、只看逻辑对错不顾人情缓冲，或一头冲进没调研清楚的局。",
+        "reversed_5d_matrix": {
+          "blocked": "满脑子想立刻摊牌或推进，但处处受阻、有劲使不出，憋出强烈的烦躁感。",
+          "internalized": "外表冷静克制，脑海里却在高速进行尖锐的自我批判或模拟争吵。",
+          "excessive": "彻底失控的嘴炮、意气用事、鲁莽冒进、为了争输赢把局面彻底搞僵。",
+          "delayed": "原本急推的计划或回复突然减速，被迫停下来补齐漏掉的细节。",
+          "shadow_or_release": "终于意识到硬冲解决不了问题，开始学会放慢语速、先听后说。"
+        },
+        "domain_slices": {
+          "love_relationship": "突如其来的直球表白、干脆摊牌，或一场针锋相对的激烈争执；热情来得极快，但若缺乏耐心也容易迅速冷却或用言语刺伤对方。",
+          "career_decision": "极适合攻坚、赶 deadline、强势谈判、迅速止损切项目；但签合同或发关键邮件前务必多查一遍细节，防嘴快出错。",
+          "inner_psyche": "辨别你此刻的‘高效与果断’，究竟是出于清醒判断，还是出于无法忍受不确定性的焦虑驱动。"
+        },
+        "anti_cliche_rules_zh": [
+          "禁止把宝剑骑士泛泛地说成‘有个聪明帅气的男生会出现’——宫廷牌更多时候代表问卜者自身当下的行事风格或一种突发事件节奏。",
+          "必须明确提示其‘无刹车’双刃剑属性：破局速度极快，同时忽略细节与情绪代价极高。"
+        ],
+        "cross_card_hooks_zh": [
+          "骑士全速冲向画面左侧：在三牌阵中，如果他在最左侧，视觉上是‘头也不回冲出局外’；如果他在中间或右侧，视觉上是‘举剑直刺左邻牌’。",
+          "作为风元素，遇火元素（如高塔、权杖）风助火势（速度与冲突瞬间倍增）；遇土元素（如隐士、星币）风土相克（急躁推进撞上慢节奏现实墙）。"
+        ]
+      }
+    }
+  ]
+}

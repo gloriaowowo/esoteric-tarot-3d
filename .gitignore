@@ -1,0 +1,13 @@
+# Raw upstream reference clones (keep repo clean & license-pure; regenerate or re-clone as needed)
+data/raw/
+data/processed/parts/
+
+# Personal reading journals & internal launch notes (never accidentally push!)
+journal/
+LAUNCH_KIT.md
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store
+.env

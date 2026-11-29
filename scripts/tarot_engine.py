@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""
+Deterministic 3D Esoteric Tarot Engine (CLI).
+Zero third-party dependencies — Python 3 stdlib only.
+
+Supports:
+  1. draw    — Cryptographically secure (secrets) shuffle & spread draw (optional --seed, --with-iching)
+  2. manual  — Analyze physical deck cards drawn by the user (supports CN/EN names, IDs, :rev suffix)
+  3. lookup  — Inspect any card's full 3D esoteric/visual/interpretation profile or filter by attribute
+  4. journal — List, verify outcome (验卦回填), and compute long-term personal pattern statistics
+"""
+
+import argparse
+import csv
+import datetime
+import json
+import os
+import random
+import re
+import secrets
+import sys
+from collections import Counter
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MASTER_PATH = os.path.join(ROOT, "data/processed/tarot_3d_master_78.json")
+DIGNITY_PATH = os.path.join(ROOT, "data/processed/elemental_dignities_rules.json")
+WILHELM_CSV = os.path.join(ROOT, "data/raw/iching-wilhelm-dataset/data/iching_wilhelm_translation.csv")
+JOURNAL_DIR = os.path.join(ROOT, "journal")
+JOURNAL_JSONL = os.path.join(JOURNAL_DIR, "readings.jsonl")
+
+SPREADS = {
+    "daily": {
+        "name_zh": "每日一牌（单牌指引）",
+        "name_en": "Daily Single Card",
+        "positions": [
+            {"index": 1, "label_zh": "今日核心能量与观察点", "label_en": "Core Energy & Focal Point"}
+        ]
+    },
+    "three_card": {
+        "name_zh": "经典三牌阵（过去—现在—未来 / 成因—核心—趋势）",
+        "name_en": "Three-Card Spread (Past / Present / Future)",
+        "positions": [
+            {"index": 1, "label_zh": "左：过去 / 显性成因", "label_en": "Left: Past / Root Cause"},
+            {"index": 2, "label_zh": "中：当下 / 核心张力", "label_en": "Center: Present / Core Tension"},
+            {"index": 3, "label_zh": "右：趋势 / 破局走向", "label_en": "Right: Trajectory / Advice"}
+        ]
+    },
+    "choice": {
+        "name_zh": "二选一决策阵（5 张）",
+        "name_en": "Two-Path Choice Spread (5 Cards)",
+        "positions": [
+            {"index": 1, "label_zh": "核心现状与纠结点", "label_en": "Current State"},
+            {"index": 2, "label_zh": "选项 A 的过程与阻力", "label_en": "Option A: Process"},
+            {"index": 3, "label_zh": "选项 A 的阶段结果", "label_en": "Option A: Outcome"},
+            {"index": 4, "label_zh": "选项 B 的过程与阻力", "label_en": "Option B: Process"},
+            {"index": 5, "label_zh": "选项 B 的阶段结果", "label_en": "Option B: Outcome"}
+        ]
+    },
+    "relationship": {
+        "name_zh": "关系镜像阵（5 张）",
+        "name_en": "Relationship Mirror Spread (5 Cards)",
+        "positions": [
+            {"index": 1, "label_zh": "你的真实状态与期待", "label_en": "Your State"},
+            {"index": 2, "label_zh": "对方的真实状态与防线", "label_en": "Their State"},
+            {"index": 3, "label_zh": "关系当下的核心纽带/张力", "label_en": "Shared Dynamic"},
+            {"index": 4, "label_zh": "被忽视的盲区或阻力", "label_en": "Blindspot / Friction"},
+            {"index": 5, "label_zh": "近期发展与行动建议", "label_en": "Near-Term Trajectory"}
+        ]
+    },
+    "celtic_cross": {
+        "name_zh": "凯尔特十字（10 张深度全盘）",
+        "name_en": "Celtic Cross (10 Cards)",
+        "positions": [
+            {"index": 1, "label_zh": "核心现状", "label_en": "Present Situation"},
+            {"index": 2, "label_zh": "横向阻力/交叉影响", "label_en": "Crossing Challenge"},
+            {"index": 3, "label_zh": "潜意识根基", "label_en": "Subconscious Foundation"},
+            {"index": 4, "label_zh": "近期过去", "label_en": "Recent Past"},
+            {"index": 5, "label_zh": "显意识目标/高阶可能", "label_en": "Crown / Conscious Aim"},
+            {"index": 6, "label_zh": "即将到来的能量", "label_en": "Near Future"},
+            {"index": 7, "label_zh": "自我定位与态度", "label_en": "Self / Attitude"},
+            {"index": 8, "label_zh": "外部环境与他人", "label_en": "Environment"},
+            {"index": 9, "label_zh": "内心希望与恐惧", "label_en": "Hopes & Fears"},
+            {"index": 10, "label_zh": "综合结果", "label_en": "Outcome"}
+        ]
+    }
+}
+
+# Standard King Wen binary (bottom line -> top line, 1=Yang, 0=Yin) lookup for 3-coin I Ching cast
+TRIGRAM_BIN = {
+    (1, 1, 1): ("乾", "天"), (0, 0, 0): ("坤", "地"), (1, 0, 0): ("震", "雷"), (0, 1, 1): ("巽", "风"),
+    (0, 1, 0): ("坎", "水"), (1, 0, 1): ("离", "火"), (0, 0, 1): ("艮", "山"), (1, 1, 0): ("兑", "泽"),
+}
+KING_WEN = {
+    (1,1,1,1,1,1): (1, "乾为天"), (0,0,0,0,0,0): (2, "坤为地"), (1,0,0,0,1,0): (3, "水雷屯"), (0,1,0,0,0,1): (4, "山水蒙"),
+    (1,1,1,0,1,0): (5, "水天需"), (0,1,0,1,1,1): (6, "天水讼"), (0,1,0,0,0,0): (7, "地水师"), (0,0,0,0,1,0): (8, "水地比"),
+    (1,1,1,0,1,1): (9, "风天小畜"), (1,1,0,1,1,1): (10, "天泽履"), (1,1,1,0,0,0): (11, "地天泰"), (0,0,0,1,1,1): (12, "天地否"),
+    (1,0,1,1,1,1): (13, "天火同人"), (1,1,1,1,0,1): (14, "火天大有"), (0,0,1,0,0,0): (15, "地山谦"), (0,0,0,1,0,0): (16, "雷地豫"),
+    (1,0,0,1,1,0): (17, "泽雷随"), (0,1,1,0,0,1): (18, "山风蛊"), (1,1,0,0,0,0): (19, "地泽临"), (0,0,0,0,1,1): (20, "风地观"),
+    (1,0,0,1,0,1): (21, "火雷噬嗑"), (1,0,1,0,0,1): (22, "山火贲"), (0,0,0,0,0,1): (23, "山地剥"), (1,0,0,0,0,0): (24, "地雷复"),
+    (1,0,0,1,1,1): (25, "天雷无妄"), (1,1,1,0,0,1): (26, "山天大畜"), (1,0,0,0,0,1): (27, "山雷颐"), (0,1,1,1,1,0): (28, "泽风大过"),
+    (0,1,0,0,1,0): (29, "坎为水"), (1,0,1,1,0,1): (30, "离为火"), (0,0,1,1,1,0): (31, "泽山咸"), (0,1,1,1,0,0): (32, "雷风恒"),
+    (0,0,1,1,1,1): (33, "天山遁"), (1,1,1,1,0,0): (34, "雷天大壮"), (0,0,0,1,0,1): (35, "火地晋"), (1,0,1,0,0,0): (36, "地火明夷"),
+    (1,0,1,0,1,1): (37, "风火家人"), (1,1,0,1,0,1): (38, "火泽睽"), (0,0,1,0,1,0): (39, "水山蹇"), (0,1,0,1,0,0): (40, "雷水解"),
+    (1,1,0,0,0,1): (41, "山泽损"), (1,0,0,0,1,1): (42, "风雷益"), (1,1,1,1,1,0): (43, "泽天夬"), (0,1,1,1,1,1): (44, "天风姤"),
+    (0,0,0,1,1,0): (45, "泽地萃"), (0,1,1,0,0,0): (46, "地风升"), (0,1,0,1,1,0): (47, "泽水困"), (0,1,1,0,1,0): (48, "水风井"),
+    (1,0,1,1,1,0): (49, "泽火革"), (0,1,1,1,0,1): (50, "火风鼎"), (1,0,0,1,0,0): (51, "震为雷"), (0,0,1,0,0,1): (52, "艮为山"),
+    (0,0,1,0,1,1): (53, "风山渐"), (1,1,0,1,0,0): (54, "雷泽归妹"), (1,0,1,1,0,0): (55, "雷火丰"), (0,0,1,1,0,1): (56, "火山旅"),
+    (0,1,1,0,1,1): (57, "巽为风"), (1,1,0,1,1,0): (58, "兑为泽"), (0,1,0,0,1,1): (59, "风水涣"), (1,1,0,0,1,0): (60, "水泽节"),
+    (1,1,0,0,1,1): (61, "风泽中孚"), (0,0,1,1,0,0): (62, "雷山小过"), (1,0,1,0,1,0): (63, "水火既济"), (0,1,0,1,0,1): (64, "火水未济"),
+}
+
+
+def load_data():
+    master = json.load(open(MASTER_PATH, encoding="utf-8"))
+    dignity = json.load(open(DIGNITY_PATH, encoding="utf-8"))
+    return master["cards"], dignity
+
+
+def build_lookup_index(cards):
+    idx = {}
+    for c in cards:
+        ident = c["identity"]
+        for key in [ident["id"], ident["name_en"], ident["name_zh"], ident["name_en"].replace("The ", "")]:
+            idx[key.strip().lower()] = c
+    return idx
+
+
+def resolve_card(idx, token):
+    raw = token.strip()
+    is_rev = False
+    for suf in [":rev", ":r", "（逆位）", "(逆位)", "逆位", " reversed", " rev"]:
+        if raw.lower().endswith(suf):
+            is_rev = True
+            raw = raw[: -len(suf)].strip()
+            break
+    c = idx.get(raw.lower())
+    if not c:
+        # Fuzzy substring fallback
+        matches = [v for k, v in idx.items() if raw.lower() in k]
+        unique = {m["identity"]["id"]: m for m in matches}
+        if len(unique) == 1:
+            c = next(iter(unique.values()))
+        else:
+            raise ValueError(f"无法识别牌名 '{token}'（请使用中文全称如‘圣杯五’、英文名或 ID 如‘cups_05’）")
+    return c, is_rev
+
+
+def cast_iching_hexagram(rng):
+    # Authentic 3-coin method: 6=Old Yin(0->1), 7=Young Yang(1), 8=Young Yin(0), 9=Old Yang(1->0)
+    lines = []
+    for _ in range(6):
+        coins = [rng.choice([2, 3]) for _ in range(3)]
+        lines.append(sum(coins))
+    primary_bits = tuple(1 if x in (7, 9) else 0 for x in lines)
+    changed_bits = tuple(0 if x == 9 else (1 if x == 6 else (1 if x == 7 else 0)) for x in lines)
+    moving = [i + 1 for i, x in enumerate(lines) if x in (6, 9)]
+
+    p_num, p_zh = KING_WEN[primary_bits]
+    c_num, c_zh = KING_WEN[changed_bits]
+    p_low = TRIGRAM_BIN[primary_bits[:3]]
+    p_up = TRIGRAM_BIN[primary_bits[3:]]
+
+    return {
+        "method": "Three-Coin Cast (三钱法，初爻至上爻)",
+        "line_values": lines,
+        "primary_hexagram": {
+            "number": p_num,
+            "name_zh": p_zh,
+            "trigrams_zh": f"上{p_up[0]}({p_up[1]}) 下{p_low[0]}({p_low[1]})"
+        },
+        "moving_lines": moving,
+        "changed_hexagram": (
+            {"number": c_num, "name_zh": c_zh} if moving else None
+        )
+    }
+
+
+def analyze_spread(drawn, dignity_rules, spread_key):
+    matrix = dignity_rules["matrix"]
+    positions = SPREADS.get(spread_key, {}).get("positions", [])
+
+    # 1. Pairwise Golden Dawn Elemental Dignities for each card with immediate neighbors
+    per_card_dignity = []
+    for i, item in enumerate(drawn):
+        c = item["card"]
+        e_cur = c["dim1_esoteric"]["element_primary"]
+        neighbors = []
+        net = 0
+        if i > 0:
+            left_c = drawn[i - 1]["card"]
+            e_l = left_c["dim1_esoteric"]["element_primary"]
+            rel = matrix[e_cur][e_l]
+            net += rel["weight"]
+            neighbors.append(f"左邻【{left_c['identity']['name_zh']}({e_l})】→ {rel['label_zh']} ({rel['weight']:+d})")
+        if i < len(drawn) - 1:
+            right_c = drawn[i + 1]["card"]
+            e_r = right_c["dim1_esoteric"]["element_primary"]
+            rel = matrix[e_cur][e_r]
+            net += rel["weight"]
+            neighbors.append(f"右邻【{right_c['identity']['name_zh']}({e_r})】→ {rel['label_zh']} ({rel['weight']:+d})")
+
+        status_label = "单牌独立"
+        if neighbors:
+            for r in dignity_rules["triad_summary_rules"]:
+                if net >= r["min_score"]:
+                    status_label = r["label_zh"]
+                    break
+
+        per_card_dignity.append({
+            "position": i + 1,
+            "card_zh": c["identity"]["name_zh"],
+            "element": e_cur,
+            "reversed": item["reversed"],
+            "neighbor_interactions": neighbors,
+            "net_dignity_score": net,
+            "dignity_status": status_label
+        })
+
+    # 2. Spread-level Element & Kabbalah & Pattern Signals
+    elem_counts = Counter(x["card"]["dim1_esoteric"]["element_primary"] for x in drawn)
+    missing_elems = [e for e in ["Fire", "Water", "Air", "Earth"] if elem_counts[e] == 0]
+    pillar_counts = Counter(x["card"]["dim1_esoteric"]["kabbalah"]["pillar"] for x in drawn)
+    major_count = sum(1 for x in drawn if x["card"]["identity"]["arcana"] == "major")
+    court_count = sum(1 for x in drawn if x["card"]["identity"]["rank"] == "court")
+    rev_count = sum(1 for x in drawn if x["reversed"])
+    num_counts = Counter(
+        x["card"]["identity"]["number"] for x in drawn if x["card"]["identity"]["arcana"] == "minor"
+    )
+    repeated_nums = {k: v for k, v in num_counts.items() if v >= 2}
+
+    pattern_signals = []
+    if len(drawn) >= 3 and major_count / len(drawn) >= 0.5:
+        pattern_signals.append(f"大阿卡纳占比高（{major_count}/{len(drawn)}）：议题触及核心人生课题或长期转折，不只是琐碎日常。")
+    if len(drawn) >= 3 and court_count >= 2:
+        pattern_signals.append(f"宫廷牌扎堆（{court_count}/{len(drawn)}）：外部关键人物、人际角色或自我行事人格的博弈是主线。")
+    if repeated_nums:
+        pattern_signals.append(f"小牌同数字共振：{repeated_nums} — 同一阶段课题在多个维度同时显现。")
+    if missing_elems and len(drawn) >= 3:
+        pattern_signals.append(f"缺失元素：{', '.join(missing_elems)}（提示当前局势最容易被忽略的能量面向）。")
+    if len(drawn) >= 3 and rev_count / len(drawn) >= 0.6:
+        pattern_signals.append(f"高逆位比例（{rev_count}/{len(drawn)}）：能量大量内化、受阻或处于延迟调整期，先处理内部卡点再谈外部推进。")
+
+    # 3. Cross-Card Visual & Clairvoyant Sightline Analysis (100% deterministic from dim2!)
+    visual_interactions = []
+    for i in range(len(drawn) - 1):
+        c1 = drawn[i]["card"]
+        c2 = drawn[i + 1]["card"]
+        g1 = c1["dim2_visual_clairvoyant"]["spatial_geometry"]
+        g2 = c2["dim2_visual_clairvoyant"]["spatial_geometry"]
+        n1, n2 = c1["identity"]["name_zh"], c2["identity"]["name_zh"]
+
+        face1, face2 = g1["body_facing"], g2["body_facing"]
+        gaze1, gaze2 = g1["primary_gaze_direction"], g2["primary_gaze_direction"]
+        l1 = c1["dim2_visual_clairvoyant"]["color_and_atmosphere"]["light_source"]
+        l2 = c2["dim2_visual_clairvoyant"]["color_and_atmosphere"]["light_source"]
+
+        c1_looks_right = face1 == "right" or "right" in gaze1
+        c1_looks_left = face1 == "left" or "left" in gaze1
+        c2_looks_left = face2 == "left" or "left" in gaze2
+        c2_looks_right = face2 == "right" or "right" in gaze2
+
+        if c1_looks_right and c2_looks_left:
+            visual_interactions.append(
+                f"位置 {i+1}【{n1}】与位置 {i+2}【{n2}】面朝彼此（对视/能量交汇），两张牌形成直接对话、共振或正面交锋。"
+            )
+        elif c1_looks_left and c2_looks_right:
+            visual_interactions.append(
+                f"位置 {i+1}【{n1}】朝左、位置 {i+2}【{n2}】朝右，两人彼此背对背离，形成显著的‘各行其是 / 视线错位’视觉张力。"
+            )
+        elif c1_looks_left and c2_looks_left:
+            extra = f"（光源：{l2} 指向前者背后）" if "star" in l2 or "sun" in l2 or "lantern" in l2 else ""
+            visual_interactions.append(
+                f"位置 {i+1}【{n1}】背对位置 {i+2}【{n2}】，而【{n2}】正从背后望向【{n1}】{extra}——前者容易忽视后者带来的提醒、支持或尾随压力。"
+            )
+        elif c1_looks_right and c2_looks_right:
+            visual_interactions.append(
+                f"位置 {i+1}【{n1}】朝右推进指向【{n2}】，且【{n2}】也面向右侧远方，整体画面呈现顺向延展、不断向未来/下一阶段推进的动势。"
+            )
+
+        t1 = c1["dim2_visual_clairvoyant"]["color_and_atmosphere"]["temperature"]
+        t2 = c2["dim2_visual_clairvoyant"]["color_and_atmosphere"]["temperature"]
+        if {t1, t2} == {"warm", "cold"}:
+            visual_interactions.append(
+                f"位置 {i+1}【{n1}({t1})】→ 位置 {i+2}【{n2}({t2})】出现明显冷暖色调断层，暗示情绪温度或局势氛围发生骤变。"
+            )
+
+    # Assemble structured card payloads
+    cards_payload = []
+    for i, item in enumerate(drawn):
+        c = item["card"]
+        pos_meta = positions[i] if i < len(positions) else {"index": i + 1, "label_zh": f"第 {i+1} 位", "label_en": f"Position {i+1}"}
+        cards_payload.append({
+            "position": pos_meta,
+            "orientation": "reversed" if item["reversed"] else "upright",
+            "orientation_zh": "逆位" if item["reversed"] else "正位",
+            "card": c
+        })
+
+    return {
+        "spread_type": spread_key,
+        "spread_name_zh": SPREADS.get(spread_key, {}).get("name_zh", "自定义牌阵"),
+        "cards": cards_payload,
+        "deterministic_analysis": {
+            "element_counts": dict(elem_counts),
+            "missing_elements": missing_elems,
+            "kabbalah_pillars": dict(pillar_counts),
+            "pattern_signals": pattern_signals,
+            "elemental_dignities": per_card_dignity,
+            "visual_sightline_interactions": visual_interactions
+        }
+    }
+
+
+def save_journal_entry(question, mode, result, iching=None):
+    os.makedirs(JOURNAL_DIR, exist_ok=True)
+    now = datetime.datetime.now()
+    rid = now.strftime("%Y%m%d_%H%M%S")
+    record = {
+        "reading_id": rid,
+        "timestamp": now.isoformat(timespec="seconds"),
+        "mode": mode,
+        "question": question,
+        "spread_type": result["spread_type"],
+        "cards_summary": [
+            {
+                "pos": x["position"]["index"],
+                "id": x["card"]["identity"]["id"],
+                "name_zh": x["card"]["identity"]["name_zh"],
+                "orientation": x["orientation"],
+                "element": x["card"]["dim1_esoteric"]["element_primary"],
+                "pillar": x["card"]["dim1_esoteric"]["kabbalah"]["pillar"],
+            }
+            for x in result["cards"]
+        ],
+        "iching": iching,
+        "outcome_verification": None
+    }
+    with open(JOURNAL_JSONL, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+    md_path = os.path.join(JOURNAL_DIR, f"{rid}.md")
+    lines = [
+        f"# 占卜记录 {rid}",
+        f"- **时间**: {record['timestamp']}",
+        f"- **模式**: {mode}",
+        f"- **问题**: {question or '（未填写）'}",
+        f"- **牌阵**: {result['spread_name_zh']}",
+        "",
+        "## 牌面",
+    ]
+    for x in result["cards"]:
+        ident = x["card"]["identity"]
+        d1 = x["card"]["dim1_esoteric"]
+        lines.append(
+            f"{x['position']['index']}. **{x['position']['label_zh']}**: {ident['name_zh']} ({ident['name_en']}) — {x['orientation_zh']} | {d1['element_primary']} | {d1['book_t_title_zh']}"
+        )
+    lines += [
+        "",
+        "## 确定性骨架摘要",
+        f"- **元素分布**: {result['deterministic_analysis']['element_counts']}（缺失：{result['deterministic_analysis']['missing_elements'] or '无'}）",
+    ]
+    for s in result["deterministic_analysis"]["pattern_signals"]:
+        lines.append(f"- {s}")
+    for v in result["deterministic_analysis"]["visual_sightline_interactions"]:
+        lines.append(f"- [视觉联动] {v}")
+    if iching:
+        lines.append(f"- [易经互证] 本卦：{iching['primary_hexagram']['name_zh']}（动爻：{iching['moving_lines'] or '无'}）")
+    lines += ["", "## 事后验卦（Outcome Verification）", "_待回填：使用 `python3 scripts/tarot_engine.py journal --verify " + rid + " --outcome \"...\"` 更新。_"]
+
+    with open(md_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    return rid, md_path
+
+
+def cmd_draw(args):
+    cards, dignity = load_data()
+    rng = random.Random(args.seed) if args.seed is not None else secrets.SystemRandom()
+    n = args.count or len(SPREADS[args.spread]["positions"])
+    deck = list(cards)
+    rng.shuffle(deck)
+    picked = deck[:n]
+    drawn = [
+        {"card": c, "reversed": (False if args.no_reversed else (rng.random() < args.rev_prob))}
+        for c in picked
+    ]
+    res = analyze_spread(drawn, dignity, args.spread)
+    iching = cast_iching_hexagram(rng) if args.with_iching else None
+    if iching:
+        res["iching_cross_check"] = iching
+    if args.save:
+        rid, md_path = save_journal_entry(args.question, "digital_draw", res, iching)
+        res["journal"] = {"reading_id": rid, "markdown_path": md_path}
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+def cmd_manual(args):
+    cards, dignity = load_data()
+    idx = build_lookup_index(cards)
+    tokens = [t.strip() for t in re.split(r"[,，]+", args.cards) if t.strip()]
+    drawn = []
+    for tok in tokens:
+        c, is_rev = resolve_card(idx, tok)
+        drawn.append({"card": c, "reversed": is_rev})
+    spread_key = args.spread
+    if not spread_key:
+        spread_key = "daily" if len(drawn) == 1 else ("three_card" if len(drawn) == 3 else ("choice" if len(drawn) == 5 else "custom"))
+    res = analyze_spread(drawn, dignity, spread_key)
+    iching = cast_iching_hexagram(secrets.SystemRandom()) if args.with_iching else None
+    if iching:
+        res["iching_cross_check"] = iching
+    if args.save:
+        rid, md_path = save_journal_entry(args.question, "physical_deck_manual", res, iching)
+        res["journal"] = {"reading_id": rid, "markdown_path": md_path}
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+def cmd_lookup(args):
+    cards, _ = load_data()
+    if args.card:
+        idx = build_lookup_index(cards)
+        c, _ = resolve_card(idx, args.card)
+        print(json.dumps(c, ensure_ascii=False, indent=2))
+        return
+    filtered = cards
+    if args.element:
+        filtered = [c for c in filtered if c["dim1_esoteric"]["element_primary"].lower() == args.element.lower()]
+    if args.gaze:
+        filtered = [c for c in filtered if c["dim2_visual_clairvoyant"]["spatial_geometry"]["primary_gaze_direction"] == args.gaze]
+    if args.zodiac:
+        filtered = [c for c in filtered if (c["dim1_esoteric"]["astrology"]["zodiac"] or "").lower() == args.zodiac.lower()]
+    summary = [
+        {
+            "id": c["identity"]["id"],
+            "name_zh": c["identity"]["name_zh"],
+            "name_en": c["identity"]["name_en"],
+            "element": c["dim1_esoteric"]["element_primary"],
+            "book_t_zh": c["dim1_esoteric"]["book_t_title_zh"],
+            "gaze": c["dim2_visual_clairvoyant"]["spatial_geometry"]["primary_gaze_direction"],
+            "facing": c["dim2_visual_clairvoyant"]["spatial_geometry"]["body_facing"],
+        }
+        for c in filtered
+    ]
+    print(json.dumps({"count": len(summary), "cards": summary}, ensure_ascii=False, indent=2))
+
+
+def cmd_journal(args):
+    if not os.path.exists(JOURNAL_JSONL):
+        print(json.dumps({"message": "暂无占卜日志记录。抽牌时加上 --save 即可自动落盘。"}, ensure_ascii=False))
+        return
+    records = [json.loads(line) for line in open(JOURNAL_JSONL, encoding="utf-8") if line.strip()]
+
+    if args.verify:
+        updated = False
+        for r in records:
+            if r["reading_id"] == args.verify:
+                r["outcome_verification"] = {
+                    "verified_at": datetime.datetime.now().isoformat(timespec="seconds"),
+                    "accuracy_rating": args.rating,
+                    "outcome_notes": args.outcome
+                }
+                updated = True
+                md_path = os.path.join(JOURNAL_DIR, f"{args.verify}.md")
+                if os.path.exists(md_path):
+                    with open(md_path, "a", encoding="utf-8") as mf:
+                        mf.write(f"\n- **验卦时间**: {r['outcome_verification']['verified_at']}\n- **准确度评分**: {args.rating}/5\n- **真实结果复盘**: {args.outcome}\n")
+        if not updated:
+            print(f"❌ 未找到 reading_id: {args.verify}", file=sys.stderr)
+            sys.exit(1)
+        with open(JOURNAL_JSONL, "w", encoding="utf-8") as f:
+            for r in records:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+        print(json.dumps({"status": "verified", "reading_id": args.verify}, ensure_ascii=False))
+        return
+
+    if args.stats:
+        card_freq = Counter()
+        elem_freq = Counter()
+        rev_total = 0
+        card_total = 0
+        verified_count = 0
+        for r in records:
+            if r.get("outcome_verification"):
+                verified_count += 1
+            for c in r["cards_summary"]:
+                card_freq[c["name_zh"]] += 1
+                elem_freq[c["element"]] += 1
+                card_total += 1
+                if c["orientation"] == "reversed":
+                    rev_total += 1
+        print(json.dumps({
+            "total_readings": len(records),
+            "verified_readings": verified_count,
+            "total_cards_drawn": card_total,
+            "reversal_rate": round(rev_total / card_total, 3) if card_total else 0,
+            "element_distribution": dict(elem_freq),
+            "top_drawn_cards": card_freq.most_common(10)
+        }, ensure_ascii=False, indent=2))
+        return
+
+    print(json.dumps({"total_readings": len(records), "recent": records[-10:]}, ensure_ascii=False, indent=2))
+
+
+def main():
+    p = argparse.ArgumentParser(description="3D Esoteric Tarot Deterministic Engine")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    pd = sub.add_parser("draw", help="True random draw + Golden Dawn & Visual analysis")
+    pd.add_argument("--spread", choices=list(SPREADS.keys()), default="three_card")
+    pd.add_argument("--count", type=int, default=None)
+    pd.add_argument("--rev-prob", type=float, default=0.30)
+    pd.add_argument("--no-reversed", action="store_true")
+    pd.add_argument("--seed", type=int, default=None)
+    pd.add_argument("--with-iching", action="store_true")
+    pd.add_argument("--question", type=str, default="")
+    pd.add_argument("--save", action="store_true")
+    pd.set_defaults(func=cmd_draw)
+
+    pm = sub.add_parser("manual", help="Analyze physical deck cards drawn by the user")
+    pm.add_argument("--cards", type=str, required=True, help="Comma-separated cards, e.g. '宝剑骑士,圣杯五:rev,隐士'")
+    pm.add_argument("--spread", type=str, default="")
+    pm.add_argument("--with-iching", action="store_true")
+    pm.add_argument("--question", type=str, default="")
+    pm.add_argument("--save", action="store_true")
+    pm.set_defaults(func=cmd_manual)
+
+    pl = sub.add_parser("lookup", help="Query a single card or filter across the 78-card 3D database")
+    pl.add_argument("--card", type=str, default="")
+    pl.add_argument("--element", type=str, default="")
+    pl.add_argument("--gaze", type=str, default="")
+    pl.add_argument("--zodiac", type=str, default="")
+    pl.set_defaults(func=cmd_lookup)
+
+    pj = sub.add_parser("journal", help="List readings, verify outcomes, or view long-term pattern stats")
+    pj.add_argument("--stats", action="store_true")
+    pj.add_argument("--verify", type=str, default="", help="reading_id to verify")
+    pj.add_argument("--outcome", type=str, default="")
+    pj.add_argument("--rating", type=int, default=0)
+    pj.set_defaults(func=cmd_journal)
+
+    args = p.parse_args()
+    args.func(args)
+
+
+if __name__ == "__main__":
+    main()

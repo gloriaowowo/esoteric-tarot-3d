@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://esoteric-tarot-skill.local/schema/tarot_3d_schema.json",
+  "title": "3D Expert Tarot Dataset Schema",
+  "description": "Three-dimensional structured tarot schema combining: (1) Deterministic Golden Dawn / Kabbalah / Astrology correspondences, (2) Verified RWS 1909 visual & clairvoyant-intuitive geometry/iconography, and (3) Expert multi-dimensional interpretation & anti-sycophancy guardrails.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset_name",
+    "cards"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "dataset_name": { "type": "string" },
+    "generated_at": { "type": "string" },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "primary_texts": { "type": "array", "items": { "type": "string" } },
+        "image_source": { "type": "string" },
+        "license": { "type": "string" }
+      }
+    },
+    "cards": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/TarotCard3D" }
+    }
+  },
+  "$defs": {
+    "Element": {
+      "type": "string",
+      "enum": ["Fire", "Water", "Air", "Earth"]
+    },
+    "TarotCard3D": {
+      "type": "object",
+      "required": [
+        "identity",
+        "dim1_esoteric",
+        "dim2_visual_clairvoyant",
+        "dim3_interpretation"
+      ],
+      "properties": {
+        "identity": {
+          "type": "object",
+          "required": ["id", "number", "name_en", "name_zh", "arcana", "suit", "rank", "rws_image_file"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^(major|wands|cups|swords|pentacles)_[0-9]{2}$" },
+            "number": { "type": "integer", "minimum": 0, "maximum": 21 },
+            "name_en": { "type": "string" },
+            "name_zh": { "type": "string" },
+            "arcana": { "type": "string", "enum": ["major", "minor"] },
+            "suit": { "type": ["string", "null"], "enum": ["wands", "cups", "swords", "pentacles", null] },
+            "rank": { "type": "string", "enum": ["major", "ace", "pip", "court"] },
+            "rws_image_file": { "type": "string" }
+          }
+        },
+        "dim1_esoteric": {
+          "type": "object",
+          "required": [
+            "book_t_title_en",
+            "book_t_title_zh",
+            "element_primary",
+            "astrology",
+            "kabbalah"
+          ],
+          "properties": {
+            "book_t_title_en": { "type": "string" },
+            "book_t_title_zh": { "type": "string" },
+            "element_primary": { "$ref": "#/$defs/Element" },
+            "court_dual_element": {
+              "type": ["object", "null"],
+              "properties": {
+                "rws_common": { "type": "string" },
+                "golden_dawn_book_t": { "type": "string" },
+                "lineage_note_zh": { "type": "string" }
+              }
+            },
+            "astrology": {
+              "type": "object",
+              "required": ["attribution_type", "planet", "zodiac", "decan_number", "zodiac_degrees"],
+              "properties": {
+                "attribution_type": {
+                  "type": "string",
+                  "enum": ["element_mother_letter", "planet", "zodiac", "decan", "court_zodiac_span", "suit_root"]
+                },
+                "planet": { "type": ["string", "null"] },
+                "zodiac": { "type": ["string", "null"] },
+                "decan_number": { "type": ["integer", "null"], "enum": [1, 2, 3, null] },
+                "zodiac_degrees": { "type": ["string", "null"] },
+                "astrological_essence_zh": { "type": "string" }
+              }
+            },
+            "kabbalah": {
+              "type": "object",
+              "required": ["tree_node_type", "pillar", "king_scale_color"],
+              "properties": {
+                "tree_node_type": { "type": "string", "enum": ["path", "sephirah", "court_world_bridge"] },
+                "sephirah_number": { "type": ["integer", "null"], "minimum": 1, "maximum": 10 },
+                "sephirah_name": { "type": ["string", "null"] },
+                "sephirah_zh": { "type": ["string", "null"] },
+                "path_number": { "type": ["integer", "null"], "minimum": 11, "maximum": 32 },
+                "path_connects": { "type": ["array", "null"], "items": { "type": "string" } },
+                "hebrew_letter": { "type": ["string", "null"] },
+                "hebrew_letter_name": { "type": ["string", "null"] },
+                "hebrew_letter_meaning": { "type": ["string", "null"] },
+                "pillar": { "type": "string", "enum": ["Mercy", "Severity", "Mildness", "Bridge_Mercy_Mildness", "Bridge_Severity_Mildness", "Bridge_Mercy_Severity"] },
+                "four_worlds": { "type": ["string", "null"], "enum": ["Atziluth", "Briah", "Yetzirah", "Assiah", null] },
+                "king_scale_color": { "type": "string" }
+              }
+            },
+            "eastern_resonance": {
+              "type": "object",
+              "description": "Non-dogmatic symbolic resonance with Chinese metaphysics (Wuxing / I Ching), explicitly framed as comparative analogy rather than rigid 1-to-1 equivalence.",
+              "properties": {
+                "wuxing_affinity": { "type": "string" },
+                "iching_hexagram_resonance": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["number", "name_zh", "rationale_zh"],
+                    "properties": {
+                      "number": { "type": "integer", "minimum": 1, "maximum": 64 },
+                      "name_zh": { "type": "string" },
+                      "rationale_zh": { "type": "string" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dim2_visual_clairvoyant": {
+          "type": "object",
+          "required": [
+            "source_deck",
+            "verified_by_image_inspection",
+            "spatial_geometry",
+            "color_and_atmosphere",
+            "iconography",
+            "clairvoyant_hooks_zh",
+            "waite_1910_desc_excerpt"
+          ],
+          "properties": {
+            "source_deck": { "type": "string" },
+            "verified_by_image_inspection": { "type": "boolean" },
+            "spatial_geometry": {
+              "type": "object",
+              "required": [
+                "figure_count",
+                "primary_gaze_direction",
+                "body_facing",
+                "motion_vector",
+                "spatial_openness",
+                "interpersonal_dynamic"
+              ],
+              "properties": {
+                "figure_count": { "type": "integer", "minimum": 0 },
+                "primary_gaze_direction": {
+                  "type": "string",
+                  "enum": ["left", "right", "front", "up_left", "up_right", "down_left", "down_right", "mixed", "none"]
+                },
+                "body_facing": {
+                  "type": "string",
+                  "enum": ["left", "right", "front", "back", "falling", "mixed", "none"]
+                },
+                "motion_vector": {
+                  "type": "string",
+                  "enum": ["toward_left", "toward_right", "downward_fall", "upward", "static_grounded", "static_suspended", "turbulent"]
+                },
+                "spatial_openness": {
+                  "type": "string",
+                  "enum": ["open_expansive", "constrained_enclosed", "cliff_threshold", "high_summit", "storm_chaotic", "still_plain"]
+                },
+                "interpersonal_dynamic": {
+                  "type": "string",
+                  "enum": ["solitary", "solitary_with_animal", "shared_crisis", "duel_conflict", "harmony", "hierarchy", "none"]
+                },
+                "horizon_or_exit_cue_zh": { "type": "string" }
+              }
+            },
+            "color_and_atmosphere": {
+              "type": "object",
+              "required": ["dominant_colors", "sky_weather", "light_source", "temperature", "sensory_tone_zh"],
+              "properties": {
+                "dominant_colors": { "type": "array", "items": { "type": "string" } },
+                "sky_weather": { "type": "string" },
+                "light_source": { "type": "string" },
+                "temperature": { "type": "string", "enum": ["warm", "cold", "high_contrast", "muted_neutral"] },
+                "sensory_tone_zh": { "type": "string" },
+                "sensory_tone_en": { "type": "string" }
+              }
+            },
+            "iconography": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "required": ["object_en", "object_zh", "position_in_frame", "visual_detail", "symbolic_meaning_zh"],
+                "properties": {
+                  "object_en": { "type": "string" },
+                  "object_zh": { "type": "string" },
+                  "position_in_frame": { "type": "string" },
+                  "visual_detail": { "type": "string" },
+                  "symbolic_meaning_zh": { "type": "string" }
+                }
+              }
+            },
+            "clairvoyant_hooks_zh": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            },
+            "waite_1910_desc_excerpt": { "type": "string" }
+          }
+        },
+        "dim3_interpretation": {
+          "type": "object",
+          "required": [
+            "core_archetype_zh",
+            "core_archetype_en",
+            "upright_core_zh",
+            "upright_shadow_warning_zh",
+            "reversed_5d_matrix",
+            "domain_slices",
+            "anti_cliche_rules_zh",
+            "cross_card_hooks_zh"
+          ],
+          "properties": {
+            "core_archetype_zh": { "type": "string" },
+            "core_archetype_en": { "type": "string" },
+            "upright_core_zh": { "type": "string" },
+            "upright_shadow_warning_zh": { "type": "string" },
+            "reversed_5d_matrix": {
+              "type": "object",
+              "required": ["blocked", "internalized", "excessive", "delayed", "shadow_or_release"],
+              "properties": {
+                "blocked": { "type": "string" },
+                "internalized": { "type": "string" },
+                "excessive": { "type": "string" },
+                "delayed": { "type": "string" },
+                "shadow_or_release": { "type": "string" }
+              }
+            },
+            "domain_slices": {
+              "type": "object",
+              "required": ["love_relationship", "career_decision", "inner_psyche"],
+              "properties": {
+                "love_relationship": { "type": "string" },
+                "career_decision": { "type": "string" },
+                "inner_psyche": { "type": "string" }
+              }
+            },
+            "anti_cliche_rules_zh": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            },
+            "cross_card_hooks_zh": {
+              "type": "array",
+              "minItems": 2,
+              "items": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

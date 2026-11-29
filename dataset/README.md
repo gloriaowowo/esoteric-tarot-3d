@@ -1,0 +1,118 @@
+---
+language:
+- zh
+- en
+license: mit
+pretty_name: Esoteric Tarot 3D — Golden Dawn, RWS 1909 Visual Geometry & Expert Reading Dataset
+size_categories:
+- n<1K
+task_categories:
+- image-to-text
+- visual-question-answering
+- text-generation
+tags:
+- tarot
+- esotericism
+- golden-dawn
+- kabbalah
+- multimodal
+- visual-reasoning
+- symbolism
+- iconographic-analysis
+- anti-sycophancy
+- benchmark
+- chinese
+- english
+- rider-waite-smith
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: metadata.jsonl
+---
+
+# Esoteric Tarot 3D (`esoteric-tarot-3d-master-78`)
+
+**The first open-source, image-verified 3D Tarot Expert Dataset** linking **1909 Rider–Waite–Smith (RWS)** card scans with Golden Dawn correspondences, verified visual sightline geometry, and anti-sycophancy interpretation rules.
+
+* **GitHub Repository (Engine + MCP Server + Agent Skill):** [gloriaowowo/esoteric-tarot-3d](https://github.com/gloriaowowo/esoteric-tarot-3d)
+* **Interactive Live Workbench & 78-Card Atlas:** [gloriaowowo.github.io/esoteric-tarot-3d](https://gloriaowowo.github.io/esoteric-tarot-3d/)
+
+1. **Dimension 1 — Deterministic Western Esoteric & Comparative Graph (`dim1_esoteric`)**
+   * Hermetic Order of the Golden Dawn (*Book T*) official card titles (EN/ZH)
+   * Complete **36 Chaldean astrological decans** (12 signs × 3 decans, 100% invariant-tested)
+   * Complete **Kabbalah Tree of Life** mapping: 22 Paths (11–32) with Hebrew letters & King Scale colors (*Liber 777*), 10 Sephiroth, Three Pillars, and Four Worlds
+   * Explicit **Court Card dual-element lineage** preserving both modern RWS and classical *Book T* attributions
+   * Comparative **Eastern symbolic resonance** (Wuxing / King Wen *I Ching* hexagram analogies, explicitly framed as non-dogmatic comparative references)
+2. **Dimension 2 — Image-Verified Visual & Clairvoyant-Intuitive Geometry (`dim2_visual_clairvoyant`)**
+   * Every single card (**78/78**) was directly inspected against the 1909 Pamela Colman Smith artwork (`verified_by_image_inspection: true`)
+   * Structured spatial & sightline geometry (`primary_gaze_direction`, `body_facing`, `motion_vector`, `figure_count`, `spatial_openness`, `interpersonal_dynamic`, `light_source`, `temperature`) enabling **deterministic cross-card sightline and blindspot analysis**
+   * **290 verified iconography objects** with frame positions and symbolic meanings + **234 clairvoyant/visual-intuitive reading hooks** + A.E. Waite (1910) *Pictorial Key* primary excerpts
+3. **Dimension 3 — Expert Interpretation, 5D Reversals & Anti-Sycophancy Guardrails (`dim3_interpretation`)**
+   * Honest upright core + explicit upright shadow/warning (preventing sugarcoating)
+   * **5-dimensional reversed decoding matrix** (`blocked`, `internalized`, `excessive`, `delayed`, `shadow_or_release`) — replacing naive opposite-word lookup
+   * High-frequency domain slices (`love_relationship`, `career_decision`, `inner_psyche`)
+   * **156 card-specific anti-cliché / anti-sycophancy rules** + cross-card interaction hooks
+
+---
+
+## Why This Dataset Exists (Verified Visual Catches LLMs Regularly Hallucinate)
+
+Text-only LLMs routinely hallucinate RWS card directions, counts, and iconography from folklore rather than the actual 1909 artwork. Direct inspection across all 78 cards surfaced dozens of concrete visual ground-truth signals encoded here:
+
+* **Facing direction myths:** *The Fool*, *Knight of Swords*, *Five of Cups*, *The Hermit*, *Two of Wands*, and *King of Wands* all face **LEFT** in RWS 1909 — not right.
+* **Text vs. Artwork divergences:**
+  * *Ace of Cups*: Pamela Colman Smith drew **5 overflowing streams** (the 5 senses), contradicting Waite's 1910 prose ("four streams").
+  * *The Chariot*: The charioteer holds a **wand/scepter** and **no reins**, despite Waite's prose mentioning a "drawn sword".
+  * *High Priestess*: Black pillar **B** stands on the viewer's **left** and white pillar **J** on the **right**.
+* **Hidden visual storytelling details:**
+  * *Five of Cups*: Both **red and green** liquids spill from the 3 prone cups, while the bridge to the left-bank castle lies **behind him on the right** past the 2 upright cups.
+  * *Seven of Swords*: The figure grabs 5 swords by their **bare blades in glaring yellow daylight** (not night) while walking left and glancing right.
+  * *Six of Cups*: Contains **3 figures**, not 2 — a third robed figure with a staff walks away in the mid-left background.
+  * *Wheel of Fortune* vs. *The World*: All four corner fixed-sign creatures hold **open books** in *Wheel*, whereas in *The World* their books vanish (embodied mastery).
+  * *Wands Court progression*: Page & Knight wear **open-ended salamanders** on their tunics, while the King wears **closed tail-biting Ouroboros salamanders** plus a live salamander at his feet.
+
+---
+
+## Dataset Statistics (All 78 RWS 1909 Cards Verified)
+
+| Metric | Value |
+| :--- | :--- |
+| Total Cards (`verified_by_image_inspection: true`) | **78** (22 Major + 56 Minor) |
+| Verified Iconography Objects | **290** |
+| Clairvoyant / Visual Reading Hooks | **234** |
+| Card-Specific Anti-Cliché / Anti-Sycophancy Rules | **156** |
+| 5D Reversed Decoding Entries | **390** (78 × 5) |
+| Golden Dawn Elements | Fire `21` · Air `19` · Water `19` · Earth `19` |
+| Body Facing Distribution (78 RWS) | `front`: 29 · `left`: 14 · `right`: 12 · `none`: 9 · `mixed`: 8 · `back`: 5 · `falling`: 1 |
+| Primary Gaze Distribution (78 RWS) | Leftward (`left`/`down_left`/`up_left`): 20 · Rightward (`right`/`down_right`/`up_right`): 18 · `front`: 16 · `mixed`: 13 · `none`: 11 |
+| Color Temperature | `warm`: 30 · `high_contrast`: 19 · `muted_neutral`: 18 · `cold`: 11 |
+
+---
+
+## Quick Usage
+
+```python
+import json
+from datasets import load_dataset
+
+# Load via Hugging Face Datasets (includes 1909 RWS public-domain images + flat & nested JSON columns)
+ds = load_dataset("gigiiii2025/esoteric-tarot-3d", split="train")
+
+sample = ds[0]
+print(sample["name_en"], sample["name_zh"], sample["gaze_direction"], sample["body_facing"])
+
+# Parse full nested 3D dimensions
+dim1 = json.loads(sample["dim1_esoteric_json"])
+dim2 = json.loads(sample["dim2_visual_clairvoyant_json"])
+dim3 = json.loads(sample["dim3_interpretation_json"])
+print(dim2["clairvoyant_hooks_zh"])
+```
+
+---
+
+## Provenance & Licensing
+
+* **Dataset & Schema License:** `MIT`
+* **Primary Public-Domain Texts:** A.E. Waite, *The Pictorial Key to the Tarot* (1910); Hermetic Order of the Golden Dawn, *Book T*; Aleister Crowley, *Liber 777* (1909, via `adamblvck/open_777`, MIT); Golden Dawn decan cross-checks via `Tarotoo-com/tarotoo-tarot-dataset` (MIT).
+* **Card Artwork:** 1909 Rider–Waite–Smith public-domain scans sourced via `metabismuth/tarot-json` (MIT; public domain in the United States — users in other jurisdictions should verify local copyright terms for historic scans).
