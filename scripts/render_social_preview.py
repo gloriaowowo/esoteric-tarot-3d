@@ -86,14 +86,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     align-items: center;
     justify-content: center;
     gap: 24px;
-    margin-top: 52px;
+    margin-top: 44px;
     position: relative;
     z-index: 2;
   }
 
   .tarot-card {
     position: relative;
-    width: 170px;
+    width: 166px;
     border-radius: 10px;
     padding: 4px;
     background: linear-gradient(160deg, rgba(232, 200, 128, 0.72), rgba(118, 95, 48, 0.35));
@@ -111,14 +111,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   .tarot-card img {
     display: block;
     width: 100%;
-    height: 278px;
+    height: 264px;
     object-fit: cover;
     border-radius: 6px;
   }
 
   .lantern-glow {
     position: absolute;
-    top: 104px;
+    top: 96px;
     left: 416px;
     width: 110px;
     height: 110px;
@@ -132,11 +132,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     display: flex;
     justify-content: center;
     gap: 24px;
-    margin-top: 14px;
+    margin-top: 12px;
     width: 100%;
   }
   .cap {
-    width: 170px;
+    width: 166px;
     text-align: center;
   }
   .cap .name {
@@ -154,21 +154,21 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   }
 
   .story-quote {
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid rgba(218, 188, 122, 0.22);
-    width: 576px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(218, 188, 122, 0.24);
+    width: 616px;
     text-align: center;
     font-family: "Baskerville", "Georgia", serif;
     font-style: italic;
-    font-size: 17px;
-    line-height: 1.48;
-    color: #f3e4bc;
+    font-size: 21px;
+    line-height: 1.42;
+    color: #f7ebd0;
     letter-spacing: 0.15px;
   }
   .story-quote em {
     font-style: italic;
-    color: #e8c87e;
+    color: #f0d082;
   }
 
   /* RIGHT EDITORIAL COPY */
