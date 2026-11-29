@@ -33,6 +33,20 @@ Most AI tarot tools are a 78-line keyword table wrapped in a sycophantic prompt.
 
 ---
 
+## How Is This Different from Other Tarot Repos & MCPs?
+
+| Capability | Generic AI Tarot Prompts | Typical Tarot JSON / MCPs | **Esoteric Tarot 3D** |
+| :--- | :---: | :---: | :---: |
+| **Image-Verified 1909 RWS Visual Geometry** (`facing`, `gaze`, `290` symbols) | ❌ Hallucinates directions | ❌ Text keywords only | ✅ **78/78 Verified Scans** |
+| **Deterministic Cross-Card Sightlines & Blindspots** | ❌ None | ❌ None | ✅ **Computed before LLM** |
+| **Golden Dawn Dignities + 36 Decans + 22 Kabbalah Paths** | ⚠️ Frequent hallucinations | ⚠️ Static / incomplete | ✅ **100% Unit-Tested Engine** |
+| **5D Reversed Decoding** (beyond naive opposite words) | ❌ Opposite word | ❌ Opposite word | ✅ **390 Entries (5D Matrix)** |
+| **Physical Deck Manual Input + Custom Deck Photo Mode** | ❌ Digital draw only | ⚠️ Rare | ✅ **First-Class Support** |
+| **Anti-Sycophancy Guardrails & Blind Eval Rubric** | ❌ Sugarcoats hard cards | ❌ None | ✅ **156 Rules + 30-Spread Rubric** |
+| **Zero-Dep MCP + Agent Skill + Live Interactive Workbench** | ❌ Prompt only | ⚠️ Node / API deps | ✅ **Python Stdlib + GitHub Pages** |
+
+---
+
 ## 6 Visual & Primary-Text Traps Most LLMs Fail (Verified Against 1909 RWS Scans)
 
 Direct inspection of all 78 Pamela Colman Smith (1909) scans surfaced striking ground-truth details that text-only LLMs routinely hallucinate:
