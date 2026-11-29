@@ -33,10 +33,25 @@ configs:
 
 # Esoteric Tarot 3D (`esoteric-tarot-3d-master-78`)
 
+![Esoteric Tarot 3D](https://raw.githubusercontent.com/gloriaowowo/esoteric-tarot-3d/main/assets/social_preview.png)
+
 **The first open-source, image-verified 3D Tarot Expert Dataset** linking **1909 Rider–Waite–Smith (RWS)** card scans with Golden Dawn correspondences, verified visual sightline geometry, and anti-sycophancy interpretation rules.
 
 * **GitHub Repository (Engine + MCP Server + Agent Skill):** [gloriaowowo/esoteric-tarot-3d](https://github.com/gloriaowowo/esoteric-tarot-3d)
 * **Interactive Live Workbench & 78-Card Atlas:** [gloriaowowo.github.io/esoteric-tarot-3d](https://gloriaowowo.github.io/esoteric-tarot-3d/)
+
+---
+
+## How This Dataset Differs from Existing Tarot Datasets
+
+| Feature | Typical Tarot Image / Text Datasets (HF / Kaggle) | Synthetic LLM Tarot Datasets | **Esoteric Tarot 3D (This Dataset)** |
+| :--- | :---: | :---: | :---: |
+| **1909 RWS Image-Verified Visual Geometry** (`body_facing`, `gaze_direction`, `motion_vector`, `temperature`) | ❌ Raw image + keywords only | ❌ No visual grounding | ✅ **78/78 Directly Verified Scans** |
+| **Structured Iconography Objects & Frame Positions** | ❌ Unstructured prose | ❌ Often hallucinated | ✅ **290 Verified Objects + 234 Visual Hooks** |
+| **Golden Dawn *Book T* + *Liber 777* + 36 Decans** | ⚠️ Partial / unvalidated | ⚠️ Frequent errors | ✅ **100% Unit-Tested Invariants** |
+| **5D Reversed Card Matrix** | ❌ Single opposite keyword | ⚠️ Generic / inconsistent | ✅ **390 Structured 5D Entries** |
+| **Anti-Sycophancy / Anti-Cliché Guardrails** | ❌ None | ❌ Heavy sycophancy | ✅ **156 Card-Specific Rules + Eval Rubric** |
+| **Bilingual Support + Comparative *I Ching* Resonance** | ❌ English only | ❌ English only | ✅ **Full Chinese & English (MIT)** |
 
 1. **Dimension 1 — Deterministic Western Esoteric & Comparative Graph (`dim1_esoteric`)**
    * Hermetic Order of the Golden Dawn (*Book T*) official card titles (EN/ZH)
