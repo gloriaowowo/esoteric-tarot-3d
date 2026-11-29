@@ -1,184 +1,388 @@
 #!/usr/bin/env python3
 """
-Render a 1280x640 GitHub Social Preview & README hero visual card using the actual
-1909 Rider-Waite-Smith scans (Knight of Swords, Five of Cups, The Hermit) overlaid
-with deterministic sightline arrows, Golden Dawn Elemental Dignity scores, and
-dataset stats.
+Render a minimalist, gallery-editorial 1280x640 pure-English GitHub Social Preview
+using headless Chrome at 2x Retina DPR + LANCZOS downsampling for razor-sharp
+typography, studio shadows, and fine SVG sightline arcs over the real 1909 RWS scans.
 """
 
 import os
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import subprocess
+import tempfile
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG_DIR = os.path.join(ROOT, "dataset/images")
 OUT_PATH = os.path.join(ROOT, "assets/social_preview.png")
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
-FONT_SERIF_BOLD = "/System/Library/Fonts/Supplemental/Georgia Bold.ttf"
-FONT_SERIF = "/System/Library/Fonts/Supplemental/Georgia.ttf"
-FONT_CJK = "/System/Library/Fonts/Hiragino Sans GB.ttc"
-FONT_SANS = "/System/Library/Fonts/HelveticaNeue.ttc"
+HTML_TEMPLATE = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: #08090f;
+    color: #f4efe4;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1280px;
+    height: 640px;
+    background:
+      radial-gradient(ellipse 680px 520px at 29% 52%, rgba(212, 176, 98, 0.14) 0%, rgba(212, 176, 98, 0.03) 45%, transparent 72%),
+      radial-gradient(ellipse 560px 440px at 84% 24%, rgba(92, 118, 198, 0.12) 0%, transparent 68%),
+      linear-gradient(135deg, #090a12 0%, #0d101c 52%, #0a0b13 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 72px;
+  }
 
+  /* Subtle celestial astrolabe geometry */
+  .astrolabe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
 
-def load_font(path, size, index=0):
-    try:
-        return ImageFont.truetype(path, size, index=index)
-    except Exception:
-        return ImageFont.load_default()
+  /* Fine editorial frame */
+  .frame {
+    position: absolute;
+    inset: 22px;
+    border: 1px solid rgba(216, 184, 114, 0.22);
+    border-radius: 14px;
+    pointer-events: none;
+  }
 
+  /* LEFT VISUAL STAGE */
+  .stage {
+    position: relative;
+    width: 630px;
+    height: 500px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 
-def draw_arrow(draw, start, end, color, width=4, head_len=13):
-    import math
-    x1, y1 = start
-    x2, y2 = end
-    draw.line([(x1, y1), (x2, y2)], fill=color, width=width)
-    angle = math.atan2(y2 - y1, x2 - x1)
-    a1 = angle + math.radians(150)
-    a2 = angle - math.radians(150)
-    p1 = (x2 + head_len * math.cos(a1), y2 + head_len * math.sin(a1))
-    p2 = (x2 + head_len * math.cos(a2), y2 + head_len * math.sin(a2))
-    draw.polygon([(x2, y2), p1, p2], fill=color)
+  .sightline-svg {
+    position: absolute;
+    top: 2px;
+    left: 0;
+    width: 630px;
+    height: 100px;
+    overflow: visible;
+    z-index: 5;
+  }
 
+  .cards-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 68px;
+    position: relative;
+    z-index: 2;
+  }
 
-def draw_pill(draw, box, fill, outline, text, font, text_color):
-    draw.rounded_rectangle(box, radius=14, fill=fill, outline=outline, width=1)
-    tb = draw.textbbox((0, 0), text, font=font)
-    tw, th = tb[2] - tb[0], tb[3] - tb[1]
-    cx = (box[0] + box[2]) / 2 - tw / 2
-    cy = (box[1] + box[3]) / 2 - th / 2 - 2
-    draw.text((cx, cy), text, font=font, fill=text_color)
+  .tarot-card {
+    position: relative;
+    width: 174px;
+    border-radius: 10px;
+    padding: 5px;
+    background: linear-gradient(160deg, rgba(232, 200, 128, 0.72), rgba(118, 95, 48, 0.35));
+    box-shadow:
+      0 26px 52px rgba(0, 0, 0, 0.68),
+      0 6px 16px rgba(0, 0, 0, 0.45);
+  }
+  .tarot-card.center {
+    transform: translateY(-10px) scale(1.03);
+    background: linear-gradient(160deg, rgba(242, 214, 146, 0.92), rgba(148, 118, 58, 0.45));
+    box-shadow:
+      0 32px 64px rgba(0, 0, 0, 0.78),
+      0 0 36px rgba(216, 180, 98, 0.16);
+  }
+  .tarot-card img {
+    display: block;
+    width: 100%;
+    height: 292px;
+    object-fit: cover;
+    border-radius: 6px;
+  }
+
+  .card-captions {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 18px;
+    width: 100%;
+  }
+  .cap {
+    width: 174px;
+    text-align: center;
+  }
+  .cap .name {
+    font-family: "Baskerville", "Georgia", serif;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+    color: #efe7d4;
+  }
+  .cap .meta {
+    margin-top: 3px;
+    font-size: 11px;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    color: rgba(186, 193, 212, 0.68);
+  }
+
+  .dignity-foot {
+    margin-top: 22px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: rgba(218, 188, 122, 0.86);
+    border-top: 1px solid rgba(218, 188, 122, 0.18);
+    padding-top: 12px;
+    width: 540px;
+    text-align: center;
+  }
+  .dignity-foot span {
+    color: rgba(244, 239, 228, 0.65);
+    margin: 0 8px;
+  }
+
+  /* RIGHT EDITORIAL COPY */
+  .editorial {
+    margin-left: 56px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: #d8b56c;
+    margin-bottom: 20px;
+  }
+
+  .title {
+    font-family: "Didot", "Baskerville", "Georgia", serif;
+    font-size: 70px;
+    font-weight: 400;
+    line-height: 1.02;
+    letter-spacing: -0.6px;
+    color: #f8f4ea;
+    margin-bottom: 24px;
+  }
+  .title .accent {
+    background: linear-gradient(120deg, #f3dc9f 0%, #c99f4d 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: 18px;
+    line-height: 1.55;
+    font-weight: 300;
+    color: rgba(224, 227, 238, 0.78);
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-bottom: 40px;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+  .stat .num {
+    font-family: "Baskerville", "Georgia", serif;
+    font-size: 28px;
+    color: #f4e6c2;
+    line-height: 1.1;
+  }
+  .stat .lbl {
+    margin-top: 5px;
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: rgba(168, 176, 198, 0.72);
+  }
+  .stat-div {
+    width: 1px;
+    height: 36px;
+    background: rgba(216, 184, 114, 0.24);
+  }
+
+  .footer-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 12px;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: rgba(182, 189, 208, 0.56);
+  }
+  .dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(216, 184, 114, 0.65);
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <!-- Subtle celestial arcs -->
+    <svg class="astrolabe" viewBox="0 0 1280 640" fill="none">
+      <circle cx="385" cy="320" r="285" stroke="rgba(216,184,114,0.08)" stroke-width="1" />
+      <circle cx="385" cy="320" r="340" stroke="rgba(216,184,114,0.045)" stroke-width="1" stroke-dasharray="3 7" />
+      <circle cx="1140" cy="110" r="210" stroke="rgba(140,168,238,0.06)" stroke-width="1" />
+      <line x1="686" y1="74" x2="686" y2="566" stroke="rgba(216,184,114,0.14)" stroke-width="1" />
+    </svg>
+    <div class="frame"></div>
+
+    <!-- LEFT: 3 real 1909 RWS scans + refined sightline arcs -->
+    <div class="stage">
+      <svg class="sightline-svg" viewBox="0 0 630 92" fill="none">
+        <defs>
+          <marker id="arr-coral" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#e8837c" />
+          </marker>
+          <marker id="arr-cyan" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#8ad8ea" />
+          </marker>
+          <marker id="arr-gold" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+            <path d="M0,0.5 L6,3.5 L0,6.5 Z" fill="#e8c87e" />
+          </marker>
+        </defs>
+
+        <!-- Left card rushes left -->
+        <path d="M 162 72 Q 112 52 60 66" stroke="#e8837c" stroke-width="1.9" marker-end="url(#arr-coral)" />
+        <text x="114" y="42" text-anchor="middle" fill="#e8837c" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">RUSHES LEFT</text>
+
+        <!-- Center card looks down-left, turning back on right -->
+        <path d="M 354 64 Q 312 46 270 66" stroke="#8ad8ea" stroke-width="1.9" marker-end="url(#arr-cyan)" />
+        <text x="315" y="34" text-anchor="middle" fill="#8ad8ea" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">BLIND TO RIGHT</text>
+
+        <!-- Right card shines lantern arc leftward toward Center's back -->
+        <path d="M 526 70 Q 464 40 406 60" stroke="#e8c87e" stroke-width="2.1" marker-end="url(#arr-gold)" />
+        <text x="480" y="38" text-anchor="middle" fill="#e8c87e" font-size="11.5" font-weight="500" letter-spacing="1.0" font-family="Helvetica Neue, sans-serif">★ LIGHTS BLINDSPOT</text>
+      </svg>
+
+      <div class="cards-row">
+        <div class="tarot-card">
+          <img src="file://__IMG_DIR__/s12.jpg" alt="Knight of Swords" />
+        </div>
+        <div class="tarot-card center">
+          <img src="file://__IMG_DIR__/c05.jpg" alt="Five of Cups" />
+        </div>
+        <div class="tarot-card">
+          <img src="file://__IMG_DIR__/m09.jpg" alt="The Hermit" />
+        </div>
+      </div>
+
+      <div class="card-captions">
+        <div class="cap">
+          <div class="name">Knight of Swords</div>
+          <div class="meta">Air · Leftward</div>
+        </div>
+        <div class="cap">
+          <div class="name">Five of Cups</div>
+          <div class="meta">Water · Geburah</div>
+        </div>
+        <div class="cap">
+          <div class="name">The Hermit</div>
+          <div class="meta">Earth · Path 20</div>
+        </div>
+      </div>
+
+      <div class="dignity-foot">
+        Golden Dawn Dignity: <strong>+1 Dignified</strong>
+        <span>·</span>
+        Deterministic Visual Sightlines
+      </div>
+    </div>
+
+    <!-- RIGHT: Luxury minimal editorial typography -->
+    <div class="editorial">
+      <div class="eyebrow">Open-Source Dataset · MCP · Agent Skill</div>
+      <div class="title">Esoteric<br/><span class="accent">Tarot 3D</span></div>
+      <div class="subtitle">
+        Image-verified 1909 Rider–Waite visual geometry,<br/>
+        Golden Dawn dignities &amp; anti-sycophancy engine.
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="num">78/78</div>
+          <div class="lbl">Verified Scans</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <div class="num">290</div>
+          <div class="lbl">Visual Symbols</div>
+        </div>
+        <div class="stat-div"></div>
+        <div class="stat">
+          <div class="num">0</div>
+          <div class="lbl">Dependencies</div>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>MIT License</span>
+        <span class="dot"></span>
+        <span>GitHub Pages Demo</span>
+        <span class="dot"></span>
+        <span>Hugging Face</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+"""
 
 
 def main():
-    W, H = 1280, 640
-    bg = Image.new("RGBA", (W, H), (11, 14, 24, 255))
-
-    # Subtle radial gold aura behind the 3 cards & right header
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(glow)
-    gd.ellipse([40, 80, 740, 560], fill=(212, 175, 92, 26))
-    gd.ellipse([760, 40, 1240, 360], fill=(78, 114, 196, 22))
-    glow = glow.filter(ImageFilter.GaussianBlur(65))
-    bg = Image.alpha_composite(bg, glow)
-    draw = ImageDraw.Draw(bg)
-
-    # Outer antique-gold double border
-    GOLD = (214, 178, 98, 255)
-    GOLD_DIM = (115, 96, 56, 255)
-    TEXT_MAIN = (244, 241, 232, 255)
-    TEXT_MUTED = (165, 173, 192, 255)
-    CYAN = (103, 212, 232, 255)
-    CORAL = (242, 108, 108, 255)
-    EMERALD = (92, 214, 152, 255)
-    PANEL_BG = (19, 24, 40, 235)
-
-    draw.rounded_rectangle([18, 18, W - 18, H - 18], radius=16, outline=GOLD_DIM, width=2)
-    draw.rounded_rectangle([26, 26, W - 26, H - 26], radius=12, outline=(52, 58, 82, 255), width=1)
-
-    # Fonts
-    f_kicker = load_font(FONT_SANS, 14, index=1)
-    f_title = load_font(FONT_SERIF_BOLD, 42)
-    f_sub_zh = load_font(FONT_CJK, 19, index=0)
-    f_card_title = load_font(FONT_CJK, 16, index=0)
-    f_card_sub = load_font(FONT_SANS, 13, index=0)
-    f_badge = load_font(FONT_CJK, 13, index=0)
-    f_pill = load_font(FONT_SANS, 14, index=1)
-    f_box_hdr = load_font(FONT_CJK, 15, index=0)
-    f_box_body = load_font(FONT_CJK, 13, index=0)
-    f_small = load_font(FONT_SANS, 12, index=0)
-
-    # === LEFT HALF: 3 REAL 1909 RWS CARDS + VISUAL SIGHTLINES + DIGNITIES ===
-    draw.text((54, 46), "LIVE DETERMINISTIC SIGHTLINE & ELEMENTAL DIGNITY DEMO", font=f_kicker, fill=GOLD)
-    draw.text((54, 68), "无需 LLM 脑补 · 100% 源自 1909 原图核验与金色黎明规则引擎", font=f_badge, fill=TEXT_MUTED)
-
-    card_specs = [
-        ("s12.jpg", "宝剑骑士", "Knight of Swords · Air", "MOTION: LEFT (rushing out)", 62),
-        ("c05.jpg", "圣杯五",   "Five of Cups · Water",   "GAZE: DOWN-LEFT (blind right)", 276),
-        ("m09.jpg", "隐士",     "The Hermit · Earth",     "LANTERN: LEFT (lights back)", 490),
-    ]
-    cw, ch = 178, 304
-    cy = 132
-
-    for fname, zh, en, cue, cx in card_specs:
-        # Card shadow + gold frame
-        draw.rounded_rectangle([cx - 4, cy - 4, cx + cw + 4, cy + ch + 4], radius=10, fill=(26, 31, 50, 255), outline=GOLD, width=2)
-        im = Image.open(os.path.join(IMG_DIR, fname)).convert("RGBA").resize((cw, ch), Image.Resampling.LANCZOS)
-        bg.paste(im, (cx, cy), im)
-
-        # Card caption below
-        tb = draw.textbbox((0, 0), zh, font=f_card_title)
-        draw.text((cx + (cw - (tb[2] - tb[0])) / 2, cy + ch + 12), zh, font=f_card_title, fill=TEXT_MAIN)
-        tb2 = draw.textbbox((0, 0), en, font=f_card_sub)
-        draw.text((cx + (cw - (tb2[2] - tb2[0])) / 2, cy + ch + 36), en, font=f_card_sub, fill=TEXT_MUTED)
-
-        # Cue pill
-        draw_pill(draw, [cx + 4, cy + ch + 58, cx + cw - 4, cy + ch + 84], (22, 28, 48, 255), GOLD_DIM, cue, f_small, GOLD)
-
-    # Sightline arrows ABOVE cards showing exact RWS 1909 geometry!
-    # Left card rushes left
-    draw_arrow(draw, (180, 114), (72, 114), CORAL, width=4)
-    draw.text((88, 92), "← 冲离", font=f_badge, fill=CORAL)
-
-    # Center card gazes down-left, back turned to right
-    draw_arrow(draw, (395, 114), (318, 114), CYAN, width=4)
-    draw.text((314, 92), "↙ 盯三倒杯(背对右)", font=f_badge, fill=CYAN)
-
-    # Right card shines 6-pointed star lantern leftward onto Center's back!
-    draw_arrow(draw, (604, 114), (456, 114), GOLD, width=4)
-    draw.text((488, 92), "★ 六芒星光照背后", font=f_badge, fill=GOLD)
-
-    # Elemental Dignity connectors at bottom-left
-    draw.rounded_rectangle([54, 540, 676, 594], radius=12, fill=PANEL_BG, outline=GOLD_DIM, width=1)
-    draw.text((74, 549), "Golden Dawn Elemental Dignities（主牌：圣杯五 · Water）", font=f_badge, fill=GOLD)
-    draw.text((74, 571), "Air + Water: 中性 (0)   |   Earth + Water: 水土滋养 (+1)   >>   净分 +1 尊贵增强", font=f_badge, fill=EMERALD)
-
-    # Vertical divider
-    draw.line([(710, 48), (710, H - 48)], fill=(48, 56, 82, 255), width=1)
-
-    # === RIGHT HALF: EDITORIAL TITLE + STATS + RAW LLM VS 3D ENGINE CONTRAST ===
-    rx = 742
-    draw.text((rx, 50), "OPEN-SOURCE DATASET · MCP · AGENT SKILL", font=f_kicker, fill=GOLD)
-    draw.text((rx, 76), "Esoteric Tarot 3D", font=f_title, fill=TEXT_MAIN)
-    draw.text((rx, 132), "首个 78 张 1909 原图核验的三维塔罗专家库", font=f_sub_zh, fill=(224, 200, 142, 255))
-
-    # 3 Stat pills
-    draw_pill(draw, [rx, 174, rx + 236, 208], (28, 36, 58, 255), GOLD, "78 / 78 RWS Image-Verified", f_pill, TEXT_MAIN)
-    draw_pill(draw, [rx + 248, 174, rx + 494, 208], (28, 36, 58, 255), CYAN, "290 Symbols · 234 Visual Hooks", f_pill, CYAN)
-    draw_pill(draw, [rx, 218, rx + 236, 252], (28, 36, 58, 255), EMERALD, "36 Decans · 22 Kabbalah Paths", f_pill, EMERALD)
-    draw_pill(draw, [rx + 248, 218, rx + 494, 252], (28, 36, 58, 255), CORAL, "156 Anti-Sycophancy Rules", f_pill, CORAL)
-
-    # Comparison Box 1: Raw LLM
-    draw.rounded_rectangle([rx, 276, rx + 494, 412], radius=12, fill=(38, 20, 26, 220), outline=(145, 62, 68, 255), width=1)
-    # Crisp vector X badge
-    draw.ellipse([rx + 18, 290, rx + 36, 308], fill=CORAL)
-    draw.line([(rx + 23, 295), (rx + 31, 303)], fill=(18, 12, 14, 255), width=2)
-    draw.line([(rx + 31, 295), (rx + 23, 303)], fill=(18, 12, 14, 255), width=2)
-    draw.text((rx + 46, 291), "普通裸大模型解塔罗的典型翻车", font=f_box_hdr, fill=CORAL)
-    bad_lines = [
-        "• 视觉幻觉：把愚者/宝剑骑士朝向说反、把宝剑七脑补成黑夜",
-        "• 规则失真：漏算邻牌元素生克，把逆位粗暴翻译成反义词",
-        "• 讨好鸡汤：抽到高塔/圣杯五仍硬圆“宇宙正在为你对齐”",
-    ]
-    for idx, line in enumerate(bad_lines):
-        draw.text((rx + 18, 322 + idx * 27), line, font=f_box_body, fill=(228, 206, 208, 255))
-
-    # Comparison Box 2: Esoteric Tarot 3D
-    draw.rounded_rectangle([rx, 428, rx + 494, 594], radius=12, fill=(18, 34, 34, 225), outline=(66, 152, 118, 255), width=1)
-    # Crisp vector checkmark badge
-    draw.ellipse([rx + 18, 442, rx + 36, 460], fill=EMERALD)
-    draw.line([(rx + 22, 451), (rx + 26, 455), (rx + 32, 447)], fill=(12, 24, 20, 255), width=2)
-    draw.text((rx + 46, 443), "Esoteric Tarot 3D 确定性骨架 + 专家纪律", font=f_box_hdr, fill=EMERALD)
-    good_lines = [
-        "• 真图视觉几何：自动推演跨牌视线交汇、盲区背离与光源指向",
-        "• 金色黎明硬算：元素尊贵度 + 卡巴拉三柱 + 十度区间零幻觉",
-        "• 支持实体牌录入 + 拍图灵视 + 易经三钱互证 + 验卦日记",
-        "• MIT 开源 · 零依赖 Python CLI · 标准 MCP Server · HF 数据集",
-    ]
-    for idx, line in enumerate(good_lines):
-        draw.text((rx + 18, 474 + idx * 27), line, font=f_box_body, fill=(216, 240, 228, 255))
-
+    html = HTML_TEMPLATE.replace("__IMG_DIR__", IMG_DIR)
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
-    bg.convert("RGB").save(OUT_PATH, "PNG", optimize=True)
-    print("✅ Saved 1280x640 social preview ->", OUT_PATH)
+    with tempfile.TemporaryDirectory() as td:
+        html_path = os.path.join(td, "preview.html")
+        raw_png = os.path.join(td, "raw_2x.png")
+        with open(html_path, "w", encoding="utf-8") as f:
+            f.write(html)
+
+        cmd = [
+            CHROME,
+            "--headless=new",
+            "--disable-gpu",
+            "--hide-scrollbars",
+            "--force-device-scale-factor=2",
+            "--window-size=1280,640",
+            f"--screenshot={raw_png}",
+            f"file://{html_path}",
+        ]
+        subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        im = Image.open(raw_png).convert("RGB")
+        if im.size != (1280, 640):
+            im = im.resize((1280, 640), Image.Resampling.LANCZOS)
+        im.save(OUT_PATH, "PNG", optimize=True)
+        print(f"✅ Rendered gallery-editorial 1280x640 social preview -> {OUT_PATH}")
 
 
 if __name__ == "__main__":
