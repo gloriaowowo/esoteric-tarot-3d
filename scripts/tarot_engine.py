@@ -175,6 +175,30 @@ def cast_iching_hexagram(rng):
     }
 
 
+FLIP_GAZE_180 = {
+    "left": "right", "right": "left",
+    "up_left": "down_right", "down_right": "up_left",
+    "down_left": "up_right", "up_right": "down_left",
+    "front": "front", "mixed": "mixed", "none": "none",
+}
+FLIP_FACING_180 = {
+    "left": "right", "right": "left",
+    "front": "front", "back": "back",
+    "falling": "falling", "mixed": "mixed", "none": "none",
+}
+
+
+def effective_geometry(item):
+    g = item["card"]["dim2_visual_clairvoyant"]["spatial_geometry"]
+    if not item["reversed"]:
+        return g["body_facing"], g["primary_gaze_direction"], False
+    return (
+        FLIP_FACING_180.get(g["body_facing"], g["body_facing"]),
+        FLIP_GAZE_180.get(g["primary_gaze_direction"], g["primary_gaze_direction"]),
+        True,
+    )
+
+
 def analyze_spread(drawn, dignity_rules, spread_key):
     matrix = dignity_rules["matrix"]
     positions = SPREADS.get(spread_key, {}).get("positions", [])
@@ -240,17 +264,15 @@ def analyze_spread(drawn, dignity_rules, spread_key):
     if len(drawn) >= 3 and rev_count / len(drawn) >= 0.6:
         pattern_signals.append(f"高逆位比例（{rev_count}/{len(drawn)}）：能量大量内化、受阻或处于延迟调整期，先处理内部卡点再谈外部推进。")
 
-    # 3. Cross-Card Visual & Clairvoyant Sightline Analysis (100% deterministic from dim2!)
+    # 3. Cross-Card Visual & Clairvoyant Sightline Analysis (100% deterministic from dim2, accounting for 180° reversed flip!)
     visual_interactions = []
     for i in range(len(drawn) - 1):
         c1 = drawn[i]["card"]
         c2 = drawn[i + 1]["card"]
-        g1 = c1["dim2_visual_clairvoyant"]["spatial_geometry"]
-        g2 = c2["dim2_visual_clairvoyant"]["spatial_geometry"]
-        n1, n2 = c1["identity"]["name_zh"], c2["identity"]["name_zh"]
-
-        face1, face2 = g1["body_facing"], g2["body_facing"]
-        gaze1, gaze2 = g1["primary_gaze_direction"], g2["primary_gaze_direction"]
+        face1, gaze1, rev1 = effective_geometry(drawn[i])
+        face2, gaze2, rev2 = effective_geometry(drawn[i + 1])
+        n1 = c1["identity"]["name_zh"] + ("(逆位·180°翻转)" if rev1 else "")
+        n2 = c2["identity"]["name_zh"] + ("(逆位·180°翻转)" if rev2 else "")
         l1 = c1["dim2_visual_clairvoyant"]["color_and_atmosphere"]["light_source"]
         l2 = c2["dim2_visual_clairvoyant"]["color_and_atmosphere"]["light_source"]
 
@@ -261,14 +283,14 @@ def analyze_spread(drawn, dignity_rules, spread_key):
 
         if c1_looks_right and c2_looks_left:
             visual_interactions.append(
-                f"位置 {i+1}【{n1}】与位置 {i+2}【{n2}】面朝彼此（对视/能量交汇），两张牌形成直接对话、共振或正面交锋。"
+                f"位置 {i+1}【{n1}】与位置 {i+2}【{n2}】在桌面上形成面朝彼此（对视/能量交汇），两张牌产生直接对话、共振或正面交锋。"
             )
         elif c1_looks_left and c2_looks_right:
             visual_interactions.append(
-                f"位置 {i+1}【{n1}】朝左、位置 {i+2}【{n2}】朝右，两人彼此背对背离，形成显著的‘各行其是 / 视线错位’视觉张力。"
+                f"位置 {i+1}【{n1}】桌面朝左、位置 {i+2}【{n2}】桌面朝右，两人彼此背对背离，形成显著的‘各行其是 / 视线错位’视觉张力。"
             )
         elif c1_looks_left and c2_looks_left:
-            extra = f"（光源：{l2} 指向前者背后）" if "star" in l2 or "sun" in l2 or "lantern" in l2 else ""
+            extra = f"（光源：{l2} 指向前者背后）" if (not rev2 and ("star" in l2 or "sun" in l2 or "lantern" in l2)) else ""
             visual_interactions.append(
                 f"位置 {i+1}【{n1}】背对位置 {i+2}【{n2}】，而【{n2}】正从背后望向【{n1}】{extra}——前者容易忽视后者带来的提醒、支持或尾随压力。"
             )

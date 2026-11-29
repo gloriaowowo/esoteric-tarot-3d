@@ -554,6 +554,26 @@
       };
     }
 
+    const FLIP_GAZE_180 = {
+      left: "right", right: "left",
+      up_left: "down_right", down_right: "up_left",
+      down_left: "up_right", up_right: "down_left",
+      front: "front", mixed: "mixed", none: "none"
+    };
+    const FLIP_FACING_180 = {
+      left: "right", right: "left",
+      front: "front", back: "back",
+      falling: "falling", mixed: "mixed", none: "none"
+    };
+    function getEffectiveGeom(item) {
+      const g = item.card.dim2_visual_clairvoyant.spatial_geometry;
+      if (!item.reversed) return { facing: g.body_facing, gaze: g.primary_gaze_direction };
+      return {
+        facing: FLIP_FACING_180[g.body_facing] || g.body_facing,
+        gaze: FLIP_GAZE_180[g.primary_gaze_direction] || g.primary_gaze_direction
+      };
+    }
+
     function computeAnalysis(spread) {
       const mat = DIGNITY.matrix;
       const dignities = spread.map((item, i) => {
@@ -583,19 +603,20 @@
       const sightlines = [];
       for (let i = 0; i < spread.length - 1; i++) {
         const c1 = spread[i].card, c2 = spread[i + 1].card;
-        const g1 = c1.dim2_visual_clairvoyant.spatial_geometry;
-        const g2 = c2.dim2_visual_clairvoyant.spatial_geometry;
-        const n1 = c1.identity.name_zh, n2 = c2.identity.name_zh;
+        const eg1 = getEffectiveGeom(spread[i]);
+        const eg2 = getEffectiveGeom(spread[i + 1]);
+        const n1 = c1.identity.name_zh + (spread[i].reversed ? "(逆位·180°翻转)" : "");
+        const n2 = c2.identity.name_zh + (spread[i + 1].reversed ? "(逆位·180°翻转)" : "");
         const l2 = c2.dim2_visual_clairvoyant.color_and_atmosphere.light_source;
-        const r1 = g1.body_facing === "right" || g1.primary_gaze_direction.includes("right");
-        const lf1 = g1.body_facing === "left" || g1.primary_gaze_direction.includes("left");
-        const lf2 = g2.body_facing === "left" || g2.primary_gaze_direction.includes("left");
-        const r2 = g2.body_facing === "right" || g2.primary_gaze_direction.includes("right");
+        const r1 = eg1.facing === "right" || eg1.gaze.includes("right");
+        const lf1 = eg1.facing === "left" || eg1.gaze.includes("left");
+        const lf2 = eg2.facing === "left" || eg2.gaze.includes("left");
+        const r2 = eg2.facing === "right" || eg2.gaze.includes("right");
 
-        if (r1 && lf2) sightlines.push(`位置 ${i+1}【${n1}】与位置 ${i+2}【${n2}】面朝彼此（对视/能量交汇），形成直接对话或正面交锋。`);
-        else if (lf1 && r2) sightlines.push(`位置 ${i+1}【${n1}】朝左、位置 ${i+2}【${n2}】朝右，彼此背对背离，呈“视线错位 / 各行其是”张力。`);
+        if (r1 && lf2) sightlines.push(`位置 ${i+1}【${n1}】与位置 ${i+2}【${n2}】在桌面上形成面朝彼此（对视/能量交汇），产生直接对话或正面交锋。`);
+        else if (lf1 && r2) sightlines.push(`位置 ${i+1}【${n1}】桌面朝左、位置 ${i+2}【${n2}】桌面朝右，彼此背对背离，呈“视线错位 / 各行其是”张力。`);
         else if (lf1 && lf2) {
-          const lightHint = /star|sun|lantern/.test(l2) ? `（光源 ${l2} 照向其背后）` : "";
+          const lightHint = (!spread[i + 1].reversed && /star|sun|lantern/.test(l2)) ? `（光源 ${l2} 照向其背后）` : "";
           sightlines.push(`位置 ${i+1}【${n1}】背对位置 ${i+2}【${n2}】，而【${n2}】正从背后望向【${n1}】${lightHint}——前者容易忽视后者带来的提醒或转机。`);
         } else if (r1 && r2) sightlines.push(`位置 ${i+1}【${n1}】与位置 ${i+2}【${n2}】同向朝右延展，画面呈现顺向推进的展开势能。`);
 
@@ -615,7 +636,8 @@
       grid.innerHTML = currentSpread.map((item, idx) => {
         const c = item.card;
         const d1 = c.dim1_esoteric, d2 = c.dim2_visual_clairvoyant;
-        const gazeLabel = GAZE_ARROWS[d2.spatial_geometry.primary_gaze_direction] || d2.spatial_geometry.primary_gaze_direction;
+        const eg = getEffectiveGeom(item);
+        const gazeLabel = (GAZE_ARROWS[eg.gaze] || eg.gaze) + (item.reversed ? "（180°镜像）" : "");
         const kabNode = d1.kabbalah.path_number
           ? `Path ${d1.kabbalah.path_number} · ${d1.kabbalah.hebrew_letter_name}`
           : (d1.kabbalah.sephirah_number ? `Sephirah ${d1.kabbalah.sephirah_number} · ${d1.kabbalah.sephirah_name}` : `Court · ${d1.kabbalah.four_worlds}`);
