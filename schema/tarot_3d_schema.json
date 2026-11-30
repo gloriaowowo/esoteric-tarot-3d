@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://esoteric-tarot-skill.local/schema/tarot_3d_schema.json",
   "title": "3D Expert Tarot Dataset Schema",
-  "description": "Three-dimensional structured tarot schema combining: (1) Deterministic Golden Dawn / Kabbalah / Astrology correspondences, (2) Verified RWS visual & clairvoyant-intuitive geometry/iconography, and (3) Expert multi-dimensional interpretation & anti-sycophancy guardrails.",
+  "description": "Three-dimensional structured tarot schema combining: (1) Deterministic Golden Dawn / Kabbalah / Astrology correspondences, (2) Verified RWS visual & clairvoyant-intuitive geometry/iconography, and (3) Expert multi-dimensional interpretation & anti-sycophancy guardrails. Text fields are bilingual: x_zh / x_en pairs, and Chinese fields without a suffix carry an _en sibling.",
   "type": "object",
   "required": [
     "schema_version",

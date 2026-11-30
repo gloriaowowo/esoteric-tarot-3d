@@ -59,6 +59,16 @@
 
 ## 快速使用
 
+### 0. 作为 Agent Skill 安装（Claude Code、Cursor、Codex 等）
+```bash
+npx skills add gloriaowowo/esoteric-tarot-3d
+```
+或者直接克隆到 agent 的 skills 目录：
+```bash
+git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esoteric-tarot-3d
+```
+装好后直接让 agent 帮你抽塔罗即可。中文说明见 [SKILL_ZH.md](SKILL_ZH.md)，英文见 [SKILL.md](SKILL.md)。脚本和 MCP 工具默认输出英文，加 `--lang zh`（MCP 里传 `"lang": "zh"`）输出中文。
+
 ### 1. MCP Server 一键接入（Claude Desktop / Cursor / Windsurf / Antigravity）
 ```json
 {

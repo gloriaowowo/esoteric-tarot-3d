@@ -45,6 +45,12 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
+                "lang": {
+                    "type": "string",
+                    "enum": ["en", "zh"],
+                    "default": "en",
+                    "description": "Output language: English (default) or Chinese."
+                },
                 "spread": {
                     "type": "string",
                     "enum": ["daily", "three_card", "choice", "relationship", "celtic_cross"],
@@ -89,6 +95,12 @@ TOOLS = [
             "type": "object",
             "required": ["cards"],
             "properties": {
+                "lang": {
+                    "type": "string",
+                    "enum": ["en", "zh"],
+                    "default": "en",
+                    "description": "Output language: English (default) or Chinese."
+                },
                 "cards": {
                     "type": "string",
                     "description": "Comma-separated list of drawn cards, e.g. '宝剑骑士,圣杯五:rev,隐士' or 'Knight of Swords,Five of Cups,The Hermit'."
@@ -122,6 +134,12 @@ TOOLS = [
         "inputSchema": {
             "type": "object",
             "properties": {
+                "lang": {
+                    "type": "string",
+                    "enum": ["en", "zh"],
+                    "default": "en",
+                    "description": "Output language: English (default) or Chinese."
+                },
                 "card": {
                     "type": "string",
                     "description": "Card name in Chinese/English or ID (e.g. '圣杯五', 'Five of Cups', 'cups_05')."
@@ -180,6 +198,9 @@ TOOLS = [
 
 def handle_tool_call(name, arguments):
     args = arguments or {}
+    lang = args.get("lang", "en")
+    if lang not in engine.LANGS:
+        lang = "en"
     cards, dignity = engine.load_data()
 
     if name == "tarot_draw_spread":
@@ -194,12 +215,12 @@ def handle_tool_call(name, arguments):
             {"card": c, "reversed": (rng.random() < 0.30 if allow_rev else False)}
             for c in deck[:n]
         ]
-        res = engine.analyze_spread(drawn, dignity, spread)
-        iching = engine.cast_iching_hexagram(rng) if args.get("with_iching") else None
+        res = engine.analyze_spread(drawn, dignity, spread, lang)
+        iching = engine.cast_iching_hexagram(rng, lang) if args.get("with_iching") else None
         if iching:
             res["iching_cross_check"] = iching
         if args.get("save_journal"):
-            rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_draw", res, iching)
+            rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_draw", res, iching, lang)
             res["journal"] = {"reading_id": rid, "markdown_path": md_path}
         return res
 
@@ -213,12 +234,12 @@ def handle_tool_call(name, arguments):
         spread = args.get("spread") or (
             "daily" if len(drawn) == 1 else ("three_card" if len(drawn) == 3 else ("choice" if len(drawn) == 5 else "custom"))
         )
-        res = engine.analyze_spread(drawn, dignity, spread)
-        iching = engine.cast_iching_hexagram(secrets.SystemRandom()) if args.get("with_iching") else None
+        res = engine.analyze_spread(drawn, dignity, spread, lang)
+        iching = engine.cast_iching_hexagram(secrets.SystemRandom(), lang) if args.get("with_iching") else None
         if iching:
             res["iching_cross_check"] = iching
         if args.get("save_journal"):
-            rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_physical_manual", res, iching)
+            rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_physical_manual", res, iching, lang)
             res["journal"] = {"reading_id": rid, "markdown_path": md_path}
         return res
 
@@ -226,7 +247,7 @@ def handle_tool_call(name, arguments):
         if args.get("card"):
             idx = engine.build_lookup_index(cards)
             c, _ = engine.resolve_card(idx, args["card"])
-            return c
+            return engine.localize(c, lang)
         filtered = cards
         if args.get("element"):
             filtered = [c for c in filtered if c["dim1_esoteric"]["element_primary"].lower() == args["element"].lower()]
@@ -239,10 +260,10 @@ def handle_tool_call(name, arguments):
             "cards": [
                 {
                     "id": c["identity"]["id"],
-                    "name_zh": c["identity"]["name_zh"],
                     "name_en": c["identity"]["name_en"],
+                    "name_zh": c["identity"]["name_zh"],
                     "element": c["dim1_esoteric"]["element_primary"],
-                    "book_t_zh": c["dim1_esoteric"]["book_t_title_zh"],
+                    "book_t_title": c["dim1_esoteric"]["book_t_title_en" if lang == "en" else "book_t_title_zh"],
                     "gaze": c["dim2_visual_clairvoyant"]["spatial_geometry"]["primary_gaze_direction"],
                     "facing": c["dim2_visual_clairvoyant"]["spatial_geometry"]["body_facing"],
                 }

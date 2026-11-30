@@ -4,35 +4,182 @@
   "description": "Deterministic pairwise elemental interaction matrix for evaluating how adjacent cards strengthen, weaken, or neutralize a principal card in a spread.",
   "matrix": {
     "Fire": {
-      "Fire":  { "relation": "same_element", "weight": 2,  "label_zh": "同元素共振（极强）", "effect_zh": "同气相求，能量成倍放大，但需防过亢失控。" },
-      "Air":   { "relation": "friendly",     "weight": 1,  "label_zh": "风助火势（友爱增强）", "effect_zh": "主动与主动相生，想法与行动力彼此激发，局势加速展开。" },
-      "Earth": { "relation": "neutral_active", "weight": 0, "label_zh": "火土中性（略具阻力但可塑）", "effect_zh": "热情遇到现实框架，虽放慢速度，但有助于把冲动落到实处。" },
-      "Water": { "relation": "enemy",        "weight": -2, "label_zh": "水火相克（敌对削弱）", "effect_zh": "行动与情绪互相拉扯、彼此消耗，容易产生内耗或蒸汽般的剧烈冲突。" }
+      "Fire": {
+        "relation": "same_element",
+        "weight": 2,
+        "label_zh": "同元素共振（极强）",
+        "effect_zh": "同气相求，能量成倍放大，但需防过亢失控。",
+        "label_en": "Same element (very strong)",
+        "effect_en": "Like calls to like: the energy doubles. Watch for overheating and loss of control."
+      },
+      "Air": {
+        "relation": "friendly",
+        "weight": 1,
+        "label_zh": "风助火势（友爱增强）",
+        "effect_zh": "主动与主动相生，想法与行动力彼此激发，局势加速展开。",
+        "label_en": "Air feeds Fire (friendly, strengthened)",
+        "effect_en": "Two active elements feed each other: ideas and action spur one another and events speed up."
+      },
+      "Earth": {
+        "relation": "neutral_active",
+        "weight": 0,
+        "label_zh": "火土中性（略具阻力但可塑）",
+        "effect_zh": "热情遇到现实框架，虽放慢速度，但有助于把冲动落到实处。",
+        "label_en": "Fire and Earth (neutral, some resistance but workable)",
+        "effect_en": "Enthusiasm meets a practical frame. It slows down, and the slowing helps turn impulse into something solid."
+      },
+      "Water": {
+        "relation": "enemy",
+        "weight": -2,
+        "label_zh": "水火相克（敌对削弱）",
+        "effect_zh": "行动与情绪互相拉扯、彼此消耗，容易产生内耗或蒸汽般的剧烈冲突。",
+        "label_en": "Water against Fire (hostile, weakened)",
+        "effect_en": "Action and emotion pull against each other and wear each other down; expect inner friction or a clash like steam."
+      }
     },
     "Water": {
-      "Water": { "relation": "same_element", "weight": 2,  "label_zh": "同元素共振（极深）", "effect_zh": "情绪、直觉与关系议题高度集中，但也容易沉溺或边界模糊。" },
-      "Earth": { "relation": "friendly",     "weight": 1,  "label_zh": "水土滋养（友爱增强）", "effect_zh": "被动与被动相生，情感与现实彼此承托，利于滋养、落地与长期积累。" },
-      "Air":   { "relation": "neutral_passive", "weight": 0, "label_zh": "水风中性（理性审视情绪）", "effect_zh": "思绪与感受并存，容易反复分析自己的情绪，既可能清醒也可能纠结。" },
-      "Fire":  { "relation": "enemy",        "weight": -2, "label_zh": "水火相克（敌对削弱）", "effect_zh": "感受被急躁冲动打断，或行动被情绪牵绊，两股力量互相抵消。" }
+      "Water": {
+        "relation": "same_element",
+        "weight": 2,
+        "label_zh": "同元素共振（极深）",
+        "effect_zh": "情绪、直觉与关系议题高度集中，但也容易沉溺或边界模糊。",
+        "label_en": "Same element (very deep)",
+        "effect_en": "Emotion, intuition and relationship themes are highly concentrated. Watch for wallowing and blurred boundaries."
+      },
+      "Earth": {
+        "relation": "friendly",
+        "weight": 1,
+        "label_zh": "水土滋养（友爱增强）",
+        "effect_zh": "被动与被动相生，情感与现实彼此承托，利于滋养、落地与长期积累。",
+        "label_en": "Earth holds Water (friendly, strengthened)",
+        "effect_en": "Two passive elements support each other: feeling and practical life carry one another. Good for nurturing, grounding and long-term building."
+      },
+      "Air": {
+        "relation": "neutral_passive",
+        "weight": 0,
+        "label_zh": "水风中性（理性审视情绪）",
+        "effect_zh": "思绪与感受并存，容易反复分析自己的情绪，既可能清醒也可能纠结。",
+        "label_en": "Water and Air (neutral, reason examines emotion)",
+        "effect_en": "Thought and feeling sit side by side. The querent keeps analysing their own emotions, which can bring clarity or rumination."
+      },
+      "Fire": {
+        "relation": "enemy",
+        "weight": -2,
+        "label_zh": "水火相克（敌对削弱）",
+        "effect_zh": "感受被急躁冲动打断，或行动被情绪牵绊，两股力量互相抵消。",
+        "label_en": "Fire against Water (hostile, weakened)",
+        "effect_en": "Feeling is interrupted by haste, or action is held back by emotion. The two forces cancel each other."
+      }
     },
     "Air": {
-      "Air":   { "relation": "same_element", "weight": 2,  "label_zh": "同元素共振（极锐）", "effect_zh": "思考、沟通与决断高度活跃，但也易陷入过度思虑或言语锋利。" },
-      "Fire":  { "relation": "friendly",     "weight": 1,  "label_zh": "火借风威（友爱增强）", "effect_zh": "理念迅速转化为行动，执行与表达同时提速。" },
-      "Water": { "relation": "neutral_passive", "weight": 0, "label_zh": "风水中性（思绪搅动情绪）", "effect_zh": "试图用逻辑处理情感问题，表面克制但暗流涌动。" },
-      "Earth": { "relation": "enemy",        "weight": -2, "label_zh": "风土相克（敌对削弱）", "effect_zh": "理想/计划与现实条件严重脱节，想法难落地或被僵化现实束缚。" }
+      "Air": {
+        "relation": "same_element",
+        "weight": 2,
+        "label_zh": "同元素共振（极锐）",
+        "effect_zh": "思考、沟通与决断高度活跃，但也易陷入过度思虑或言语锋利。",
+        "label_en": "Same element (very sharp)",
+        "effect_en": "Thinking, communication and decision are highly active. Watch for overthinking and cutting words."
+      },
+      "Fire": {
+        "relation": "friendly",
+        "weight": 1,
+        "label_zh": "火借风威（友爱增强）",
+        "effect_zh": "理念迅速转化为行动，执行与表达同时提速。",
+        "label_en": "Fire rides the Air (friendly, strengthened)",
+        "effect_en": "Ideas turn into action quickly; execution and expression both speed up."
+      },
+      "Water": {
+        "relation": "neutral_passive",
+        "weight": 0,
+        "label_zh": "风水中性（思绪搅动情绪）",
+        "effect_zh": "试图用逻辑处理情感问题，表面克制但暗流涌动。",
+        "label_en": "Air and Water (neutral, thought stirs emotion)",
+        "effect_en": "Logic is being applied to an emotional matter. The surface is controlled while currents move underneath."
+      },
+      "Earth": {
+        "relation": "enemy",
+        "weight": -2,
+        "label_zh": "风土相克（敌对削弱）",
+        "effect_zh": "理想/计划与现实条件严重脱节，想法难落地或被僵化现实束缚。",
+        "label_en": "Earth against Air (hostile, weakened)",
+        "effect_en": "Ideals or plans are far from practical conditions. Ideas struggle to land or are held down by rigid circumstances."
+      }
     },
     "Earth": {
-      "Earth": { "relation": "same_element", "weight": 2,  "label_zh": "同元素共振（极稳）", "effect_zh": "高度聚焦物质、资源与长期建设，稳健但可能缺乏变通。" },
-      "Water": { "relation": "friendly",     "weight": 1,  "label_zh": "土得水润（友爱增强）", "effect_zh": "现实基础得到情感与人际支持，丰盛且具延续性。" },
-      "Fire":  { "relation": "neutral_active", "weight": 0, "label_zh": "土火中性（蓄势待发）", "effect_zh": "务实根基受到野心或变局推动，有突破契机但节奏偏慢。" },
-      "Air":   { "relation": "enemy",        "weight": -2, "label_zh": "土风相克（敌对削弱）", "effect_zh": "过度算计或外界变数动摇根基，务实执行被焦虑或空谈打散。" }
+      "Earth": {
+        "relation": "same_element",
+        "weight": 2,
+        "label_zh": "同元素共振（极稳）",
+        "effect_zh": "高度聚焦物质、资源与长期建设，稳健但可能缺乏变通。",
+        "label_en": "Same element (very steady)",
+        "effect_en": "Strong focus on material matters, resources and long-term building. Stable, with a risk of inflexibility."
+      },
+      "Water": {
+        "relation": "friendly",
+        "weight": 1,
+        "label_zh": "土得水润（友爱增强）",
+        "effect_zh": "现实基础得到情感与人际支持，丰盛且具延续性。",
+        "label_en": "Water nourishes Earth (friendly, strengthened)",
+        "effect_en": "The practical base is supported by feeling and relationships: abundant and lasting."
+      },
+      "Fire": {
+        "relation": "neutral_active",
+        "weight": 0,
+        "label_zh": "土火中性（蓄势待发）",
+        "effect_zh": "务实根基受到野心或变局推动，有突破契机但节奏偏慢。",
+        "label_en": "Earth and Fire (neutral, gathering force)",
+        "effect_en": "A practical foundation is pushed by ambition or change. A breakthrough is possible at a slow pace."
+      },
+      "Air": {
+        "relation": "enemy",
+        "weight": -2,
+        "label_zh": "土风相克（敌对削弱）",
+        "effect_zh": "过度算计或外界变数动摇根基，务实执行被焦虑或空谈打散。",
+        "label_en": "Air against Earth (hostile, weakened)",
+        "effect_en": "Over-calculation or outside changes shake the foundation; steady work is scattered by anxiety or empty talk."
+      }
     }
   },
   "triad_summary_rules": [
-    { "min_score": 3, "status": "very_strong", "label_zh": "极度尊贵（Well Dignified — 强强化）", "note_zh": "主牌受两侧同气或友爱元素夹持，其力量充分释放、主导整个牌局。" },
-    { "min_score": 1, "status": "dignified", "label_zh": "尊贵增强（Dignified）", "note_zh": "主牌获得环境支持，其正/逆位特质都更容易顺畅显现。" },
-    { "min_score": 0, "status": "balanced_or_mixed", "label_zh": "中性/拉扯平衡（Mixed / Neutral）", "note_zh": "主牌同时面对助力与阻力，或处于中性过渡状态，关键取决于问卜者的主动选择。" },
-    { "min_score": -2, "status": "ill_dignified", "label_zh": "受克削弱（Ill Dignified）", "note_zh": "主牌被敌对元素压制或消耗，发挥受阻，易显现其阴影面或延迟。" },
-    { "min_score": -99, "status": "severely_ill_dignified", "label_zh": "严重受克（Severely Ill Dignified）", "note_zh": "主牌被双侧敌对元素夹击，能量被强烈抵消或扭曲，是全盘最核心的卡点。" }
+    {
+      "min_score": 3,
+      "status": "very_strong",
+      "label_zh": "极度尊贵（Well Dignified — 强强化）",
+      "note_zh": "主牌受两侧同气或友爱元素夹持，其力量充分释放、主导整个牌局。",
+      "label_en": "Very well dignified (strongly reinforced)",
+      "note_en": "Same or friendly elements flank the principal card on both sides. Its force is fully released and it leads the spread."
+    },
+    {
+      "min_score": 1,
+      "status": "dignified",
+      "label_zh": "尊贵增强（Dignified）",
+      "note_zh": "主牌获得环境支持，其正/逆位特质都更容易顺畅显现。",
+      "label_en": "Dignified (reinforced)",
+      "note_en": "The principal card has support from its surroundings; its upright or reversed qualities show more easily."
+    },
+    {
+      "min_score": 0,
+      "status": "balanced_or_mixed",
+      "label_zh": "中性/拉扯平衡（Mixed / Neutral）",
+      "note_zh": "主牌同时面对助力与阻力，或处于中性过渡状态，关键取决于问卜者的主动选择。",
+      "label_en": "Mixed / neutral",
+      "note_en": "The principal card meets both help and resistance, or sits in a neutral transition. The outcome turns on the querent's own choice."
+    },
+    {
+      "min_score": -2,
+      "status": "ill_dignified",
+      "label_zh": "受克削弱（Ill Dignified）",
+      "note_zh": "主牌被敌对元素压制或消耗，发挥受阻，易显现其阴影面或延迟。",
+      "label_en": "Ill dignified (weakened)",
+      "note_en": "A hostile element suppresses or drains the principal card. It is held back and tends to show its shadow side or a delay."
+    },
+    {
+      "min_score": -99,
+      "status": "severely_ill_dignified",
+      "label_zh": "严重受克（Severely Ill Dignified）",
+      "note_zh": "主牌被双侧敌对元素夹击，能量被强烈抵消或扭曲，是全盘最核心的卡点。",
+      "label_en": "Severely ill dignified",
+      "note_en": "Hostile elements press on the principal card from both sides. Its energy is strongly cancelled or distorted; this is the central sticking point of the spread."
+    }
   ]
 }

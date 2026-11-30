@@ -92,6 +92,16 @@ Given `[Knight of Swords — Five of Cups — The Hermit]`, `tarot_engine.py` de
 
 ## Quick Start
 
+### 0. Install as an Agent Skill (Claude Code, Cursor, Codex and others)
+```bash
+npx skills add gloriaowowo/esoteric-tarot-3d
+```
+Or clone it straight into your agent's skills folder:
+```bash
+git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esoteric-tarot-3d
+```
+Then ask your agent for a tarot reading. The skill instructions are in [SKILL.md](SKILL.md) (English) and [SKILL_ZH.md](SKILL_ZH.md) (Chinese).
+
 ### 1. Plug into Claude Desktop / Cursor / Windsurf / Antigravity (MCP Server)
 Zero dependencies — Python 3 stdlib only. Clone the repo and add to your MCP config:
 
@@ -112,6 +122,8 @@ Exposes 4 deterministic tools:
 * `tarot_lookup_card` — inspect any card's full 3D profile or filter by element / zodiac / gaze direction
 * `tarot_journal_retro` — local reading history, long-term pattern stats & post-event outcome verification
 
+Every tool takes `lang`: `"en"` (default) or `"zh"`. The reply then carries one language only.
+
 ### 2. Load the Dataset from Hugging Face
 ```python
 import json
@@ -130,6 +142,9 @@ python3 scripts/tarot_engine.py draw --spread three_card --with-iching --questio
 
 # Physical deck manual input (supports EN/CN names, IDs, and :rev suffix)
 python3 scripts/tarot_engine.py manual --cards "Knight of Swords,Five of Cups,The Hermit"
+
+# Same reading in Chinese (default output language is English)
+python3 scripts/tarot_engine.py manual --cards "Knight of Swords,Five of Cups,The Hermit" --lang zh
 
 # Query by image-verified gaze direction across all 78 cards
 python3 scripts/tarot_engine.py lookup --gaze down_left

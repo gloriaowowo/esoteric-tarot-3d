@@ -126,6 +126,10 @@ print(dim2["clairvoyant_hooks_zh"])
 
 ---
 
+## Languages
+
+Every text field comes in Chinese and English. A field named `x_zh` has an `x_en` sibling; a Chinese field without a suffix (for example `reversed_5d_matrix.blocked`) has an `_en` sibling next to it (`blocked_en`). The Chinese text is the source of record. The English text was machine-translated from it in November 2026 and spot-checked.
+
 ## Provenance & Licensing
 
 * **Dataset & Schema License:** `MIT` (annotations and schema; the card images are not covered, see Card Artwork below)
