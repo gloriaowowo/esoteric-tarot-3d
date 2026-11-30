@@ -22,14 +22,18 @@
 
 ## Why This Project Exists
 
-Most AI tarot tools are a 78-line keyword table wrapped in a sycophantic prompt. Even frontier LLMs routinely **hallucinate card directions, miscount visual symbols, drop Golden Dawn elemental dignities, and sugarcoat hard cards** (*The Tower*, *Five of Cups*, *Ten of Swords*) into generic spiritual clichés.
+Someone draws three cards: *Knight of Swords*, *Five of Cups*, and *The Hermit*. The knight charges off to the left, away from the spread. In the center, the grieving figure in *Five of Cups* looks down at the three spilled cups. His back is turned on the two cups still standing and on the bridge behind him. On the right, *The Hermit* faces left and holds up his lantern toward that exact spot. The help is already there, behind you, where you are not looking.
 
-**Esoteric Tarot 3D** fixes this with strict data engineering and deterministic computation:
+That story comes from which way the figures face and what they look at. A chatbot working from a keyword list has no access to that, gets picture details wrong, and tends to soften hard cards.
 
-1. **78/78 Image-Verified 3D Dataset** ([tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)): Every 1909 Rider–Waite–Smith scan was directly inspected (`verified_by_image_inspection: true`) and joined with deterministic Golden Dawn *Book T* / *Liber 777* correspondences, 290 iconography objects, 234 visual/clairvoyant reading hooks, 390 five-dimensional reversed states, and 156 anti-sycophancy guardrails.
-2. **Deterministic Visual Sightline & Dignity Engine** ([scripts/tarot_engine.py](scripts/tarot_engine.py)): Cryptographically secure draws (`secrets`), **physical deck manual input**, automatic cross-card sightline/blindspot inference, Golden Dawn Elemental Dignities, Kabbalah Tree of Life mapping, optional 3-coin *I Ching* cross-check, and local outcome-verified journaling.
-3. **Zero-Dependency MCP Server + Agent Skill** ([scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)): Pure Python 3 stdlib — plug into Claude Desktop, Cursor, Windsurf, or Antigravity in 10 seconds with zero `pip install`.
-4. **Zero-Backend Interactive Live Demo & 78-Card Atlas** ([Launch Live Workbench →](https://gloriaowowo.github.io/esoteric-tarot-3d/)): Draw cards, test physical-deck combinations, inspect sightlines & dignities, filter all 78 cards by gaze/facing/element, and copy structured expert prompts to any LLM.
+Esoteric Tarot 3D records, for all 78 cards of the 1909 Rider-Waite-Smith deck, which way each figure faces, where it looks, and what is in the picture, and computes how the cards in a spread look at each other before any language model speaks.
+
+What you get:
+
+1. **78-Card Visual Dataset** ([tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)): Look up facing directions, gaze lines, 290 picture details, reversed meanings, and Golden Dawn correspondences for all 78 cards checked against the 1909 scans.
+2. **Sightline & Reading Engine** ([scripts/tarot_engine.py](scripts/tarot_engine.py)): Draw a spread or type in cards from a physical deck to compute cross-card sightlines, elemental dignities, an optional *I Ching* cross-check, and a local reading journal.
+3. **MCP Server & Agent Skill** ([scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)): Run the tools in Claude Desktop, Cursor, Windsurf, or Antigravity using Python 3 with zero dependencies and no `pip install`.
+4. **Live Demo & Card Atlas** ([Launch Live Workbench](https://gloriaowowo.github.io/esoteric-tarot-3d/)): Draw spreads, enter physical deck cards, inspect sightlines, filter all 78 cards, and copy prompts in a live demo that runs in the browser.
 
 ---
 
