@@ -37,7 +37,7 @@ TOOLS = [
     {
         "name": "tarot_draw_spread",
         "description": (
-            "Cryptographically secure random tarot draw across 78 image-verified 1909 RWS cards, "
+            "Cryptographically secure random tarot draw across 78 image-verified RWS cards (1971 printing), "
             "computing Golden Dawn Elemental Dignities, Kabbalah Tree of Life nodes/pillars, "
             "deterministic cross-card visual sightline geometry, anti-sycophancy guardrails, "
             "and optional I Ching 3-coin cross-verification."
@@ -117,7 +117,7 @@ TOOLS = [
         "name": "tarot_lookup_card",
         "description": (
             "Look up a specific card's complete 3D esoteric/visual/reversed-5D profile, or filter the "
-            "78-card dataset by Golden Dawn element, zodiac sign, or 1909 RWS primary gaze direction."
+            "78-card dataset by Golden Dawn element, zodiac sign, or RWS primary gaze direction."
         ),
         "inputSchema": {
             "type": "object",
@@ -134,7 +134,7 @@ TOOLS = [
                 "gaze": {
                     "type": "string",
                     "enum": ["left", "right", "front", "up_left", "up_right", "down_left", "down_right", "mixed", "none"],
-                    "description": "Filter all 78 cards by image-verified RWS 1909 primary gaze direction."
+                    "description": "Filter all 78 cards by image-verified RWS primary gaze direction."
                 },
                 "zodiac": {
                     "type": "string",

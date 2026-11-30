@@ -415,7 +415,7 @@
     <div class="nav-inner">
       <div class="brand">
         <h1>Esoteric Tarot 3D</h1>
-        <span>78/78 1909 伟特原图核验 · 金色黎明尊贵度 · 图景视线几何 · 零后端开源推演台</span>
+        <span>78/78 1971 版伟特牌图核验 · 金色黎明尊贵度 · 图景视线几何 · 零后端开源推演台</span>
       </div>
       <div class="tabs">
         <button class="tab-btn active" data-tab="workbench">三牌阵推演台</button>
@@ -694,7 +694,7 @@
             <div style="font-size:14px;color:#dfe4f0;margin-bottom:8px;"><strong>核心直断骨架：</strong>${d3.upright_core_zh}</div>
             <div class="subgrid">
               <div class="subbox">
-                <h5>视觉构图 & 灵视切入点（经 1909 原图核验）</h5>
+                <h5>视觉构图 & 灵视切入点（经 1971 版牌图核验）</h5>
                 <div><strong>感官氛围：</strong>${d2.color_and_atmosphere.sensory_tone_zh}</div>
                 <ul style="margin:6px 0 0;padding-left:16px;">
                   ${d2.clairvoyant_hooks_zh.map(h => `<li>${h}</li>`).join("")}
@@ -883,7 +883,7 @@
         visual_sightlines: analysis.sightlines,
         iching_cross_check: currentIching
       };
-      const prompt = `请你作为克制、诚实、禁绝 AI 灵性套话的资深神秘学与图景派塔罗师，严格基于以下【经 1909 伟特原图核验的确定性骨架】进行深度解牌（禁止编造画面与对应关系，禁止一味讨好圆场）：\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
+      const prompt = `请你作为克制、诚实、禁绝 AI 灵性套话的资深神秘学与图景派塔罗师，严格基于以下【经 1971 版伟特牌图核验的确定性骨架】进行深度解牌（禁止编造画面与对应关系，禁止一味讨好圆场）：\n\n\`\`\`json\n${JSON.stringify(payload, null, 2)}\n\`\`\``;
       navigator.clipboard.writeText(prompt).then(() => showToast("已复制专家骨架 Prompt，可直接粘贴给任意 AI！"));
     });
 
@@ -925,7 +925,7 @@
       const totalIcons = CARDS.reduce((s, c) => s + c.dim2_visual_clairvoyant.iconography.length, 0);
       const totalHooks = CARDS.reduce((s, c) => s + c.dim2_visual_clairvoyant.clairvoyant_hooks_zh.length, 0);
       document.getElementById("statsBar").innerHTML = `
-        <span class="pill"><strong>78 / 78</strong> 1909 原图核验</span>
+        <span class="pill"><strong>78 / 78</strong> 1971 版牌图核验</span>
         <span class="pill"><strong>${totalIcons}</strong> 核验画面符号</span>
         <span class="pill"><strong>${totalHooks}</strong> 灵视切入点</span>
         <span class="pill"><strong>36</strong> 十度区间 · <strong>22</strong> 生命之树路径</span>

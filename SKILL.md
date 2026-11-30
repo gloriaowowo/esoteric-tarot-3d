@@ -1,11 +1,11 @@
 ---
 name: esoteric-tarot-3d
-description: Three-dimensional esoteric tarot skill combining deterministic Golden Dawn (Book T / Liber 777 / Decans / Elemental Dignities) calculations, verified 1909 Rider-Waite-Smith visual & clairvoyant sightline geometry, anti-sycophancy interpretation rules, optional I Ching cross-verification, physical deck manual & photo reading, and local outcome-verified journaling. Use whenever the user asks for a tarot reading, wants to analyze physical tarot cards (by name or photo), studies Western/Eastern esoteric correspondences, or reviews past readings in their journal.
+description: Three-dimensional esoteric tarot skill combining deterministic Golden Dawn (Book T / Liber 777 / Decans / Elemental Dignities) calculations, verified Rider-Waite-Smith visual & clairvoyant sightline geometry, anti-sycophancy interpretation rules, optional I Ching cross-verification, physical deck manual & photo reading, and local outcome-verified journaling. Use whenever the user asks for a tarot reading, wants to analyze physical tarot cards (by name or photo), studies Western/Eastern esoteric correspondences, or reviews past readings in their journal.
 ---
 
 # Esoteric Tarot 3D — 专家级三维塔罗与东西方神秘学 Skill
 
-本 Skill 基于经 1909 伟特原图逐张核验的 **78 张三维塔罗专家数据集**（[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json)）与零依赖确定性引擎（[tarot_engine.py](scripts/tarot_engine.py)），核心原则是：**确定性排盘、元素生克、卡巴拉映射与视觉视线几何 100% 由脚本和核验数据产出，AI 只在硬骨架上做克制、诚实、有深度的综合解读。**
+本 Skill 基于经 1971 版伟特牌图逐张核验的 **78 张三维塔罗专家数据集**（[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json)）与零依赖确定性引擎（[tarot_engine.py](scripts/tarot_engine.py)），核心原则是：**确定性排盘、元素生克、卡巴拉映射与视觉视线几何 100% 由脚本和核验数据产出，AI 只在硬骨架上做克制、诚实、有深度的综合解读。**
 
 ---
 

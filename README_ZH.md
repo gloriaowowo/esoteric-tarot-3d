@@ -5,7 +5,7 @@
 [English](README.md) · [简体中文](README_ZH.md) · [在线交互推演台](https://gloriaowowo.github.io/esoteric-tarot-3d/) · [Hugging Face 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![RWS 1909 Verified: 78/78](https://img.shields.io/badge/RWS%201909%20Verified-78%2F78-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
+[![RWS Verified: 78/78](https://img.shields.io/badge/RWS%20Verified-78%2F78-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-esoteric--tarot--3d-yellow.svg)](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 [![MCP Server](https://img.shields.io/badge/MCP-Zero--Dep%20Stdio%20JSON--RPC%202.0-purple.svg)](scripts/mcp_server.py)
 
@@ -22,7 +22,7 @@
 绝大多数 AI 塔罗工具只是一张关键词表 + 讨好型鸡汤 Prompt——哪怕顶级大模型也会频繁**把牌面人物朝向说反、张冠李戴占星与卡巴拉对应关系、把高塔/圣杯五强行圆成“宇宙的温柔礼物”**。
 
 **Esoteric Tarot 3D** 用数据工程与确定性计算解决这三个痛点：
-* **全网首个 78/78 经 1909 伟特原图逐张核验的三维专家数据集**（[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)）：涵盖 **290 条核验画面符号、234 条图景/灵视切入点、390 条五维逆位解码、156 条反套话纪律**，以及 100% 通过单元测试的金色黎明 36 十度区间、卡巴拉 22 路径与 16 张宫廷双重元素。
+* **78/78 经 1971 版伟特牌图逐张核验的三维专家数据集**（[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)）：涵盖 **290 条核验画面符号、234 条图景/灵视切入点、390 条五维逆位解码、156 条反套话纪律**，以及 100% 通过单元测试的金色黎明 36 十度区间、卡巴拉 22 路径与 16 张宫廷双重元素。
 * **纯静态零后端在线推演台 & 78 张图鉴**（[点击在线体验 →](https://gloriaowowo.github.io/esoteric-tarot-3d/)）：免安装环境，打开即可加密真随机抽牌、**实体牌手选录入**、同步易经三钱互证、自动推导跨牌视线互动与元素尊贵度，并一键复制专家骨架 Prompt 给任意 AI。
 * **零依赖标准 MCP Server & Agent Skill**（[scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)）：纯 Python 3 标准库，无需 `pip install`，10 秒接入 Claude Desktop / Cursor / Windsurf / Antigravity。
 
@@ -32,7 +32,7 @@
 
 | 维度 | 普通 AI 塔罗 Prompt | 现有塔罗 JSON / MCP | **Esoteric Tarot 3D** |
 | :--- | :---: | :---: | :---: |
-| **1909 原图核验视觉几何**（朝向 / 视线 / 290 符号） | ❌ 频繁幻觉说反 | ❌ 仅文本关键词 | ✅ **78/78 真图核验** |
+| **1971 版牌图核验视觉几何**（朝向 / 视线 / 290 符号） | ❌ 频繁幻觉说反 | ❌ 仅文本关键词 | ✅ **78/78 真图核验** |
 | **跨牌视线交汇与盲区自动推导** | ❌ 无 | ❌ 无 | ✅ **脚本确定性先算** |
 | **金色黎明元素尊贵度 + 36 十度区间 + 22 路径** | ⚠️ 经常张冠李戴 | ⚠️ 静态查表或缺失 | ✅ **100% 单元测试引擎** |
 | **逆位五维专家解码**（拒绝粗暴反义词） | ❌ 正位取反 | ❌ 正位取反 | ✅ **390 条五维矩阵** |
@@ -42,11 +42,11 @@
 
 ---
 
-## 6 个普通大模型最常翻车的 1909 原图实测陷阱
+## 6 个普通大模型最常翻车的牌图实测陷阱（1971 版）
 
 逐张直读 78 张牌图（Pamela Colman Smith 1909 年原画，1971 年 U.S. Games 印刷版扫描）后，我们把大量大模型凭记忆必错的真实视觉证据编码进了 `dim2_visual_clairvoyant`：
 
-| 牌名 | 大模型常见幻觉 | 1909 伟特原图核验真相（已编码入库） |
+| 牌名 | 大模型常见幻觉 | 1971 版伟特牌图核验真相（已编码入库） |
 | :--- | :--- | :--- |
 | **愚者 & 宝剑骑士** | 朝右前行/冲锋 | 两者均**朝画面左侧**移动（全副 78 张中 **14 张身体朝左**、12 张朝右、29 张正面、5 张彻底背对观者）。 |
 | **圣杯王牌** | 圣杯溢出 4 股水流 | 画家实画了 **5 股水流**（对应五感），与 Waite 1910 原典文字写的“four streams”存在偏差。 |

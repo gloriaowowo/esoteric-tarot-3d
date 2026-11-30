@@ -204,7 +204,7 @@ def main():
                 "Aleister Crowley, Liber 777 (1909, via adamblvck/open_777, MIT)",
                 "Tarotoo RWS Golden Dawn correspondences (MIT)"
             ],
-            "image_source": "1909 Rider-Waite-Smith scans via metabismuth/tarot-json (MIT / US Public Domain)",
+            "image_source": "Rider-Waite-Smith scans (1971 U.S. Games printing) via metabismuth/tarot-json",
             "license": "MIT"
         },
         "cards": merged_cards,

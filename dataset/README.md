@@ -3,7 +3,7 @@ language:
 - zh
 - en
 license: mit
-pretty_name: Esoteric Tarot 3D — Golden Dawn, RWS 1909 Visual Geometry & Expert Reading Dataset
+pretty_name: Esoteric Tarot 3D — Golden Dawn, RWS Visual Geometry & Expert Reading Dataset
 size_categories:
 - n<1K
 task_categories:
@@ -35,7 +35,7 @@ configs:
 
 ![Esoteric Tarot 3D](https://raw.githubusercontent.com/gloriaowowo/esoteric-tarot-3d/main/assets/social_preview.png)
 
-**The first open-source, image-verified 3D Tarot Expert Dataset** linking **1909 Rider–Waite–Smith (RWS)** card scans with Golden Dawn correspondences, verified visual sightline geometry, and anti-sycophancy interpretation rules.
+**The first open-source, image-verified 3D Tarot Expert Dataset** linking **Rider–Waite–Smith (RWS)** card scans (1971 printing) with Golden Dawn correspondences, verified visual sightline geometry, and anti-sycophancy interpretation rules.
 
 * **GitHub Repository (Engine + MCP Server + Agent Skill):** [gloriaowowo/esoteric-tarot-3d](https://github.com/gloriaowowo/esoteric-tarot-3d)
 * **Interactive Live Workbench & 78-Card Atlas:** [gloriaowowo.github.io/esoteric-tarot-3d](https://gloriaowowo.github.io/esoteric-tarot-3d/)
@@ -46,7 +46,7 @@ configs:
 
 | Feature | Typical Tarot Image / Text Datasets (HF / Kaggle) | Synthetic LLM Tarot Datasets | **Esoteric Tarot 3D (This Dataset)** |
 | :--- | :---: | :---: | :---: |
-| **1909 RWS Image-Verified Visual Geometry** (`body_facing`, `gaze_direction`, `motion_vector`, `temperature`) | ❌ Raw image + keywords only | ❌ No visual grounding | ✅ **78/78 Directly Verified Scans** |
+| **RWS Image-Verified Visual Geometry** (`body_facing`, `gaze_direction`, `motion_vector`, `temperature`) | ❌ Raw image + keywords only | ❌ No visual grounding | ✅ **78/78 Directly Verified Scans** |
 | **Structured Iconography Objects & Frame Positions** | ❌ Unstructured prose | ❌ Often hallucinated | ✅ **290 Verified Objects + 234 Visual Hooks** |
 | **Golden Dawn *Book T* + *Liber 777* + 36 Decans** | ⚠️ Partial / unvalidated | ⚠️ Frequent errors | ✅ **100% Unit-Tested Invariants** |
 | **5D Reversed Card Matrix** | ❌ Single opposite keyword | ⚠️ Generic / inconsistent | ✅ **390 Structured 5D Entries** |
@@ -60,7 +60,7 @@ configs:
    * Explicit **Court Card dual-element lineage** preserving both modern RWS and classical *Book T* attributions
    * Comparative **Eastern symbolic resonance** (Wuxing / King Wen *I Ching* hexagram analogies, explicitly framed as non-dogmatic comparative references)
 2. **Dimension 2 — Image-Verified Visual & Clairvoyant-Intuitive Geometry (`dim2_visual_clairvoyant`)**
-   * Every single card (**78/78**) was directly inspected against the 1909 Pamela Colman Smith artwork (`verified_by_image_inspection: true`)
+   * Every single card (**78/78**) was directly inspected against the 1971-printing scan of Pamela Colman Smith's artwork (`verified_by_image_inspection: true`)
    * Structured spatial & sightline geometry (`primary_gaze_direction`, `body_facing`, `motion_vector`, `figure_count`, `spatial_openness`, `interpersonal_dynamic`, `light_source`, `temperature`) enabling **deterministic cross-card sightline and blindspot analysis**
    * **290 verified iconography objects** with frame positions and symbolic meanings + **234 clairvoyant/visual-intuitive reading hooks** + A.E. Waite (1910) *Pictorial Key* primary excerpts
 3. **Dimension 3 — Expert Interpretation, 5D Reversals & Anti-Sycophancy Guardrails (`dim3_interpretation`)**
@@ -73,9 +73,9 @@ configs:
 
 ## Why This Dataset Exists (Verified Visual Catches LLMs Regularly Hallucinate)
 
-Text-only LLMs routinely hallucinate RWS card directions, counts, and iconography from folklore rather than the actual 1909 artwork. Direct inspection across all 78 cards surfaced dozens of concrete visual ground-truth signals encoded here:
+Text-only LLMs routinely hallucinate RWS card directions, counts, and iconography from folklore rather than the actual card artwork. Direct inspection across all 78 cards surfaced dozens of concrete visual ground-truth signals encoded here:
 
-* **Facing direction myths:** *The Fool*, *Knight of Swords*, *Five of Cups*, *The Hermit*, *Two of Wands*, and *King of Wands* all face **LEFT** in RWS 1909 — not right.
+* **Facing direction myths:** *The Fool*, *Knight of Swords*, *Five of Cups*, *The Hermit*, *Two of Wands*, and *King of Wands* all face **LEFT** in the RWS deck.
 * **Text vs. Artwork divergences:**
   * *Ace of Cups*: Pamela Colman Smith drew **5 overflowing streams** (the 5 senses), contradicting Waite's 1910 prose ("four streams").
   * *The Chariot*: The charioteer holds a **wand/scepter** and **no reins**, despite Waite's prose mentioning a "drawn sword".
@@ -89,7 +89,7 @@ Text-only LLMs routinely hallucinate RWS card directions, counts, and iconograph
 
 ---
 
-## Dataset Statistics (All 78 RWS 1909 Cards Verified)
+## Dataset Statistics (All 78 RWS Cards Verified)
 
 | Metric | Value |
 | :--- | :--- |

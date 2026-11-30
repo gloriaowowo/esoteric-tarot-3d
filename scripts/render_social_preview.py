@@ -2,7 +2,7 @@
 """
 Render a minimalist, gallery-editorial 1280x640 pure-English GitHub Social Preview
 using headless Chrome at 2x Retina DPR + LANCZOS downsampling for razor-sharp
-typography, studio shadows, and fine SVG sightline arcs over the real 1909 RWS scans.
+typography, studio shadows, and fine SVG sightline arcs over the real RWS scans (1971 printing).
 """
 
 import os
@@ -270,7 +270,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </svg>
     <div class="frame"></div>
 
-    <!-- LEFT: 3 real 1909 RWS scans + refined sightline arcs -->
+    <!-- LEFT: 3 real RWS scans (1971 printing) + refined sightline arcs -->
     <div class="stage">
       <svg class="sightline-svg" viewBox="0 0 630 92" fill="none">
         <defs>

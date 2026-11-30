@@ -366,7 +366,7 @@ def build():
         "card_count": len(cards),
         "verified_invariants": [
             "78 unique cards",
-            "78 RWS 1909 image files verified on disk",
+            "78 RWS image files verified on disk",
             "22 unique Kabbalah Tree of Life paths (11-32)",
             "36 unique Chaldean astrological decans (12 signs x 3 decans), 100% cross-checked against Tarotoo",
             "16 court cards with explicit dual-element lineage (RWS + Golden Dawn Book T)"

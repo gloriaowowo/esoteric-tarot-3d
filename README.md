@@ -2,12 +2,12 @@
 
 # Esoteric Tarot 3D
 
-**AI That Actually *Sees* the Cards — Visual-Storytelling 1909 Rider–Waite Dataset (Full 78-Card Deck), Golden Dawn Sightline Engine, Zero-Dependency MCP Server & Anti-Sycophancy Skill**
+**AI That Actually *Sees* the Cards — Visual-Storytelling Rider–Waite Dataset (Full 78-Card Deck), Golden Dawn Sightline Engine, Zero-Dependency MCP Server & Anti-Sycophancy Skill**
 
 [English](README.md) · [简体中文](README_ZH.md) · [Interactive Live Demo](https://gloriaowowo.github.io/esoteric-tarot-3d/) · [Hugging Face Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Full Deck: 78 Cards](https://img.shields.io/badge/1909%20RWS%20Full%20Deck-78%20Cards-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
+[![Full Deck: 78 Cards](https://img.shields.io/badge/RWS%20Full%20Deck-78%20Cards-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
 [![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-esoteric--tarot--3d-yellow.svg)](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 [![MCP Server](https://img.shields.io/badge/MCP-Zero--Dep%20Stdio%20JSON--RPC%202.0-purple.svg)](scripts/mcp_server.py)
 [![Python Stdlib Only](https://img.shields.io/badge/Python%20Deps-Zero%20(Stdlib%20Only)-orange.svg)](scripts/tarot_engine.py)
@@ -26,11 +26,11 @@ Someone draws three cards: *Knight of Swords*, *Five of Cups*, and *The Hermit*.
 
 That story comes from which way the figures face and what they look at. A chatbot working from a keyword list has no access to that, gets picture details wrong, and tends to soften hard cards.
 
-Esoteric Tarot 3D records, for all 78 cards of the 1909 Rider-Waite-Smith deck, which way each figure faces, where it looks, and what is in the picture, and computes how the cards in a spread look at each other before any language model speaks.
+Esoteric Tarot 3D records, for all 78 cards of the Rider-Waite-Smith deck (1971 U.S. Games printing), which way each figure faces, where it looks, and what is in the picture, and computes how the cards in a spread look at each other before any language model speaks.
 
 What you get:
 
-1. **78-Card Visual Dataset** ([tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)): Look up facing directions, gaze lines, 290 picture details, reversed meanings, and Golden Dawn correspondences for all 78 cards checked against the 1909 scans.
+1. **78-Card Visual Dataset** ([tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)): Look up facing directions, gaze lines, 290 picture details, reversed meanings, and Golden Dawn correspondences for all 78 cards checked against scans of the 1971 printing.
 2. **Sightline & Reading Engine** ([scripts/tarot_engine.py](scripts/tarot_engine.py)): Draw a spread or type in cards from a physical deck to compute cross-card sightlines, elemental dignities, an optional *I Ching* cross-check, and a local reading journal.
 3. **MCP Server & Agent Skill** ([scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)): Run the tools in Claude Desktop, Cursor, Windsurf, or Antigravity using Python 3 with zero dependencies and no `pip install`.
 4. **Live Demo & Card Atlas** ([Launch Live Workbench](https://gloriaowowo.github.io/esoteric-tarot-3d/)): Draw spreads, enter physical deck cards, inspect sightlines, filter all 78 cards, and copy prompts in a live demo that runs in the browser.
@@ -41,7 +41,7 @@ What you get:
 
 | Capability | Generic AI Tarot Prompts | Typical Tarot JSON / MCPs | **Esoteric Tarot 3D** |
 | :--- | :---: | :---: | :---: |
-| **Image-Verified 1909 RWS Visual Geometry** (`facing`, `gaze`, `290` symbols) | ❌ Hallucinates directions | ❌ Text keywords only | ✅ **78/78 Verified Scans** |
+| **Image-Verified RWS Visual Geometry** (`facing`, `gaze`, `290` symbols) | ❌ Hallucinates directions | ❌ Text keywords only | ✅ **78/78 Verified Scans** |
 | **Deterministic Cross-Card Sightlines & Blindspots** | ❌ None | ❌ None | ✅ **Computed before LLM** |
 | **Golden Dawn Dignities + 36 Decans + 22 Kabbalah Paths** | ⚠️ Frequent hallucinations | ⚠️ Static / incomplete | ✅ **100% Unit-Tested Engine** |
 | **5D Reversed Decoding** (beyond naive opposite words) | ❌ Opposite word | ❌ Opposite word | ✅ **390 Entries (5D Matrix)** |
@@ -55,7 +55,7 @@ What you get:
 
 Direct inspection of all 78 card images (Pamela Colman Smith's 1909 artwork, 1971 U.S. Games printing) surfaced striking ground-truth details that text-only LLMs routinely hallucinate:
 
-| Card | Common LLM Hallucination | Verified 1909 RWS Ground Truth (Encoded in Dataset) |
+| Card | Common LLM Hallucination | Verified RWS Ground Truth (Encoded in Dataset) |
 | :--- | :--- | :--- |
 | **The Fool & Knight of Swords** | Walking/charging toward the **right** | Both move **toward the LEFT** (`body_facing: "left"`, `motion_vector: "toward_left"`). Across all 78 RWS cards, **14 face left**, 12 face right, 29 face front, and 5 turn their back completely. |
 | **Ace of Cups** | 4 streams flowing from the chalice | Pamela Colman Smith actually drew **5 overflowing streams** (corresponding to the 5 senses), contradicting A.E. Waite's 1910 prose ("four streams"). |
@@ -79,7 +79,7 @@ Given `[Knight of Swords — Five of Cups — The Hermit]`, `tarot_engine.py` de
 
 | Metric | Count / Breakdown |
 | :--- | :--- |
-| Verified 1909 RWS Cards | **78** (22 Major Arcana + 56 Minor Arcana) |
+| Verified RWS Cards | **78** (22 Major Arcana + 56 Minor Arcana) |
 | Verified Esoteric Invariants | **22** Kabbalah Paths (11–32) · **36** Chaldean Decans (12 × 3) · **16** Dual-Element Courts |
 | Annotated Iconography Objects | **290** (with exact frame positions & meanings) |
 | Visual / Clairvoyant Hooks | **234** (3 per card) |
