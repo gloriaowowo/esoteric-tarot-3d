@@ -44,7 +44,7 @@
 
 ## 6 个普通大模型最常翻车的 1909 原图实测陷阱
 
-逐张直读 78 张 1909 Pamela Colman Smith 高清原图后，我们把大量大模型凭记忆必错的真实视觉证据编码进了 `dim2_visual_clairvoyant`：
+逐张直读 78 张牌图（Pamela Colman Smith 1909 年原画，1971 年 U.S. Games 印刷版扫描）后，我们把大量大模型凭记忆必错的真实视觉证据编码进了 `dim2_visual_clairvoyant`：
 
 | 牌名 | 大模型常见幻觉 | 1909 伟特原图核验真相（已编码入库） |
 | :--- | :--- | :--- |
@@ -102,3 +102,4 @@ python3 -m http.server 8000
 ## 专家评测与开源协议
 * 内置真人塔罗师双盲评测标准与 30 组高难度压力测试设计：[eval/blind_eval_rubric.md](eval/blind_eval_rubric.md)
 * 本仓库代码、Schema 与三维标注采用 **MIT License** 开源，详见 [LICENSE](LICENSE)。
+* 牌图来源：Pamela Colman Smith 1909 年伟特塔罗原画的 **1971 年 U.S. Games Systems 印刷版**扫描，经 `metabismuth/tarot-json` 获取。1909 年原画在美国属于公有领域；U.S. Games Systems 对其 1971 年版本主张版权。MIT 协议只覆盖代码、Schema 与标注，不覆盖牌图。朝向、视线与符号标注依据 1909 年线稿，颜色描述依据 1971 年印刷版。

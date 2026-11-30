@@ -51,9 +51,9 @@ What you get:
 
 ---
 
-## 6 Visual & Primary-Text Traps Most LLMs Fail (Verified Against 1909 RWS Scans)
+## 6 Visual & Primary-Text Traps Most LLMs Fail (Verified Against the Card Images)
 
-Direct inspection of all 78 Pamela Colman Smith (1909) scans surfaced striking ground-truth details that text-only LLMs routinely hallucinate:
+Direct inspection of all 78 card images (Pamela Colman Smith's 1909 artwork, 1971 U.S. Games printing) surfaced striking ground-truth details that text-only LLMs routinely hallucinate:
 
 | Card | Common LLM Hallucination | Verified 1909 RWS Ground Truth (Encoded in Dataset) |
 | :--- | :--- | :--- |
@@ -172,4 +172,5 @@ Contributions welcome — especially:
 
 ## License & Provenance
 * Code, schema, and 3D annotations: **MIT License** ([LICENSE](LICENSE))
-* Primary public-domain sources: A.E. Waite *The Pictorial Key to the Tarot* (1910), Hermetic Order of the Golden Dawn *Book T*, Aleister Crowley *Liber 777* (via `adamblvck/open_777`, MIT), decan cross-checks via `Tarotoo-com/tarotoo-tarot-dataset` (MIT), and 1909 Rider–Waite–Smith scans via `metabismuth/tarot-json` (MIT / US Public Domain).
+* Primary public-domain sources: A.E. Waite *The Pictorial Key to the Tarot* (1910), Hermetic Order of the Golden Dawn *Book T*, Aleister Crowley *Liber 777* (via `adamblvck/open_777`, MIT), decan cross-checks via `Tarotoo-com/tarotoo-tarot-dataset` (MIT).
+* Card images: scans of the **1971 U.S. Games Systems printing** of Pamela Colman Smith's 1909 Rider–Waite–Smith artwork, sourced via `metabismuth/tarot-json`. The 1909 artwork is in the public domain in the United States; U.S. Games Systems asserts copyright in its 1971 edition. The MIT License here covers the code, schema, and annotations and does not cover the card images. Facing, gaze, and symbol annotations follow the 1909 line art; colour descriptions follow the 1971 printing.

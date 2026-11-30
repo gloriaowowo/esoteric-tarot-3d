@@ -111,7 +111,7 @@ Text-only LLMs routinely hallucinate RWS card directions, counts, and iconograph
 import json
 from datasets import load_dataset
 
-# Load via Hugging Face Datasets (includes 1909 RWS public-domain images + flat & nested JSON columns)
+# Load via Hugging Face Datasets (includes the card images + flat & nested JSON columns)
 ds = load_dataset("gigiiii2025/esoteric-tarot-3d", split="train")
 
 sample = ds[0]
@@ -128,6 +128,6 @@ print(dim2["clairvoyant_hooks_zh"])
 
 ## Provenance & Licensing
 
-* **Dataset & Schema License:** `MIT`
+* **Dataset & Schema License:** `MIT` (annotations and schema; the card images are not covered, see Card Artwork below)
 * **Primary Public-Domain Texts:** A.E. Waite, *The Pictorial Key to the Tarot* (1910); Hermetic Order of the Golden Dawn, *Book T*; Aleister Crowley, *Liber 777* (1909, via `adamblvck/open_777`, MIT); Golden Dawn decan cross-checks via `Tarotoo-com/tarotoo-tarot-dataset` (MIT).
-* **Card Artwork:** 1909 Rider–Waite–Smith public-domain scans sourced via `metabismuth/tarot-json` (MIT; public domain in the United States — users in other jurisdictions should verify local copyright terms for historic scans).
+* **Card Artwork:** scans of the **1971 U.S. Games Systems printing** of Pamela Colman Smith's 1909 Rider–Waite–Smith artwork, sourced via `metabismuth/tarot-json`. The 1909 artwork is in the public domain in the United States; U.S. Games Systems asserts copyright in its 1971 edition. Facing, gaze, and symbol annotations follow the 1909 line art; colour descriptions follow the 1971 printing.
