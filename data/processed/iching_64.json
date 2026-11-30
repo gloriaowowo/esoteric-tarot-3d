@@ -1,0 +1,322 @@
+{
+ "111111": {
+  "number": 1,
+  "name_zh": "乾为天",
+  "name_en": "Qian (The Creative)"
+ },
+ "000000": {
+  "number": 2,
+  "name_zh": "坤为地",
+  "name_en": "Kun (The Receptive)"
+ },
+ "100010": {
+  "number": 3,
+  "name_zh": "水雷屯",
+  "name_en": "Zhun (Difficulty at the Beginning)"
+ },
+ "010001": {
+  "number": 4,
+  "name_zh": "山水蒙",
+  "name_en": "Meng (Youthful Folly)"
+ },
+ "111010": {
+  "number": 5,
+  "name_zh": "水天需",
+  "name_en": "Xu (Waiting)"
+ },
+ "010111": {
+  "number": 6,
+  "name_zh": "天水讼",
+  "name_en": "Song (Conflict)"
+ },
+ "010000": {
+  "number": 7,
+  "name_zh": "地水师",
+  "name_en": "Shi (The Army)"
+ },
+ "000010": {
+  "number": 8,
+  "name_zh": "水地比",
+  "name_en": "Bi (Holding Together)"
+ },
+ "111011": {
+  "number": 9,
+  "name_zh": "风天小畜",
+  "name_en": "Xiao Xu (The Taming Power of the Small)"
+ },
+ "110111": {
+  "number": 10,
+  "name_zh": "天泽履",
+  "name_en": "Lu (Treading)"
+ },
+ "111000": {
+  "number": 11,
+  "name_zh": "地天泰",
+  "name_en": "Tai (Peace)"
+ },
+ "000111": {
+  "number": 12,
+  "name_zh": "天地否",
+  "name_en": "Pi (Standstill)"
+ },
+ "101111": {
+  "number": 13,
+  "name_zh": "天火同人",
+  "name_en": "Tong Ren (Fellowship with Men)"
+ },
+ "111101": {
+  "number": 14,
+  "name_zh": "火天大有",
+  "name_en": "Da You (Possession in Great Measure)"
+ },
+ "001000": {
+  "number": 15,
+  "name_zh": "地山谦",
+  "name_en": "Qian (Modesty)"
+ },
+ "000100": {
+  "number": 16,
+  "name_zh": "雷地豫",
+  "name_en": "Yu (Enthusiasm)"
+ },
+ "100110": {
+  "number": 17,
+  "name_zh": "泽雷随",
+  "name_en": "Sui (Following)"
+ },
+ "011001": {
+  "number": 18,
+  "name_zh": "山风蛊",
+  "name_en": "Gu (Work on What Has Been Spoiled)"
+ },
+ "110000": {
+  "number": 19,
+  "name_zh": "地泽临",
+  "name_en": "Lin (Approach)"
+ },
+ "000011": {
+  "number": 20,
+  "name_zh": "风地观",
+  "name_en": "Guan (Contemplation)"
+ },
+ "100101": {
+  "number": 21,
+  "name_zh": "火雷噬嗑",
+  "name_en": "Shi He (Biting Through)"
+ },
+ "101001": {
+  "number": 22,
+  "name_zh": "山火贲",
+  "name_en": "Bi (Grace)"
+ },
+ "000001": {
+  "number": 23,
+  "name_zh": "山地剥",
+  "name_en": "Bo (Splitting Apart)"
+ },
+ "100000": {
+  "number": 24,
+  "name_zh": "地雷复",
+  "name_en": "Fu (Return)"
+ },
+ "100111": {
+  "number": 25,
+  "name_zh": "天雷无妄",
+  "name_en": "Wu Wang (Innocence)"
+ },
+ "111001": {
+  "number": 26,
+  "name_zh": "山天大畜",
+  "name_en": "Da Xu (The Taming Power of the Great)"
+ },
+ "100001": {
+  "number": 27,
+  "name_zh": "山雷颐",
+  "name_en": "Yi (The Corners of the Mouth)"
+ },
+ "011110": {
+  "number": 28,
+  "name_zh": "泽风大过",
+  "name_en": "Da Guo (Preponderance of the Great)"
+ },
+ "010010": {
+  "number": 29,
+  "name_zh": "坎为水",
+  "name_en": "Kan (The Abysmal, Water)"
+ },
+ "101101": {
+  "number": 30,
+  "name_zh": "离为火",
+  "name_en": "Li (The Clinging, Fire)"
+ },
+ "001110": {
+  "number": 31,
+  "name_zh": "泽山咸",
+  "name_en": "Xian (Influence)"
+ },
+ "011100": {
+  "number": 32,
+  "name_zh": "雷风恒",
+  "name_en": "Heng (Duration)"
+ },
+ "001111": {
+  "number": 33,
+  "name_zh": "天山遁",
+  "name_en": "Dun (Retreat)"
+ },
+ "111100": {
+  "number": 34,
+  "name_zh": "雷天大壮",
+  "name_en": "Da Zhuang (The Power of the Great)"
+ },
+ "000101": {
+  "number": 35,
+  "name_zh": "火地晋",
+  "name_en": "Jin (Progress)"
+ },
+ "101000": {
+  "number": 36,
+  "name_zh": "地火明夷",
+  "name_en": "Ming Yi (Darkening of the Light)"
+ },
+ "101011": {
+  "number": 37,
+  "name_zh": "风火家人",
+  "name_en": "Jia Ren (The Family)"
+ },
+ "110101": {
+  "number": 38,
+  "name_zh": "火泽睽",
+  "name_en": "Kui (Opposition)"
+ },
+ "001010": {
+  "number": 39,
+  "name_zh": "水山蹇",
+  "name_en": "Jian (Obstruction)"
+ },
+ "010100": {
+  "number": 40,
+  "name_zh": "雷水解",
+  "name_en": "Xie (Deliverance)"
+ },
+ "110001": {
+  "number": 41,
+  "name_zh": "山泽损",
+  "name_en": "Sun (Decrease)"
+ },
+ "100011": {
+  "number": 42,
+  "name_zh": "风雷益",
+  "name_en": "Yi (Increase)"
+ },
+ "111110": {
+  "number": 43,
+  "name_zh": "泽天夬",
+  "name_en": "Guai (Breakthrough)"
+ },
+ "011111": {
+  "number": 44,
+  "name_zh": "天风姤",
+  "name_en": "Gou (Coming to Meet)"
+ },
+ "000110": {
+  "number": 45,
+  "name_zh": "泽地萃",
+  "name_en": "Cui (Gathering Together)"
+ },
+ "011000": {
+  "number": 46,
+  "name_zh": "地风升",
+  "name_en": "Sheng (Pushing Upward)"
+ },
+ "010110": {
+  "number": 47,
+  "name_zh": "泽水困",
+  "name_en": "Kun (Oppression)"
+ },
+ "011010": {
+  "number": 48,
+  "name_zh": "水风井",
+  "name_en": "Jing (The Well)"
+ },
+ "101110": {
+  "number": 49,
+  "name_zh": "泽火革",
+  "name_en": "Ge (Revolution)"
+ },
+ "011101": {
+  "number": 50,
+  "name_zh": "火风鼎",
+  "name_en": "Ding (The Cauldron)"
+ },
+ "100100": {
+  "number": 51,
+  "name_zh": "震为雷",
+  "name_en": "Zhen (The Arousing, Thunder)"
+ },
+ "001001": {
+  "number": 52,
+  "name_zh": "艮为山",
+  "name_en": "Gen (Keeping Still, Mountain)"
+ },
+ "001011": {
+  "number": 53,
+  "name_zh": "风山渐",
+  "name_en": "Jian (Development)"
+ },
+ "110100": {
+  "number": 54,
+  "name_zh": "雷泽归妹",
+  "name_en": "Gui Mei (The Marrying Maiden)"
+ },
+ "101100": {
+  "number": 55,
+  "name_zh": "雷火丰",
+  "name_en": "Feng (Abundance)"
+ },
+ "001101": {
+  "number": 56,
+  "name_zh": "火山旅",
+  "name_en": "Lu (The Wanderer)"
+ },
+ "011011": {
+  "number": 57,
+  "name_zh": "巽为风",
+  "name_en": "Xun (The Gentle, Wind)"
+ },
+ "110110": {
+  "number": 58,
+  "name_zh": "兑为泽",
+  "name_en": "Dui (The Joyous, Lake)"
+ },
+ "010011": {
+  "number": 59,
+  "name_zh": "风水涣",
+  "name_en": "Huan (Dispersion)"
+ },
+ "110010": {
+  "number": 60,
+  "name_zh": "水泽节",
+  "name_en": "Jie (Limitation)"
+ },
+ "110011": {
+  "number": 61,
+  "name_zh": "风泽中孚",
+  "name_en": "Zhong Fu (Inner Truth)"
+ },
+ "001100": {
+  "number": 62,
+  "name_zh": "雷山小过",
+  "name_en": "Xiao Guo (Preponderance of the Small)"
+ },
+ "101010": {
+  "number": 63,
+  "name_zh": "水火既济",
+  "name_en": "Ji Ji (After Completion)"
+ },
+ "010101": {
+  "number": 64,
+  "name_zh": "火水未济",
+  "name_en": "Wei Ji (Before Completion)"
+ }
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事</title>
+  <meta name="description" content="洗牌、亲手选三张塔罗牌，看牌面上的人物彼此怎么看、谁背对着谁，再把三张牌连成一个故事。基于 78 张伟特塔罗视觉数据集的免费在线抽牌，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <link rel="canonical" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
+  <link rel="alternate" hreflang="en" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
+  <link rel="alternate" hreflang="zh" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
+  <link rel="alternate" hreflang="x-default" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事" />
+  <meta property="og:description" content="洗牌、亲手选三张塔罗牌，看牌面上的人物彼此怎么看、谁背对着谁，再把三张牌连成一个故事。基于 78 张伟特塔罗视觉数据集的免费在线抽牌，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
+  <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script>window.APP_LANG="zh";window.APP_BASE="../";</script>
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header><div class="nav">
+    <div class="brand">Esoteric Tarot 3D<small>会看牌面的塔罗</small></div>
+    <div class="nav-right">
+      <button class="tab-btn active" data-tab="read">三牌阵解读</button>
+      <button class="tab-btn" data-tab="atlas">78 张牌图鉴</button>
+      <a class="lang-link" href="../" hreflang="en">English</a>
+    </div>
+  </div></header>
+  <main>
+    <p class="hint" id="status"></p>
+    <div id="app" class="hidden">
+      <section id="tab-read">
+        <h1>三张牌，一个故事</h1>
+        <p class="lede">选三张牌。这个页面会看牌面上的人物朝哪边、在看什么，然后告诉你三张牌之间发生了什么。</p>
+        <div class="panel">
+          <div class="step-title"><span class="step-num">1</span>你在纠结什么？</div>
+          <label class="fld" for="question">你的问题</label>
+          <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
+          <label class="fld" for="background">用一两句话说说你的处境（可不填）</label>
+          <textarea id="background" placeholder="例如：在同一家公司待了五年，手上有个钱少一点但更感兴趣的机会。"></textarea>
+          <label class="fld">这件事关于什么？</label>
+          <div class="chips" id="topics"><span class="chip on" data-topic="general">都可以</span><span class="chip" data-topic="love">感情</span><span class="chip" data-topic="work">工作</span><span class="chip" data-topic="self">自己</span></div>
+        </div>
+        <div class="panel">
+          <div class="step-title"><span class="step-num">2</span>洗牌，选三张</div>
+          <div class="row" style="margin-top:0">
+            <button class="primary" id="btnShuffle">洗牌</button>
+            <button class="ghost" id="btnAuto">帮我选</button>
+            <button class="ghost" id="btnExample">看一个示例牌阵</button>
+            <button class="ghost" id="btnManual">我自己抽好了实体牌</button>
+          </div>
+          <div class="row">
+            <label class="check"><input type="checkbox" id="allowRev" checked /> 允许逆位</label>
+            <label class="check"><input type="checkbox" id="withIching" /> 加一个易经三钱互证</label>
+          </div>
+          <div id="manualBox" class="hidden">
+            <div class="manual"><div><select id="pick0"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev0"> 逆位</label></div><div><select id="pick1"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev1"> 逆位</label></div><div><select id="pick2"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev2"> 逆位</label></div></div>
+            <div class="row"><button class="primary" id="btnManualGo">解读这三张</button></div>
+          </div>
+          <div id="pickPanel" class="hidden">
+            <p class="hint" id="pickHint">点「洗牌」开始。</p>
+            <div class="deck" id="deck"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="step-title"><span class="step-num">3</span>你的牌</div>
+          <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在卡在哪</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">接下来往哪走</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
+        </div>
+        <div id="storyWrap" class="hidden">
+          <div class="panel story" id="story"></div>
+          <div id="details"></div>
+        </div>
+      </section>
+      <section id="tab-atlas" class="hidden">
+        <div class="filters">
+          <input type="text" id="aSearch" placeholder="按牌名、符号或星座搜索（例如：提灯、天蝎）" />
+          <select id="aElement"><option value="">全部元素</option><option value="Fire">火</option><option value="Water">水</option><option value="Air">风</option><option value="Earth">土</option></select>
+          <select id="aFacing"><option value="">全部朝向</option><option value="left">面朝左</option><option value="right">面朝右</option><option value="front">正对着你</option><option value="back">背对着你</option><option value="mixed">人物相对</option><option value="falling">坠落中</option><option value="none">无人物</option></select>
+          <select id="aGaze"><option value="">全部视线</option><option value="left">←</option><option value="right">→</option><option value="down_left">↙</option><option value="up_left">↖</option><option value="down_right">↘</option><option value="up_right">↗</option><option value="front">直视</option><option value="mixed">多道视线</option><option value="none">无</option></select>
+        </div>
+        <p class="hint" id="aCount"></p>
+        <div class="grid" id="grid"></div>
+      </section>
+    </div>
+  </main>
+  <footer>代码开源在 <a href="https://github.com/gloriaowowo/esoteric-tarot-3d">GitHub</a> · 数据集在 <a href="https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d">Hugging Face</a> · 牌图为 Pamela Colman Smith 1909 年原画的 1971 年 U.S. Games Systems 印刷版。仅供自我观察与娱乐，不能替代专业建议。</footer>
+  <div class="modal-bg hidden" id="modalBg"><div class="modal"><button class="ghost close" id="modalClose">关闭 ✕</button><div id="modalBody"></div></div></div>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

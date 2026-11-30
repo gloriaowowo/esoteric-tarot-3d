@@ -2,7 +2,7 @@
 
 # Esoteric Tarot 3D — 三维专家级塔罗数据集、确定性神秘学引擎、MCP Server 与 AI Agent Skill
 
-[English](README.md) · [简体中文](README_ZH.md) · [在线交互推演台](https://gloriaowowo.github.io/esoteric-tarot-3d/) · [Hugging Face 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
+[English](README.md) · [简体中文](README_ZH.md) · [在线交互推演台](https://gloriaowowo.github.io/esoteric-tarot-3d/zh/) · [Hugging Face 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![RWS Verified: 78/78](https://img.shields.io/badge/RWS%20Verified-78%2F78-brightgreen.svg)](data/processed/tarot_3d_master_78.json)
@@ -23,7 +23,7 @@
 
 **Esoteric Tarot 3D** 用数据工程与确定性计算解决这三个痛点：
 * **78/78 经 1971 版伟特牌图逐张核验的三维专家数据集**（[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json) · [HF 数据集](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)）：涵盖 **290 条核验画面符号、234 条图景/灵视切入点、390 条五维逆位解码、156 条反套话纪律**，以及 100% 通过单元测试的金色黎明 36 十度区间、卡巴拉 22 路径与 16 张宫廷双重元素。
-* **纯静态零后端在线推演台 & 78 张图鉴**（[点击在线体验 →](https://gloriaowowo.github.io/esoteric-tarot-3d/)）：免安装环境，打开即可加密真随机抽牌、**实体牌手选录入**、同步易经三钱互证、自动推导跨牌视线互动与元素尊贵度，并一键复制专家骨架 Prompt 给任意 AI。
+* **纯静态零后端在线推演台 & 78 张图鉴**（[点击在线体验 →](https://gloriaowowo.github.io/esoteric-tarot-3d/zh/)）：免安装环境，打开即可加密真随机抽牌、**实体牌手选录入**、同步易经三钱互证、自动推导跨牌视线互动与元素尊贵度，并一键复制专家骨架 Prompt 给任意 AI。
 * **零依赖标准 MCP Server & Agent Skill**（[scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)）：纯 Python 3 标准库，无需 `pip install`，10 秒接入 Claude Desktop / Cursor / Windsurf / Antigravity。
 
 ---
