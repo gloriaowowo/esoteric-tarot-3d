@@ -2,7 +2,7 @@
 
 # Esoteric Tarot 3D
 
-**AI That Actually *Sees* the Cards — Visual-Storytelling Rider–Waite Dataset (Full 78-Card Deck), Golden Dawn Sightline Engine, Zero-Dependency MCP Server & Anti-Sycophancy Skill**
+**AI That Actually *Sees* the Cards — Visual-Storytelling Rider–Waite Dataset (Full 78-Card Deck), Sightline Engine, Zero-Dependency MCP Server & Anti-Sycophancy Skill**
 
 [English](README.md) · [简体中文](README_ZH.md) · [Interactive Live Demo](https://gloriaowowo.github.io/esoteric-tarot-3d/) · [Hugging Face Dataset](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)
 
@@ -34,6 +34,16 @@ What you get:
 2. **Sightline & Reading Engine** ([scripts/tarot_engine.py](scripts/tarot_engine.py)): Draw a spread or type in cards from a physical deck to compute cross-card sightlines, elemental dignities, an optional *I Ching* cross-check, and a local reading journal.
 3. **MCP Server & Agent Skill** ([scripts/mcp_server.py](scripts/mcp_server.py) · [SKILL.md](SKILL.md)): Run the tools in Claude Desktop, Cursor, Windsurf, or Antigravity using Python 3 with zero dependencies and no `pip install`.
 4. **Live Demo & Card Atlas** ([Launch Live Workbench](https://gloriaowowo.github.io/esoteric-tarot-3d/)): Draw spreads, enter physical deck cards, inspect sightlines, filter all 78 cards, and copy prompts in a live demo that runs in the browser.
+
+---
+
+## Where the Method Comes From
+
+| Part of the reading | Where it comes from |
+|---|---|
+| Reading who faces whom across cards | An old card-reading practice. Philippe Camoin calls it the [Law of the Regard](https://en.camoin.com/tarot/Law-Regard-Card.html); Enrique Enriquez and [Caitlín Matthews](https://caitlin-matthews.blogspot.com/2018/09/the-art-of-tarot-tableau-reading.html) teach their own versions. |
+| Elemental dignities, decans, Tree of Life | The Golden Dawn's *Book T*. |
+| Flipping a figure's facing when a card is reversed | This project's own rule. No source checked for this project states it. |
 
 ---
 

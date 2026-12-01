@@ -28,6 +28,16 @@
 
 ---
 
+## 方法的出处
+
+| 解读里的哪一部分 | 出自哪里 |
+|---|---|
+| 看牌与牌之间谁朝着谁 | 一种老的读牌做法。Philippe Camoin 把它叫作 [Law of the Regard](https://en.camoin.com/tarot/Law-Regard-Card.html)，Enrique Enriquez 和 [Caitlín Matthews](https://caitlin-matthews.blogspot.com/2018/09/the-art-of-tarot-tableau-reading.html) 各有自己的教法。 |
+| 元素尊贵度、占星十度区间、生命之树 | 金色黎明的 *Book T*。 |
+| 逆位时把人物朝向翻过来 | 本项目自己的规则。为这个项目查过的资料里没有人这样写。 |
+
+---
+
 ## 与市面上其他塔罗开源项目 / MCP 有什么区别？
 
 | 维度 | 普通 AI 塔罗 Prompt | 现有塔罗 JSON / MCP | **Esoteric Tarot 3D** |
