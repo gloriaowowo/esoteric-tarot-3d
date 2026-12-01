@@ -7,7 +7,7 @@
   const BASE = window.APP_BASE || "./";
   const EN = LANG === "en";
 
-  const T = {
+  const DICT = {
     en: {
       loading: "Loading the 78 cards…",
       loadFail: "Could not load the card data. If you opened this file directly, run `python3 -m http.server 8000` in the repo folder and visit http://localhost:8000",
@@ -21,7 +21,43 @@
       gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", mixed: "several gazes", none: "no figure" },
       facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
-      storyTitle: "Your three cards as one story",
+      ansTitle: "First, your question",
+      noQ: "You did not type a question, so this is read as an open one. Add a question above and the answer is rebuilt.",
+      qKind: {
+        decide: "This is a should-I question.",
+        will: "This is a question about how something turns out.",
+        why: "This is a question about causes, so the first card carries most of the answer.",
+        how: "This is a question about what to do, so the third card carries most of the answer.",
+        when: "This is a question about timing. Three cards give an order of events.",
+        choice: "This is a question about choosing between options. The cards describe your state as you choose.",
+        open: "This is an open question, read in the order of the three cards.",
+      },
+      readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
+      rowLabels: {
+        decide: ["", "What holds you before you decide", "What you meet if you go ahead"],
+        will: ["", "Where things stand", "Where this leads if nothing changes"],
+        why: ["The cause", "What it has become", ""],
+        how: ["", "See this first", "The next step"],
+        when: ["", "What has to shift first", "What comes after"],
+        choice: ["", "Your state as you choose", "What follows the choice"],
+        open: ["How it started", "Now", "Where it is going"],
+      },
+      leanLabel: "The lean of the cards:",
+      viewLabel: "From the pictures:",
+      lean: {
+        toward: "The middle card faces the third card: you are already looking at the next step.",
+        back: "The middle card has its back to the third card and faces the first: your attention is still on what happened, and that needs dealing with first.",
+        front: "The middle card looks straight at you: the decision is in your hands.",
+        none: "The middle card shows no clear direction, so the lean comes from what the third card says.",
+        futRev: "The third card is reversed: the next step is held back or delayed for now, so do not rush it.",
+      },
+      leanRule: "Rule used here: the way the middle card faces shows whether you are ready; the third card shows what you meet if you go on.",
+      aiLead: "The answer above is assembled from fixed rules; this page has no AI inside. For a full reading written around your situation, hand these three cards to the AI you already use:",
+      aiChatgpt: "Open in ChatGPT",
+      aiClaude: "Open in Claude",
+      aiCopy: "Copy the brief",
+      aiNote: "No API key needed; a free account is enough. Your question and the card facts are carried into that assistant's message box. The copied brief works in Gemini, Copilot or any other assistant.",
+      storyTitle: "What happens between the three cards",
       youAsked: "You asked:",
       youSaid: "Your situation:",
       between: "Between the two cards",
@@ -36,8 +72,6 @@
       honest: "The honest part:",
       majors: (n) => `${n} of the 3 cards are Major Arcana: this touches a bigger life theme, beyond day-to-day matters.`,
       manyRev: (n) => `${n} of the 3 cards are reversed: much of this is happening inside you or is being delayed.`,
-      ctaText: "This page has no AI inside: the story above is assembled from the card pictures and fixed rules. To have it rewritten around your exact situation, copy the brief and paste it into any AI assistant.",
-      ctaBtn: "Copy the brief for an AI",
       copied: "Copied. Paste it into any AI assistant.",
       detailsTitle: (name) => `More about ${name}`,
       techTitle: "Technical notes (elements, Tree of Life, I Ching)",
@@ -97,7 +131,43 @@
       gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", mixed: "多道视线", none: "画面无人物" },
       facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
-      storyTitle: "把三张牌连成一个故事",
+      ansTitle: "先回答你的问题",
+      noQ: "你没有填问题，这里按开放的问题来读。在上面填上问题，这一段会重新生成。",
+      qKind: {
+        decide: "这是一个「要不要」的问题。",
+        will: "这是一个问结果的问题。",
+        why: "这是一个问原因的问题，答案主要在第一张牌。",
+        how: "这是一个问怎么做的问题，答案主要在第三张牌。",
+        when: "这是一个问时间的问题。三张牌给的是先后顺序。",
+        choice: "这是一个做选择的问题。三张牌讲的是你做选择时的状态。",
+        open: "这是一个开放的问题，按三张牌的先后顺序来读。",
+      },
+      readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
+      rowLabels: {
+        decide: ["", "决定之前卡住你的", "顺着走下去会遇到的"],
+        will: ["", "现在的状况", "照现在这样走下去"],
+        why: ["原因在这里", "它现在的样子", ""],
+        how: ["", "先看清的事", "下一步"],
+        when: ["", "先要松动的", "然后轮到的"],
+        choice: ["", "你做选择时的状态", "选完之后要面对的"],
+        open: ["起因", "现在", "走向"],
+      },
+      leanLabel: "牌面的倾向：",
+      viewLabel: "从画面看：",
+      lean: {
+        toward: "中间这张牌朝着第三张牌：你已经在往下一步看了。",
+        back: "中间这张牌背对着第三张牌，朝着第一张：你的注意力还留在过去那件事上，眼前这件事要先处理。",
+        front: "中间这张牌直视着你：决定在你手上。",
+        none: "中间这张牌看不出明显的朝向，倾向要靠第三张牌的内容来判断。",
+        futRev: "第三张牌是逆位：下一步现在被压住或延后，先别急着定。",
+      },
+      leanRule: "这里用的规则：中间这张牌的朝向说明你准备好了没有，第三张牌说明走下去会遇到什么。",
+      aiLead: "上面这段是按固定规则拼出来的，页面里没有 AI。想要一份围绕你的处境写的完整解读，把这三张牌交给你平时用的 AI：",
+      aiChatgpt: "在 ChatGPT 里打开",
+      aiClaude: "在 Claude 里打开",
+      aiCopy: "复制材料",
+      aiNote: "不需要 API key，有免费账号就能用。点开后，你的问题和牌面内容会带进那个 AI 的输入框。复制的材料可以贴给豆包、DeepSeek、Kimi、Gemini 等任意助手。",
+      storyTitle: "三张牌之间发生了什么",
       youAsked: "你问的是：",
       youSaid: "你的处境：",
       between: "两张牌之间",
@@ -112,8 +182,6 @@
       honest: "要直说的一点：",
       majors: (n) => `三张里有 ${n} 张大阿卡纳：这件事碰到的是人生里比较大的课题，不只是日常琐事。`,
       manyRev: (n) => `三张里有 ${n} 张逆位：很多事情发生在你心里，或者正被拖着。`,
-      ctaText: "这个页面里没有 AI：上面的故事是按牌面画面和固定规则拼出来的。想让它围绕你的具体处境重写一遍，复制下面这份材料，贴给任意一个 AI 助手。",
-      ctaBtn: "复制给 AI 的材料",
       copied: "已复制，直接贴给任意 AI 助手。",
       detailsTitle: (name) => `【${name}】的更多细节`,
       techTitle: "技术附注（元素、生命之树、易经）",
@@ -160,7 +228,8 @@
       },
       promptIntro: "你是一位经验丰富、说话直接的塔罗师。请用中文为下面这个人写一份解读。\n\n规则：\n1. 只用 JSON 里给出的事实（牌、画面细节、视线关系、元素），不要编造画面。\n2. 把三张牌讲成一个连贯的故事，以「谁面向谁、谁背对谁」为骨架，并把这个人的处境织进去。\n3. 先说难听的部分。不要用「宇宙正在为你对齐」「神圣时机」这类套话。\n4. 结构：先用两三句话直接回答问题；再讲牌阵里的故事；最后给两三条具体可做的事。\n\n",
     },
-  }[LANG];
+  };
+  const T = DICT[LANG], TEN = DICT.en;
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
   const $ = (id) => document.getElementById(id);
@@ -262,7 +331,7 @@
         $("link" + k).innerHTML = `<b>${T.link[r][0]}</b>${T.link[r][1]}`;
         $("link" + k).classList.add("show");
       });
-      renderStory(spread);
+      renderStory(spread, true);
     }, 350 + 3 * 750 + 400);
   }
   function drawForMe() {
@@ -294,6 +363,77 @@
     return { primary: ICHING[prim], changed: moving.length ? ICHING[chg] : null, moving };
   }
 
+
+  /* ---------- reading the question ---------- */
+  const Q_RULES = [
+    ["when", /什么时候|啥时候|何时|几时|多久|哪天|哪年|\bwhen\b|how long|how soon/],
+    ["why", /为什么|为啥|为何|怎么会|什么原因|\bwhy\b|how come/],
+    ["how", /怎么办|怎么做|怎样|如何|怎么|\bhow (do|can|should|could|to)\b|what (should|can|do) i do/],
+    ["decide", /要不要|该不该|应不应该|应该|是否|值不值得|值得|可不可以|适不适合|适合|要.{0,8}吗|\bshould (i|we)\b|shall i|is it worth|do i (need|have) to|is it (time|right|wise)/],
+    ["will", /会不会|能不能|能否|有没有可能|有没有机会|会.{0,10}吗|能.{0,10}吗|吗\s*[？?]?\s*$|^(will|is|are|does|do|can|could|am|would)\b|\bwill (i|he|she|it|we|they|this|my)\b/],
+    ["choice", /还是|或者|哪个|哪一个|选哪|二选一|\bor\b|\bwhich\b/],
+  ];
+  function qKind(q) {
+    const t = q.toLowerCase().trim();
+    if (!t) return "open";
+    for (const [k, re] of Q_RULES) if (re.test(t)) return k;
+    return "open";
+  }
+  const TOPIC_WORDS = {
+    work: /工作|上班|跳槽|辞职|离职|裸辞|老板|领导|同事|面试|升职|加薪|创业|项目|公司|事业|职业|裁员|转行|读博|考研|学业|offer|\b(job|work|career|boss|manager|interview|promotion|quit|resign|startup|business|company|layoff|laid off|school|degree|salary)\b/g,
+    love: /感情|恋爱|喜欢|爱|他|她|男友|女友|男朋友|女朋友|老公|老婆|丈夫|妻子|前任|复合|分手|暧昧|曖昧|结婚|离婚|对象|相亲|表白|在一起|\b(relationship|love|boyfriend|girlfriend|husband|wife|ex|partner|dating|date|marriage|marry|divorce|breakup|break up|crush)\b/g,
+    self: /自己|焦虑|迷茫|状态|情绪|成长|内耗|自信|拖延|\b(myself|anxiety|anxious|lost|stuck|growth|confidence|burnout|burned out)\b/g,
+  };
+  function guessTopic(text) {
+    const t = text.toLowerCase();
+    let best = "general", n = 0;
+    Object.keys(TOPIC_WORDS).forEach((k) => { const m = (t.match(TOPIC_WORDS[k]) || []).length; if (m > n) { n = m; best = k; } });
+    return best;
+  }
+  /* the topic used for this reading: the chip if the visitor chose one, else a guess from their words */
+  let useTopic = "general", topicGuessed = false;
+  function resolveTopic() {
+    if (topic !== "general") { useTopic = topic; topicGuessed = false; return; }
+    useTopic = guessTopic($("question").value + " " + $("background").value);
+    topicGuessed = useTopic !== "general";
+  }
+  const SLICE_KEY = { love: "love_relationship", work: "career_decision", self: "inner_psyche" };
+  function firstSentence(s) { const m = String(s || "").match(/^(.+?[。；;!?！？]|.+?\.(?=\s|$))/); return m ? m[1].replace(/[；;]$/, EN ? "." : "。") : String(s || ""); }
+  function answerText(item, full) {
+    const d3 = item.card.dim3_interpretation;
+    let s;
+    if (item.reversed) s = tx(d3.reversed_5d_matrix, "blocked");
+    else s = (useTopic !== "general" && tx(d3.domain_slices, SLICE_KEY[useTopic])) || tx(d3, "upright_core");
+    return full ? s : firstSentence(s);
+  }
+  function stance(item) {
+    const g = geo(item);
+    if (g.gaze.indexOf("right") >= 0) return "toward";
+    if (g.gaze.indexOf("left") >= 0) return "back";
+    if (g.face === "right") return "toward";
+    if (g.face === "left") return "back";
+    if (g.gaze === "front" || g.face === "front") return "front";
+    return "none";
+  }
+  function renderAnswer(spread, names, q) {
+    const kind = qKind(q);
+    const labels = T.rowLabels[kind];
+    const fullIdx = { why: 0, how: 2, will: 2 }[kind];
+    let h = `<div class="answer"><h3>${T.ansTitle}</h3>`;
+    h += `<p class="kind">${q ? T.qKind[kind] : T.noQ}${useTopic !== "general" ? " " + esc(T.readAs(T.topics[useTopic], topicGuessed)) : ""}</p><ul>`;
+    spread.forEach((item, i) => {
+      if (!labels[i]) return;
+      h += `<li><span class="lab">${labels[i]}</span><b>${esc(names[i])}</b>${item.reversed ? ` <span class="rv">(${T.reversed})</span>` : ""}<span class="txt">${esc(answerText(item, i === fullIdx))}</span></li>`;
+    });
+    h += "</ul>";
+    const leanKinds = { decide: 1, will: 1, when: 1, choice: 1 };
+    let lean = T.lean[stance(spread[1])];
+    if (spread[2].reversed) lean += (EN ? " " : "") + T.lean.futRev;
+    h += `<p class="lean"><strong>${leanKinds[kind] ? T.leanLabel : T.viewLabel}</strong> ${esc(lean)}</p>`;
+    if (leanKinds[kind]) h += `<p class="rule">${T.leanRule}</p>`;
+    return h + "</div>";
+  }
+
   /* ---------- story ---------- */
   function analyse(spread) {
     const els = spread.map((x) => x.card.dim1_esoteric.element_primary);
@@ -319,25 +459,27 @@
     return `${T.revLead} ${esc(tx(d3.reversed_5d_matrix, "blocked"))}`;
   }
   function slice(item) {
-    if (topic === "general") return "";
-    const key = { love: "love_relationship", work: "career_decision", self: "inner_psyche" }[topic];
-    const s = tx(item.card.dim3_interpretation.domain_slices, key);
-    return s ? `<p><strong>${T.topicLead[topic]}</strong> ${esc(s)}</p>` : "";
+    if (useTopic === "general" || item.reversed) return "";
+    const s = tx(item.card.dim3_interpretation.domain_slices, SLICE_KEY[useTopic]);
+    return s ? `<p><strong>${T.topicLead[useTopic]}</strong> ${esc(s)}</p>` : "";
   }
   function beatBody(item) {
-    if (item.reversed) return `<p>${meaning(item)}</p>`;
-    return slice(item) || `<p>${meaning(item)}</p>`;
+    return `<p>${meaning(item)}</p>${slice(item)}`;
   }
-  function renderStory(spread) {
+  function renderStory(spread, scroll) {
+    resolveTopic();
     const A = analyse(spread);
     const names = spread.map((x) => cname(x.card));
     const rels = [relation(spread[0], spread[1]), relation(spread[1], spread[2])];
     const lights = [hasLight(spread[1]), hasLight(spread[2])];
     const q = $("question").value.trim(), bg = $("background").value.trim();
     const sep = EN ? "; " : "；", end = EN ? "." : "。";
-    let h = `<h2>${T.storyTitle}</h2>`;
+    let h = "";
     if (q) h += `<p class="asked">${T.youAsked} <b>${esc(T.storyQ(q))}</b></p>`;
     if (bg) h += `<p class="asked">${T.youSaid} <b>${esc(bg)}</b></p>`;
+    h += renderAnswer(spread, names, q);
+    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
+    h += `<h2 class="sub">${T.storyTitle}</h2>`;
     const h1 = T.headline[rels[0]](names[0], names[1], lights[0]);
     const h2 = T.headline[rels[1]](names[1], names[2], lights[1]);
     h += `<p class="headline">${esc(EN ? cap(h1) : h1)}${sep}${esc(h2)}${end}</p>`;
@@ -366,9 +508,11 @@
     const hook = (tx(spread[1].card.dim2_visual_clairvoyant, "clairvoyant_hooks") || [])[0];
     if (hook) li += `<li><strong>${T.lookClosely}</strong> ${rich(hook)}</li>`;
     h += `<div class="whole"><h3>${T.whole}</h3><ul>${li}</ul></div>`;
-    h += `<div class="cta"><p>${T.ctaText}</p><button class="primary" id="btnCopy">${T.ctaBtn}</button></div>`;
     $("story").innerHTML = h;
     $("btnCopy").onclick = () => copyBrief(spread, A, rels, lights);
+    const brief = encodeURIComponent(compactBrief(spread, A, rels, lights));
+    $("aiChatgpt").href = "https://chatgpt.com/?q=" + brief;
+    $("aiClaude").href = "https://claude.ai/new?q=" + brief;
     /* details */
     let d = "";
     spread.forEach((item) => { d += `<details><summary>${esc(T.detailsTitle(cname(item.card)))}</summary><div class="inner">${cardDetail(item.card)}</div></details>`; });
@@ -380,7 +524,28 @@
     d += `<details><summary>${T.techTitle}</summary><div class="inner">${tech}</div></details>`;
     $("details").innerHTML = d;
     $("storyWrap").classList.remove("hidden");
-    $("storyWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (scroll) $("storyWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  /* a short English fact sheet that fits in a link; the assistant is told which language to answer in */
+  function compactBrief(spread, A, rels, lights) {
+    const en = (o, b) => (o && (o[b + "_en"] != null ? o[b + "_en"] : o[b])) || "";
+    const q = $("question").value.trim(), bg = $("background").value.trim();
+    const nm = (x) => x.card.identity.name_en;
+    const L = [`You are an experienced, plain-spoken tarot reader. Write the reading in ${EN ? "English" : "Simplified Chinese (use the Chinese card names given)"}.`, ""];
+    L.push(`Question: ${q || "(none given: read it as an open question)"}`);
+    if (bg) L.push(`Their situation: ${bg}`);
+    if (useTopic !== "general") L.push(`Topic: ${TEN.topics[useTopic]}`);
+    L.push("", "Three Rider-Waite-Smith cards, left to right:");
+    spread.forEach((x, i) => {
+      const c = x.card, g = geo(x), d3 = c.dim3_interpretation;
+      const mean = x.reversed ? `Reversed, read as blocked: ${en(d3.reversed_5d_matrix, "blocked")}` : en(d3, "upright_core");
+      const sl = !x.reversed && useTopic !== "general" ? ` For this topic: ${en(d3.domain_slices, SLICE_KEY[useTopic])}` : "";
+      L.push(`${i + 1}. ${cap(TEN.roleInline[i])}: ${nm(x)}${EN ? "" : " (" + c.identity.name_zh + ")"}, ${x.reversed ? "reversed" : "upright"}, ${A.els[i]}. Figure faces ${g.face}, gaze ${g.gaze.replace("_", " ")}. ${mean}${sl}`);
+    });
+    L.push("");
+    [0, 1].forEach((i) => L.push(`Between cards ${i + 1} and ${i + 2}: ${TEN.connect[rels[i]](nm(spread[i]), nm(spread[i + 1]), TEN.roleInline[i], TEN.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front")}`));
+    L.push("", "Rules: use only the facts above and do not invent picture details. Open with a direct answer to the question in 2-3 sentences, tied to their situation. Then tell the three cards as one story built on who faces whom. Name the hard part first. No stock phrases such as 'the universe is aligning'. End with 2-3 concrete things to do.");
+    return L.join("\n");
   }
   function cardDetail(c) {
     const d1 = c.dim1_esoteric, d2 = c.dim2_visual_clairvoyant, d3 = c.dim3_interpretation, k = d1.kabbalah;
@@ -396,7 +561,7 @@
   }
   function copyBrief(spread, A, rels, lights) {
     const payload = {
-      question: $("question").value.trim(), situation: $("background").value.trim(), topic,
+      question: $("question").value.trim(), situation: $("background").value.trim(), topic: useTopic,
       cards: spread.map((x, i) => {
         const c = x.card, g = geo(x);
         return {
@@ -476,6 +641,7 @@
       document.querySelectorAll("#topics .chip").forEach((x) => x.classList.toggle("on", x === ch));
       if (lastSpread) renderStory(lastSpread);
     }));
+    ["question", "background"].forEach((id) => $(id).addEventListener("change", () => { if (lastSpread) renderStory(lastSpread); }));
     $("btnShuffle").onclick = shuffle;
     $("btnAuto").onclick = drawForMe;
     $("btnExample").onclick = example;
