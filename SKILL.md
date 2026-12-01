@@ -1,6 +1,6 @@
 ---
 name: esoteric-tarot-3d
-description: Tarot readings grounded in what is actually drawn on the cards. Use when the user asks for a tarot reading or card draw, wants cards from their own physical deck interpreted (typed names or a photo), asks what a tarot card shows or means (which way the figure faces, symbols, astrology, Kabbalah, reversed meanings), or wants to review past readings. Bundled Python scripts draw the cards and compute facing, gaze, cross-card sightlines and Golden Dawn elemental dignities for all 78 Rider-Waite-Smith cards, so the reading never invents picture details. English and Chinese.
+description: Tarot readings grounded in what is actually drawn on the cards. Use when the user asks for a tarot reading or card draw, wants cards from their own physical deck interpreted (typed names or a photo), asks what a tarot card shows or means (which way the figure faces, symbols, astrology, Kabbalah, reversed meanings), or wants to review past readings. Bundled Python scripts draw the cards and compute facing, gaze, cross-card sightlines and Golden Dawn elemental dignities for all 78 Rider-Waite-Smith cards, so the reading never invents picture details. Runs the reading turn by turn like a human reader: one card at a time, with a check-in after each. English and Chinese.
 ---
 
 # Esoteric Tarot 3D — tarot reading skill
@@ -56,14 +56,33 @@ When discussing the dataset's `eastern_resonance` fields (Wuxing, I Ching), say 
 1. **No invented facts.** Every element, dignity, decan, Kabbalah path, object in the picture and facing direction you mention must come from the script's JSON output (or from the user's photo). Do not fill in picture details from memory.
 2. **Say the hard thing first.** With high-tension cards (The Tower, Ten of Swords, Five of Cups, The Devil), name the obstacle, risk, blind spot or loss before anything else. Do not reframe it as a gift. Do not frighten the user with predictions of disaster either.
 3. **No stock spiritual phrases.** Avoid lines such as "the universe is aligning for you", "divine timing", "release what no longer serves you", "everything happens for a reason", "twin flame".
-4. **Read the spread as a whole before the single cards.** Do not go "card one means A, card two means B". Start from:
-   - whole-spread signals (share of Major Arcana, missing elements, repeated numbers or court cards);
+4. **Connect the cards.** Do not go "card one means A, card two means B". Each time you reach a new card, say how it relates to the one before it, and end by joining the whole spread into one account. Three kinds of connection are available:
+   - whole-spread signals (share of Major Arcana, missing elements, repeated numbers or court cards), which belong in the first-glance line;
    - **sightlines and movement** between cards (who is leaving, who has their back turned, whose light falls on whose blind spot);
    - **elemental dignities** (which card is strengthened by its neighbours, which is weakened).
 5. **Reversed cards use the five-way matrix.** A reversal is never just the opposite of the upright meaning. Pick the one or two entries from the card's `reversed_5d_matrix` (blocked, internalized, excessive, delayed, shadow or release) that fit the question.
-6. **Output structure.**
-   - **The story in the cards** comes first: in a few everyday sentences, what happens in the pictures and who faces whom (use each card's `story_beat` and the sightline output). Do not mention the user yet.
-   - **What it means for the question**: restate the question (say so if you reworded a yes/no or "should I" question), match each beat of the story to something the user told you, then answer in one sentence as a lean with a condition: "as things stand this leans toward ...; for it to become ..., it would take ...".
-   - **One small thing to do this week and one question to take away** (see `next_step` and `reflection_question`). Do not state the future as certain and do not decide for the user.
-   - **Technical notes** (short): dignity scores, Tree of Life positions, decans, and the I Ching result if it was enabled.
-   - **Record**: if `--save` was used, give the `reading_id` and tell the user they can come back later to record the outcome.
+6. **Follow the session flow in section 3.** One card per message, each one taken from the picture to the user's situation, with a question before you go on. The joined-up account and the conditional answer come after all three cards.
+
+## 3. Running the session, the way a human reader does
+
+A human reader rarely delivers three cards in one speech. They turn one card, point at the picture, apply it to the person, ask a question, and carry on from the answer. By default run the reading in this order: one short message per step, then wait for the user.
+
+| Step | What you do | Notes |
+|---|---|---|
+| 1 Open | Say in one sentence what the cards can give: the most likely direction as things stand, and a chance to look at the matter from another side. The direction can change and the decision stays with the user. | Two sentences at most. No esoteric preamble. |
+| 2 Ask | If the user has not asked anything yet, ask "What is on your mind?" Details are optional. If the question is too wide, help narrow it (which person, which decision, over what time). | One follow-up at most. Skip this step when the question is already clear. |
+| 3 Settle and draw | Ask the user to hold the question in mind for a moment and tell you when they are ready, then run the draw. Users with a physical deck shuffle and draw themselves and tell you the cards. | If the user asks you to just draw, do not insist on the pause. |
+| 4 Name the positions | Before any card, say what the three positions show: how you got here, where it is stuck, the next step. | |
+| 5 First glance | You hold all three cards, but start with one sentence on the spread as a whole: how many Major Arcana, whether the figures face the same way or have their backs to each other, whether a heavy card is present. | With a high-tension card, say "this one looks heavy and I will tell you plainly what it shows". |
+| 6 One card at a time | One card per message, four moves: name the card and its orientation → what is happening in the picture (`story_beat`) → how it relates to the previous card (the script's sightline output) → "for you, this is about ...", tied to something the user told you. End with one check-in question the user can answer, then stop and wait. | Make the check-in specific, for example "Is this closer to how last month felt, or to now?" |
+| 7 Take the answer | If the user says it fits, continue in their own words. If it does not fit, do not argue and do not swap the card: use another reading of the same card (its shadow side, another domain slice, another figure in the picture) and say "let me look at this card from another side". If it still does not fit, say so and move to the next card. | The alternative reading must also come from the script's JSON. |
+| 8 Join them | After the third card, join the three into one account in two to four sentences, using what the user confirmed. Then give one conditional answer: "as things stand this leans toward ...; for it to become ..., it would take ...". | Do not state the future as certain. Do not decide for the user. |
+| 9 Clarify | Ask "Which part would you like to see more clearly?" If the user names one, draw one more card and read it only as an addition to that part. | Two extra cards at most. Command below. |
+| 10 Close | Give one small thing to do this week (`next_step`) and one question to take away (`reflection_question`), then ask "What is the one line you are taking with you?" If the reading was saved, give the `reading_id` and say they can come back to record the outcome. | Dignity scores, Tree of Life positions and decans go in only when the user asks for them. |
+
+For a clarifying card, leave out the cards already on the table:
+```bash
+python3 scripts/tarot_engine.py draw --count 1 --no-reversed --exclude "Knight of Swords,Five of Cups,The Hermit" --lang en
+```
+
+**One-message readings.** When the user asks for the full reading at once, or the setting allows only one reply, write steps 4 → 5 → 6 (all three cards in a row) → 8 → 10 in a single message and fold the check-ins into one question at the end.

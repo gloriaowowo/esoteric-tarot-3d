@@ -520,6 +520,15 @@ def cmd_draw(args):
     rng = random.Random(args.seed) if args.seed is not None else secrets.SystemRandom()
     n = args.count or len(SPREADS[args.spread]["positions"])
     deck = list(cards)
+    if getattr(args, "exclude", ""):
+        idx = build_lookup_index(cards)
+        skip = set()
+        for tok in args.exclude.split(","):
+            tok = tok.strip()
+            if tok:
+                c, _ = resolve_card(idx, tok)
+                skip.add(c["identity"]["id"])
+        deck = [c for c in deck if c["identity"]["id"] not in skip]
     rng.shuffle(deck)
     picked = deck[:n]
     drawn = [
@@ -653,6 +662,7 @@ def main():
     pd.add_argument("--rev-prob", type=float, default=0.30)
     pd.add_argument("--no-reversed", action="store_true")
     pd.add_argument("--seed", type=int, default=None)
+    pd.add_argument("--exclude", type=str, default="", help="Comma-separated cards to leave out of the deck, e.g. the cards already on the table when drawing one more")
     pd.add_argument("--with-iching", action="store_true")
     pd.add_argument("--question", type=str, default="")
     pd.add_argument("--save", action="store_true")

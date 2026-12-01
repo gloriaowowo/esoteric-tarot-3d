@@ -16,13 +16,36 @@
       topics: { general: "Anything", love: "Love", work: "Work", self: "Myself" },
       topicLead: { love: "In love:", work: "At work:", self: "For you:" },
       reversed: "reversed",
-      pickLeft: (n) => (n === 0 ? "Three cards chosen. Turning them over…" : `Pick ${n} more card${n > 1 ? "s" : ""}.`),
+      pickLeft: (n) => (n === 0 ? "Three cards chosen." : `Pick ${n} more card${n > 1 ? "s" : ""}.`),
       shuffleFirst: "Click “Shuffle the deck” first.",
       gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", mixed: "several gazes", none: "no figure" },
       facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
-      partA: "The story in the cards",
-      partB: "What the story is telling you",
+      sess: {
+        positions: "All three are down. The left card shows how you got here, the middle one where it is stuck, the right one the next step. I will turn them one at a time and check with you after each.",
+        turnFirst: "Turn the first card", turnNext: "Turn the next card", toSynth: "Put the three together",
+        heavy: "This one looks heavy. No need to panic; I will tell you plainly what it shows.",
+        light: "This is a kind card to find here.",
+        major: "A Major Arcana card, so it carries more weight than the others.",
+        picLead: "Look at the picture:", youLead: ["For you, the road here had this in it:", "For you, the present looks like this:", "For you, the way forward points here:"],
+        checks: ["Does this sound like the road that brought you here?", "Does this sound like where you are stuck now?", "Is this a direction you have already thought about?"],
+        yes: "Yes", partly: "A little", no: "No",
+        rYes: "Good. I will go on from there.",
+        rPartly: "Let us keep that in mind and see how the next card picks it up.",
+        rNo: "Then let me look at this card from another side.",
+        altUp: "It has another side:", altRev: "It may also be this:",
+        altEnd: "If it still does not fit, that is fine. Note it and we go on.",
+        synthTitle: "The three together",
+        fbAll: "You said all three fit, so this account deserves a little more trust.",
+        fbNo: (n) => `You said ${n} did not fit, so treat the parts that rest on it as a suggestion only.`,
+        clarifyAsk: "Which part would you like to see more clearly? I can draw one more card for it.",
+        none: "No need",
+        extraLead: (role, name) => `One more card for "${role}": ${name}.`,
+        extraAdds: "What it adds:",
+        closeTitle: "Two last things",
+        carry: "After this, what is the one line you are taking with you?",
+        you: "You",
+      },
       revNote: "This card came out upside-down: what the picture shows is held back or delayed.",
       overview: {
         sameWay: "All three figures face the same way; no two of them meet face to face.",
@@ -60,15 +83,6 @@
       sensitive: "Questions about health, pregnancy, court cases, death or lottery numbers are not for cards; please ask the right professional. Treat what follows only as a way to sort your thoughts.",
       crisis: "If you are in a very hard place or thinking about harming yourself, please reach out now to someone you trust or a local crisis line.",
       readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
-      rowLabels: {
-        decide: ["how you came to this decision", "what holds you before you decide", "what you meet if you go ahead"],
-        will: ["what has happened so far", "where things stand", "where this leads if nothing changes"],
-        why: ["the cause", "what it has become", "where it goes if left alone"],
-        how: ["how this came about", "what to see first", "the next step"],
-        when: ["what is already behind you", "what has to shift first", "what comes after"],
-        choice: ["what put the choice in front of you", "your state as you choose", "what follows the choice"],
-        open: ["how it started", "now", "the next step"],
-      },
       leanLabel: "Plainly:",
       lean: {
         toward: "As things stand, this leans toward going ahead: the middle card already faces the next step, and what you meet there is what the third card shows.",
@@ -92,7 +106,6 @@
       aiNote: "No API key needed; a free account is enough. Your question and the card facts are carried into that assistant's message box. The copied brief works in Gemini, Copilot or any other assistant.",
       storyTitle: "What happens between the three cards",
       youAsked: "You asked:",
-      youSaid: "Your situation:",
       between: "Between the two cards",
       elements: "Elements",
       lookClosely: "Look closely:",
@@ -159,13 +172,36 @@
       topics: { general: "都可以", love: "感情", work: "工作", self: "自己" },
       topicLead: { love: "放到感情里：", work: "放到工作里：", self: "对你自己：" },
       reversed: "逆位",
-      pickLeft: (n) => (n === 0 ? "三张牌选好了，正在翻开…" : `再选 ${n} 张。`),
+      pickLeft: (n) => (n === 0 ? "三张牌选好了。" : `再选 ${n} 张。`),
       shuffleFirst: "先点「洗牌」。",
       gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", mixed: "多道视线", none: "画面无人物" },
       facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
-      partA: "牌的故事",
-      partB: "这个故事在对你说什么",
+      sess: {
+        positions: "三张都在这了，先别急。左边这张看你怎么走到这里，中间看现在卡在哪，右边看下一步。我一张一张翻，每翻一张问你一句。",
+        turnFirst: "翻开第一张", turnNext: "翻开下一张", toSynth: "三张合起来看",
+        heavy: "这张看着重。别慌，我照实讲它在说什么。",
+        light: "这张在这个位置上，是张让人松口气的牌。",
+        major: "这是一张大牌，分量比另外几张重。",
+        picLead: "你看画面：", youLead: ["落到你身上，走到今天之前是这样：", "落到你身上，现在的处境是这样：", "落到你身上，往下走指的是这个方向："],
+        checks: ["这像你走到今天的那段路吗？", "这像你现在卡住的地方吗？", "这个方向，你心里其实想过吗？"],
+        yes: "像", partly: "有一点", no: "不像",
+        rYes: "好，那我顺着往下讲。",
+        rPartly: "那先记着，看下一张怎么接。",
+        rNo: "那我换个角度看这张。",
+        altUp: "它还有另一面：", altRev: "也可能是这样：",
+        altEnd: "还是对不上也没关系，先记下，往下看。",
+        synthTitle: "三张合起来看",
+        fbAll: "三张你都说像，这个说法可以多信几分。",
+        fbNo: (n) => `${n}你说不像，下面的话里靠它的部分只当参考。`,
+        clarifyAsk: "哪一块想再看清楚？我可以为它加抽一张。",
+        none: "不用了",
+        extraLead: (role, name) => `为「${role}」加抽的一张：${name}。`,
+        extraAdds: "它补充的是：",
+        closeTitle: "最后两件事",
+        carry: "这次聊完，你带走的是哪一句？",
+        you: "你",
+      },
       revNote: "这张牌是倒着出现的：画面里的事被压住或延后了。",
       overview: {
         sameWay: "三张牌里的人都朝着同一边，没有谁和谁面对面。",
@@ -203,15 +239,6 @@
       sensitive: "健康、怀孕、官司、生死、彩票这类问题不适合用牌来答，请找对应的专业人士。下面的内容只当作整理心情的参考。",
       crisis: "如果你现在很难受，或者有伤害自己的念头，请马上联系你信任的人或当地的心理援助热线。",
       readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
-      rowLabels: {
-        decide: ["你是怎么走到这个决定面前的", "决定之前卡住你的", "顺着走下去会遇到的"],
-        will: ["之前发生的事", "现在的状况", "照现在这样走下去"],
-        why: ["原因在这里", "它现在的样子", "放着不管会走向"],
-        how: ["这件事的来由", "先看清的事", "下一步"],
-        when: ["已经过去的", "先要松动的", "然后轮到的"],
-        choice: ["让你面临选择的", "你做选择时的状态", "选完之后要面对的"],
-        open: ["起因", "现在", "下一步"],
-      },
       leanLabel: "直接说：",
       lean: {
         toward: "照现在这样走，偏向往前：中间那张牌已经朝着下一步，走过去会遇到的就是第三张牌画的事。",
@@ -235,7 +262,6 @@
       aiNote: "不需要 API key，有免费账号就能用。点开后，你的问题和牌面内容会带进那个 AI 的输入框。复制的材料可以贴给豆包、DeepSeek、Kimi、Gemini 等任意助手。",
       storyTitle: "三张牌之间发生了什么",
       youAsked: "你问的是：",
-      youSaid: "你的处境：",
       between: "两张牌之间",
       elements: "元素",
       lookClosely: "细看画面：",
@@ -376,29 +402,154 @@
   function placeFaceDown(i) {
     $("flip" + i).querySelector(".flip-inner").innerHTML = `<div class="face bk">✦</div>`;
   }
+  /* ---------- the guided session: one card at a time, with a check-in after each ---------- */
+  let S = null;
+  const HEAVY = ["major_13", "major_15", "major_16", "swords_03", "swords_08", "swords_09", "swords_10", "cups_05", "pentacles_05", "wands_10"];
+  const LIGHT = ["major_17", "major_19", "major_21", "cups_01", "cups_03", "cups_09", "cups_10", "wands_04", "wands_06", "pentacles_10"];
   function reveal(spread) {
     lastSpread = spread;
     lastIching = $("withIching").checked ? castIching() : null;
+    resolveTopic();
+    S = { spread, fb: [null, null, null], extra: null, done: false, A: analyse(spread), names: spread.map((x) => cname(x.card)),
+      rels: [relation(spread[0], spread[1]), relation(spread[1], spread[2])], lights: [hasLight(spread[1]), hasLight(spread[2])] };
     spread.forEach((item, i) => {
-      const c = item.card;
       $("flip" + i).classList.remove("flipped");
       $("flip" + i).querySelector(".flip-inner").innerHTML =
-        `<div class="face bk">✦</div><div class="face ft${item.reversed ? " rev" : ""}"><img src="${img(c)}" alt="${esc(c.identity.name_en)}"></div>`;
-      setTimeout(() => {
-        $("flip" + i).classList.add("flipped");
-        const g = geo(item);
-        $("name" + i).innerHTML = esc(cname(c)) + (item.reversed ? ` <span class="rv">(${T.reversed})</span>` : "");
-        $("gaze" + i).textContent = `${T.facing[g.face] || g.face} · ${T.gaze[g.gaze] || g.gaze}`;
-      }, 350 + i * 750);
+        `<div class="face bk">✦</div><div class="face ft${item.reversed ? " rev" : ""}"><img src="${img(item.card)}" alt="${esc(item.card.identity.name_en)}"></div>`;
+      $("name" + i).innerHTML = ""; $("gaze" + i).textContent = "";
     });
-    setTimeout(() => {
-      [0, 1].forEach((k) => {
-        const r = relation(spread[k], spread[k + 1]);
-        $("link" + k).innerHTML = `<b>${T.link[r][0]}</b>${T.link[r][1]}`;
-        $("link" + k).classList.add("show");
-      });
-      renderStory(spread, true);
-    }, 350 + 3 * 750 + 400);
+    $("link0").classList.remove("show"); $("link1").classList.remove("show");
+    $("details").innerHTML = "";
+    $("story").innerHTML = `<div id="log" class="log"></div>`;
+    $("storyWrap").classList.remove("hidden");
+    say(`<p>${esc(T.sess.positions)}</p>`, [{ label: T.sess.turnFirst, fn: () => turnCard(0) }]);
+  }
+  /* add one message from the reader; buttons are the visitor's possible answers */
+  function say(html, buttons, cls) {
+    const m = document.createElement("div");
+    m.className = "msg" + (cls ? " " + cls : "");
+    m.innerHTML = html + (buttons && buttons.length ? `<div class="choices">${buttons.map((b, k) => `<button class="${b.ghost ? "ghost" : "primary"}" data-k="${k}">${esc(b.label)}</button>`).join("")}</div>` : "");
+    $("log").appendChild(m);
+    if (buttons && buttons.length) m.querySelector(".choices").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b || b.disabled) return;
+      const pick = buttons[+b.dataset.k];
+      m.querySelectorAll(".choices button").forEach((x) => { x.disabled = true; });
+      b.classList.add("chosen");
+      pick.fn();
+    });
+    m.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return m;
+  }
+  function turnCard(i) {
+    const item = S.spread[i], g = geo(item);
+    $("flip" + i).classList.add("flipped");
+    $("name" + i).innerHTML = esc(cname(item.card)) + (item.reversed ? ` <span class="rv">(${T.reversed})</span>` : "");
+    $("gaze" + i).textContent = `${T.facing[g.face] || g.face} · ${T.gaze[g.gaze] || g.gaze}`;
+    if (i > 0) {
+      const r = S.rels[i - 1];
+      $("link" + (i - 1)).innerHTML = `<b>${T.link[r][0]}</b>${T.link[r][1]}`;
+      $("link" + (i - 1)).classList.add("show");
+    }
+    $("flip" + i).scrollIntoView({ behavior: "smooth", block: "nearest" });
+    setTimeout(() => cardMsg(i), 800);
+  }
+  function cardMsg(i) {
+    const x = S.spread[i], id = x.card.identity.id, sp = EN ? " " : "";
+    const react = !x.reversed && LIGHT.indexOf(id) >= 0 ? T.sess.light : HEAVY.indexOf(id) >= 0 ? T.sess.heavy : x.card.identity.arcana === "major" ? T.sess.major : "";
+    const beat = tx(d2of(x), "story_beat") || tx(d2of(x).spatial_geometry, "horizon_or_exit_cue");
+    let link = "";
+    if (i > 0) {
+      const again = i === 2 && S.rels[1] === S.rels[0] && S.rels[1] === "behind";
+      link = T.storyLink[again ? "behindAgain" : S.rels[i - 1]](tagOf(S.spread[i - 1]), tagOf(x), S.lights[i - 1], geo(x).gaze === "front");
+    }
+    let h = `<span class="who">${esc(T.roles[i])} · ${esc(S.names[i])}${x.reversed ? ` <span class="rv">(${T.reversed})</span>` : ""}</span>`;
+    if (react) h += `<p class="react">${esc(react)}</p>`;
+    h += `<p><strong>${T.sess.picLead}</strong>${sp}${esc(beat)}${x.reversed ? sp + esc(T.revNote) : ""}</p>`;
+    if (link) h += `<p class="lk">${esc(link)}</p>`;
+    h += `<p><strong>${T.sess.youLead[i]}</strong>${sp}${esc(answerText(x, true, i))}</p>`;
+    h += `<p class="ask">${esc(T.sess.checks[i])}</p>`;
+    say(h, [
+      { label: T.sess.yes, fn: () => feedback(i, "yes") },
+      { label: T.sess.partly, ghost: true, fn: () => feedback(i, "partly") },
+      { label: T.sess.no, ghost: true, fn: () => feedback(i, "no") },
+    ], "card");
+  }
+  function altReading(x) {
+    const d3 = x.card.dim3_interpretation;
+    if (x.reversed) return tx(d3.reversed_5d_matrix, "internalized") || tx(d3.reversed_5d_matrix, "delayed") || "";
+    const other = ["inner_psyche", "career_decision", "love_relationship"].filter((k) => k !== SLICE_KEY[useTopic]);
+    return tx(d3, "upright_shadow_warning") || tx(d3.domain_slices, other[0]) || "";
+  }
+  function feedback(i, v) {
+    S.fb[i] = v;
+    const next = () => (i < 2 ? turnCard(i + 1) : synth());
+    if (v !== "no") { say(`<p>${esc(v === "yes" ? T.sess.rYes : T.sess.rPartly)}</p>`, null, "reply"); setTimeout(next, 700); return; }
+    const alt = altReading(S.spread[i]);
+    say(`<p>${esc(T.sess.rNo)}</p>${alt ? `<p><strong>${S.spread[i].reversed ? T.sess.altRev : T.sess.altUp}</strong>${EN ? " " : ""}${rich(alt)}</p>` : ""}<p class="muted">${esc(T.sess.altEnd)}</p>`,
+      [{ label: i < 2 ? T.sess.turnNext : T.sess.toSynth, fn: next }], "reply");
+  }
+  function synthHtml() {
+    const sp = EN ? " " : "", spread = S.spread;
+    const q = $("question").value.trim(), bg = $("background").value.trim(), kind = qKind(q), all = (q + " " + bg).toLowerCase();
+    let h = `<h2>${T.sess.synthTitle}</h2><p>${esc(overview(spread))}</p>`;
+    const gists = spread.map((x) => tx(d2of(x), "story_gist")).filter(Boolean);
+    if (gists.length === 3) h += `<p class="headline"><strong>${T.oneLine}</strong> ${esc(EN ? cap(gists.join("; ")) + "." : gists.join("；") + "。")}</p>`;
+    const noes = S.names.filter((_, k) => S.fb[k] === "no");
+    if (S.fb.every((v) => v === "yes")) h += `<p class="kind">${esc(T.sess.fbAll)}</p>`;
+    else if (noes.length) h += `<p class="kind">${esc(T.sess.fbNo(noes.join(EN ? " and " : "、")))}</p>`;
+    if (CRISIS.test(all)) h += `<p class="warn">${T.crisis}</p>`;
+    else if (SENS.test(all)) h += `<p class="warn">${T.sensitive}</p>`;
+    let k = q ? T.askedLine(q) + " " + T.qKind[kind] : T.noQ;
+    if (q && OTHER.test(q.toLowerCase()) && (kind === "will" || kind === "why" || kind === "when")) k += sp + T.thirdParty;
+    if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
+    h += `<p class="kind">${esc(k)}</p>`;
+    let lean = T.lean[stance(spread[1])];
+    if (spread[2].reversed) lean += sp + T.lean.futRev;
+    h += `<div class="answer"><p class="lean" style="border-top:0;padding-top:0;margin-top:0"><strong>${T.leanLabel}</strong> ${esc(lean)}</p><p class="rule">${T.leanNote}${sp}${T.leanRule}</p></div>`;
+    return h;
+  }
+  function synth() {
+    const m = say(`<div id="synthBody">${synthHtml()}</div><p class="ask">${esc(T.sess.clarifyAsk)}</p>`,
+      T.roles.map((r, k) => ({ label: r, ghost: true, fn: () => clarify(k) })).concat([{ label: T.sess.none, ghost: true, fn: closeSession }]), "synth");
+    m.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  function clarify(k) {
+    const used = S.spread.map((x) => x.card.identity.id);
+    const pool = CARDS.filter((c) => used.indexOf(c.identity.id) < 0);
+    const x = { card: pool[rnd(pool.length)], reversed: false };
+    S.extra = { pos: k, item: x };
+    const sp = EN ? " " : "", beat = tx(d2of(x), "story_beat") || "";
+    say(`<div class="extra"><img src="${img(x.card)}" alt="${esc(x.card.identity.name_en)}"><div><p><strong>${esc(T.sess.extraLead(T.roles[k], cname(x.card)))}</strong></p><p><strong>${T.sess.picLead}</strong>${sp}${esc(beat)}</p><p><strong>${T.sess.extraAdds}</strong>${sp}${esc(answerText(x, true, k))}</p></div></div>`, null, "card");
+    setTimeout(closeSession, 500);
+  }
+  function closeSession() {
+    const spread = S.spread;
+    let h = `<h2>${T.sess.closeTitle}</h2><div class="answer">`;
+    const step = tx(spread[2].card.dim3_interpretation, "next_step");
+    if (step) h += `<p class="step" style="margin-top:0"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)}</p>`;
+    const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
+    if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
+    h += `</div><p class="ask">${esc(T.sess.carry)}</p>`;
+    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
+    h += `<p class="disclaimer">${T.disclaimer}</p>`;
+    say(h, null, "closing");
+    S.done = true;
+    $("btnCopy").onclick = () => copyBrief(spread, S.A, S.rels, S.lights);
+    refreshLinks();
+    renderDetails();
+  }
+  function refreshLinks() {
+    if (!S || !S.done) return;
+    const brief = encodeURIComponent(compactBrief(S.spread, S.A, S.rels, S.lights));
+    $("aiChatgpt").href = "https://chatgpt.com/?q=" + brief;
+    $("aiClaude").href = "https://claude.ai/new?q=" + brief;
+  }
+  /* the question, situation or topic changed mid-session: refresh the parts that depend on them */
+  function refreshSession() {
+    if (!S) return;
+    resolveTopic();
+    if ($("synthBody")) $("synthBody").innerHTML = synthHtml();
+    refreshLinks();
   }
   function drawForMe() {
     if (!deck.length || picked.length) shuffle();
@@ -488,7 +639,7 @@
   const CRISIS = /自杀|不想活|想死|轻生|伤害自己|自残|kill myself|suicid|end my life|self.?harm|hurt myself/;
   const OTHER = /他|她|对方|前任|\b(he|she|him|her|they|them|my ex|partner)\b/;
 
-  /* ---------- part A: the story in the cards (says nothing about the visitor) ---------- */
+  /* ---------- pieces shared by the session messages ---------- */
   function overview(spread) {
     const sides = spread.map((x) => { const st = stance(x); return st === "toward" || st === "back" ? st : ""; });
     if (sides[0] && sides[0] === sides[1] && sides[1] === sides[2]) return T.overview.sameWay;
@@ -501,52 +652,6 @@
     if (majors.length === 1) return T.overview.oneMajor(cname(majors[0].card));
     return T.overview.minors;
   }
-  function storyPart(spread, names, rels, lights) {
-    const sp = EN ? " " : "";
-    let h = `<h2>${T.partA}</h2><p class="overview">${esc(overview(spread))}</p>`;
-    spread.forEach((x, i) => {
-      const beat = tx(d2of(x), "story_beat") || tx(d2of(x).spatial_geometry, "horizon_or_exit_cue");
-      let link = "";
-      if (i > 0) {
-        const again = i === 2 && rels[1] === rels[0] && rels[1] === "behind";
-        link = T.storyLink[again ? "behindAgain" : rels[i - 1]](tagOf(spread[i - 1]), tagOf(x), lights[i - 1], geo(x).gaze === "front");
-      }
-      h += `<p class="scene"><span class="who">${esc(names[i])}${x.reversed ? ` <span class="rv">(${T.reversed})</span>` : ""}</span>${esc(beat)}${x.reversed ? sp + esc(T.revNote) : ""}${link ? `<span class="lk">${esc(link)}</span>` : ""}</p>`;
-    });
-    const gists = spread.map((x) => tx(d2of(x), "story_gist")).filter(Boolean);
-    if (gists.length === 3) h += `<p class="headline"><strong>${T.oneLine}</strong> ${esc(EN ? cap(gists.join("; ")) + "." : gists.join("；") + "。")}</p>`;
-    return h;
-  }
-
-  /* ---------- part B: what it means for the visitor's question ---------- */
-  function answerPart(spread, q, bg) {
-    const kind = qKind(q), labels = T.rowLabels[kind], all = (q + " " + bg).toLowerCase();
-    const fullIdx = { why: 0, how: 2, will: 2 }[kind];
-    const sp = EN ? " " : "";
-    let h = `<h2 class="sub">${T.partB}</h2>`;
-    if (CRISIS.test(all)) h += `<p class="warn">${T.crisis}</p>`;
-    else if (SENS.test(all)) h += `<p class="warn">${T.sensitive}</p>`;
-    let k = q ? T.askedLine(q) + " " + T.qKind[kind] : T.noQ;
-    if (q && OTHER.test(q.toLowerCase()) && (kind === "will" || kind === "why" || kind === "when")) k += sp + T.thirdParty;
-    if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
-    h += `<p class="kind">${esc(k)}</p>`;
-    if (bg) h += `<p class="kind">${T.youSaid} ${esc(bg)}</p>`;
-    h += `<div class="answer"><ul>`;
-    spread.forEach((x, i) => {
-      h += `<li><span class="lab">${esc(EN ? cap(tagOf(x)) : tagOf(x))} · ${labels[i]}</span><span class="txt">${esc(answerText(x, i === fullIdx, i))}</span></li>`;
-    });
-    h += "</ul>";
-    let lean = T.lean[stance(spread[1])];
-    if (spread[2].reversed) lean += sp + T.lean.futRev;
-    h += `<p class="lean"><strong>${T.leanLabel}</strong> ${esc(lean)}</p><p class="rule">${T.leanNote}${sp}${T.leanRule}</p>`;
-    const step = tx(spread[2].card.dim3_interpretation, "next_step");
-    if (step) h += `<p class="step"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)}</p>`;
-    const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
-    if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
-    h += `<p class="rule">${T.closing}</p>`;
-    return h + "</div>";
-  }
-
   /* ---------- story ---------- */
   function analyse(spread) {
     const els = spread.map((x) => x.card.dim1_esoteric.element_primary);
@@ -606,24 +711,10 @@
     if (hook) li += `<li><strong>${T.lookClosely}</strong> ${rich(hook)}</li>`;
     return h + `<div class="whole"><h3>${T.whole}</h3><ul>${li}</ul></div>`;
   }
-  function renderStory(spread, scroll) {
-    resolveTopic();
-    const A = analyse(spread);
-    const names = spread.map((x) => cname(x.card));
-    const rels = [relation(spread[0], spread[1]), relation(spread[1], spread[2])];
-    const lights = [hasLight(spread[1]), hasLight(spread[2])];
-    const q = $("question").value.trim(), bg = $("background").value.trim();
-    let h = storyPart(spread, names, rels, lights) + answerPart(spread, q, bg);
-    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
-    h += `<p class="disclaimer">${T.disclaimer}</p>`;
-    $("story").innerHTML = h;
-    $("btnCopy").onclick = () => copyBrief(spread, A, rels, lights);
-    const brief = encodeURIComponent(compactBrief(spread, A, rels, lights));
-    $("aiChatgpt").href = "https://chatgpt.com/?q=" + brief;
-    $("aiClaude").href = "https://claude.ai/new?q=" + brief;
-    /* details */
+  function renderDetails() {
+    const spread = S.spread, A = S.A, names = S.names, rels = S.rels, lights = S.lights;
     let d = `<details><summary>${T.moreTitle}</summary><div class="inner">${moreHtml(spread, A, names, rels, lights)}</div></details>`;
-    spread.forEach((item) => { d += `<details><summary>${esc(T.detailsTitle(cname(item.card)))}</summary><div class="inner">${cardDetail(item.card)}</div></details>`; });
+    spread.concat(S.extra ? [S.extra.item] : []).forEach((item) => { d += `<details><summary>${esc(T.detailsTitle(cname(item.card)))}</summary><div class="inner">${cardDetail(item.card)}</div></details>`; });
     let tech = `<h5>${T.dignity}</h5><ul>` + spread.map((x, i) => `<li><strong>${esc(names[i])}</strong> (${T.el[A.els[i]]}) — ${esc(A.dign[i].status)}, ${T.net} ${A.dign[i].net >= 0 ? "+" : ""}${A.dign[i].net}<br><span class="muted">${A.dign[i].notes.map(esc).join(" · ")}</span></li>`).join("") + "</ul>";
     if (lastIching) {
       const p = lastIching.primary, c2 = lastIching.changed;
@@ -631,8 +722,6 @@
     }
     d += `<details><summary>${T.techTitle}</summary><div class="inner">${tech}</div></details>`;
     $("details").innerHTML = d;
-    $("storyWrap").classList.remove("hidden");
-    if (scroll) $("storyWrap").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   /* a short English fact sheet that fits in a link; the assistant is told which language to answer in */
   function compactBrief(spread, A, rels, lights) {
@@ -653,7 +742,13 @@
     });
     L.push("");
     [0, 1].forEach((i) => L.push(`Between cards ${i + 1} and ${i + 2}: ${TEN.connect[rels[i]](nm(spread[i]), nm(spread[i + 1]), TEN.roleInline[i], TEN.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front")}`));
-    L.push("", "Rules: use only the facts above and do not invent picture details. First tell the story in the cards in a few sentences: what happens in the three pictures and who faces whom, without mentioning the person. Then bring it to this person: match each beat to something they wrote, and answer the question in one sentence shaped like 'as things stand this leans toward ...; for it to become ..., it would take ...'. End with one small thing to do this week and one question to take away. Everyday words only, no stock phrases such as 'the universe is aligning'. Do not state the future as certain and do not decide for them.");
+    if (S && S.spread === spread) {
+      const FB = { yes: "fits", partly: "fits a little", no: "does not fit" };
+      const fbs = spread.map((x, i) => (S.fb[i] ? `${nm(x)}: ${FB[S.fb[i]]}` : "")).filter(Boolean);
+      if (fbs.length) L.push("", `The person already heard a short scripted reading and said how well each card fits: ${fbs.join("; ")}. Build on what fits; for a card that does not fit, try another side of it.`);
+      if (S.extra) L.push(`One clarifying card was drawn for "${TEN.roles[S.extra.pos]}": ${S.extra.item.card.identity.name_en}. Picture: ${en(S.extra.item.card.dim2_visual_clairvoyant, "story_beat")} Meaning: ${en(S.extra.item.card.dim3_interpretation, "upright_core")}`);
+    }
+    L.push("", "Rules: use only the facts above and do not invent picture details. Run it the way a reader does at the table: start from what is happening in each picture and who faces whom, bring each card to this person's situation, and ask them one short question before going deeper. Then join the three cards into one account and answer the question in one sentence shaped like 'as things stand this leans toward ...; for it to become ..., it would take ...'. End with one small thing to do this week and one question to take away. Everyday words only, no stock phrases such as 'the universe is aligning'. Do not state the future as certain and do not decide for them.");
     return L.join("\n");
   }
   function cardDetail(c) {
@@ -749,9 +844,9 @@
     document.querySelectorAll("#topics .chip").forEach((ch) => ch.addEventListener("click", () => {
       topic = ch.dataset.topic;
       document.querySelectorAll("#topics .chip").forEach((x) => x.classList.toggle("on", x === ch));
-      if (lastSpread) renderStory(lastSpread);
+      refreshSession();
     }));
-    ["question", "background"].forEach((id) => $(id).addEventListener("change", () => { if (lastSpread) renderStory(lastSpread); }));
+    ["question", "background"].forEach((id) => $(id).addEventListener("change", refreshSession));
     $("btnShuffle").onclick = shuffle;
     $("btnAuto").onclick = drawForMe;
     $("btnExample").onclick = example;

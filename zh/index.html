@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事</title>
-  <meta name="description" content="写下你的问题，洗牌，亲手选三张塔罗牌。先看三张牌的画面连起来讲了什么故事，再看这个故事对你的问题意味着什么。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <meta name="description" content="写下心里那件事，洗牌，亲手选三张塔罗牌。像坐在占卜师对面一样：一次翻一张，先看画面，再落到你的事上，每张问你一句对不对。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
   <link rel="canonical" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="en" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="zh" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事" />
-  <meta property="og:description" content="写下你的问题，洗牌，亲手选三张塔罗牌。先看三张牌的画面连起来讲了什么故事，再看这个故事对你的问题意味着什么。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <meta property="og:description" content="写下心里那件事，洗牌，亲手选三张塔罗牌。像坐在占卜师对面一样：一次翻一张，先看画面，再落到你的事上，每张问你一句对不对。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../assets/app.css?v=5" />
+  <link rel="stylesheet" href="../assets/app.css?v=6" />
   <script>window.APP_LANG="zh";window.APP_BASE="../";</script>
-  <script src="../assets/app.js?v=5" defer></script>
+  <script src="../assets/app.js?v=6" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -32,19 +32,19 @@
     <p class="hint" id="status"></p>
     <div id="app" class="hidden">
       <section id="tab-read">
-        <h1>此刻，牌想对你说什么？</h1>
-        <p class="lede">心里想着那件放不下的事，凭直觉选三张牌。牌面上的人会先把它演成一个故事，再照出你现在卡在哪、下一步往哪走。</p>
+        <h1>来，看看牌怎么说</h1>
+        <p class="lede">牌给你的是眼下最可能的走向，和一个换角度看这件事的机会。走向可以变，决定在你手里。我一次翻一张，每翻一张问你一句。</p>
         <div class="panel">
           <div class="step-title"><span class="step-num">1</span>心里那件事是什么？</div>
-          <label class="fld" for="question">你的问题</label>
+          <label class="fld" for="question">想问什么？细节可以不说</label>
           <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
-          <label class="fld" for="background">用一两句话说说你的处境（可不填）</label>
+          <label class="fld" for="background">想多说两句也行（可不填）</label>
           <textarea id="background" placeholder="例如：在同一家公司待了五年，手上有个钱少一点但更感兴趣的机会。"></textarea>
           <label class="fld">这件事关于什么？</label>
           <div class="chips" id="topics"><span class="chip on" data-topic="general">都可以</span><span class="chip" data-topic="love">感情</span><span class="chip" data-topic="work">工作</span><span class="chip" data-topic="self">自己</span></div>
         </div>
         <div class="panel">
-          <div class="step-title"><span class="step-num">2</span>静一静，凭直觉选三张</div>
+          <div class="step-title"><span class="step-num">2</span>把这件事在心里默念一遍，再凭直觉选三张</div>
           <div class="row" style="margin-top:0">
             <button class="primary" id="btnShuffle">洗牌</button>
             <button class="ghost" id="btnAuto">帮我选</button>

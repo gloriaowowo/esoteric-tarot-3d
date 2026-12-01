@@ -76,6 +76,14 @@ TOOLS = [
                     "type": "integer",
                     "description": "Optional integer seed for reproducible draws."
                 },
+                "count": {
+                    "type": "integer",
+                    "description": "Draw this many cards and ignore the spread size, e.g. 1 for a single clarifying card."
+                },
+                "exclude": {
+                    "type": "string",
+                    "description": "Comma-separated cards to leave out of the deck (names or IDs), e.g. the cards already on the table when drawing one more."
+                },
                 "save_journal": {
                     "type": "boolean",
                     "default": False,
@@ -207,8 +215,16 @@ def handle_tool_call(name, arguments):
         spread = args.get("spread", "three_card")
         seed = args.get("seed")
         rng = random.Random(seed) if seed is not None else secrets.SystemRandom()
-        n = len(engine.SPREADS[spread]["positions"])
+        n = args.get("count") or len(engine.SPREADS[spread]["positions"])
         deck = list(cards)
+        if args.get("exclude"):
+            idx = engine.build_lookup_index(cards)
+            skip = set()
+            for tok in re.split(r"[,，]+", args["exclude"]):
+                if tok.strip():
+                    c, _ = engine.resolve_card(idx, tok)
+                    skip.add(c["identity"]["id"])
+            deck = [c for c in deck if c["identity"]["id"] not in skip]
         rng.shuffle(deck)
         allow_rev = args.get("allow_reversed", True)
         drawn = [

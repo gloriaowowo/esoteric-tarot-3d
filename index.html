@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esoteric Tarot 3D — Draw three tarot cards and read them as one story</title>
-  <meta name="description" content="Ask a question, shuffle and pick three tarot cards. First the story the three pictures tell together, then what it means for your question. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
+  <meta name="description" content="Say what is on your mind, shuffle and pick three tarot cards. It runs like sitting across from a reader: one card at a time, the picture first, then your situation, with a check-in after each. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
   <link rel="canonical" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="en" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="zh" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Esoteric Tarot 3D — Draw three tarot cards and read them as one story" />
-  <meta property="og:description" content="Ask a question, shuffle and pick three tarot cards. First the story the three pictures tell together, then what it means for your question. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
+  <meta property="og:description" content="Say what is on your mind, shuffle and pick three tarot cards. It runs like sitting across from a reader: one card at a time, the picture first, then your situation, with a check-in after each. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./assets/app.css?v=5" />
+  <link rel="stylesheet" href="./assets/app.css?v=6" />
   <script>window.APP_LANG="en";window.APP_BASE="./";</script>
-  <script src="./assets/app.js?v=5" defer></script>
+  <script src="./assets/app.js?v=6" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -32,19 +32,19 @@
     <p class="hint" id="status"></p>
     <div id="app" class="hidden">
       <section id="tab-read">
-        <h1>What do the cards want to tell you?</h1>
-        <p class="lede">Hold the thing you cannot put down in mind and pick three cards by feel. The figures on them play it out as one story, then show where you are stuck and what the next step is.</p>
+        <h1>Let's see what the cards have to say</h1>
+        <p class="lede">The cards show where things are most likely heading as they stand, and give you another side to look from. That direction can change, and the choice stays yours. I turn one card at a time and check with you after each.</p>
         <div class="panel">
           <div class="step-title"><span class="step-num">1</span>What is weighing on you?</div>
-          <label class="fld" for="question">Your question</label>
+          <label class="fld" for="question">What do you want to ask? Details are optional</label>
           <input type="text" id="question" placeholder="e.g. Should I change jobs in the next three months?" />
-          <label class="fld" for="background">Your situation in a sentence or two (optional)</label>
+          <label class="fld" for="background">Say a little more if you like (optional)</label>
           <textarea id="background" placeholder="e.g. Five years at the same company; an offer came in that pays less but interests me more."></textarea>
           <label class="fld">What is it about?</label>
           <div class="chips" id="topics"><span class="chip on" data-topic="general">Anything</span><span class="chip" data-topic="love">Love</span><span class="chip" data-topic="work">Work</span><span class="chip" data-topic="self">Myself</span></div>
         </div>
         <div class="panel">
-          <div class="step-title"><span class="step-num">2</span>Take a breath and pick three by feel</div>
+          <div class="step-title"><span class="step-num">2</span>Hold it in mind for a moment, then pick three by feel</div>
           <div class="row" style="margin-top:0">
             <button class="primary" id="btnShuffle">Shuffle the deck</button>
             <button class="ghost" id="btnAuto">Pick for me</button>
