@@ -156,3 +156,10 @@ a.btn.primary{background:linear-gradient(180deg,#e2c178,#c79f4d);color:#1b1608;p
 .extra img{width:92px;border-radius:8px;border:1px solid var(--gold-dim);flex:none}
 @keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.msg{animation:none}}
+
+/* the copy-for-my-AI block */
+a.btn.ghost{border:1px solid var(--border);color:var(--text);padding:10px 16px;border-radius:10px;font-size:14px}
+a.btn.ghost:hover{border-color:var(--gold-dim)}
+.peek{margin-top:10px}
+.peek summary{cursor:pointer;color:var(--muted);font-size:13px}
+.peek textarea{margin-top:8px;font-size:13px;line-height:1.55;min-height:220px}

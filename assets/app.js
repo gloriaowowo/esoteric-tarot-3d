@@ -18,7 +18,7 @@
       reversed: "reversed",
       pickLeft: (n) => (n === 0 ? "Three cards chosen." : `Pick ${n} more card${n > 1 ? "s" : ""}.`),
       shuffleFirst: "Click “Shuffle the deck” first.",
-      gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", mixed: "several gazes", none: "no figure" },
+      gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", blind: "blindfolded", mixed: "several gazes", none: "no figure" },
       facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
       sess: {
@@ -98,11 +98,12 @@
       closing: "Which line fits your situation? The decision is yours.",
       disclaimer: "This is a tool for sorting your thoughts. It does not replace medical, legal, financial or mental-health help.",
       moreTitle: "Card-by-card meanings and how the cards relate",
-      aiLead: "What you read above is built from the pictures and fixed rules; this page has no AI inside. For a full reading that works your situation in, hand these three cards to the AI you already use:",
+      aiLead: "What you read above is built from the pictures and fixed rules; this page has no AI inside. For a reading that works your situation in, take these three cards to the AI you already use:",
       aiChatgpt: "Open in ChatGPT",
       aiClaude: "Open in Claude",
-      aiCopy: "Copy the brief",
-      aiNote: "No API key needed; a free account is enough. Your question and the card facts are carried into that assistant's message box. The copied brief works in Gemini, Copilot or any other assistant.",
+      aiCopy: "Copy for my AI",
+      aiNote: "Press Copy, then paste into ChatGPT, Claude, Gemini, Copilot or any other assistant and send. The card facts and the way to answer are already written in, so there is nothing to install.",
+      aiPeek: "See what gets copied",
       storyTitle: "What happens between the three cards",
       youAsked: "You asked:",
       between: "Between the two cards",
@@ -117,7 +118,7 @@
       honest: "The honest part:",
       majors: (n) => `${n} of the 3 cards are Major Arcana: this touches a bigger life theme, beyond day-to-day matters.`,
       manyRev: (n) => `${n} of the 3 cards are reversed: much of this is happening inside you or is being delayed.`,
-      copied: "Copied. Paste it into any AI assistant.",
+      copied: "Copied. Open your AI, paste and send.",
       detailsTitle: (name) => `More about ${name}`,
       techTitle: "Technical notes (elements, Tree of Life, I Ching)",
       picture: "The scene",
@@ -161,7 +162,6 @@
         leaves: (a, b) => `${b} is already looking past ${a}`,
         none: (a, b) => `${a} and ${b} stand side by side`,
       },
-      promptIntro: "你是一位经验丰富、说话直接的塔罗师。请用中文为下面这个人写一份解读。\n\n规则：\n1. 只用 JSON 里给出的事实（牌、画面细节、视线关系、元素），不要编造画面。\n2. 先讲牌的故事：用几句话说清三张牌的画面里发生了什么、谁朝着谁。这一段先不提提问者。\n3. 再把故事落到这个人身上：故事里的每一拍对应他写下的哪件事，然后用一句话直接回答，说成「照现在这样走，偏向……；要变成……，需要……」。\n4. 最后给一件这周能做的小事，和一个带走的问题。\n5. 说日常的话，不用「宇宙」「能量」这类词；不把未来说死，不替人做决定。\n\n",
     },
     zh: {
       loading: "正在加载 78 张牌…",
@@ -173,7 +173,7 @@
       reversed: "逆位",
       pickLeft: (n) => (n === 0 ? "三张牌选好了。" : `再选 ${n} 张。`),
       shuffleFirst: "先点「洗牌」。",
-      gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", mixed: "多道视线", none: "画面无人物" },
+      gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", blind: "蒙着眼", mixed: "多道视线", none: "画面无人物" },
       facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
       sess: {
@@ -253,11 +253,12 @@
       closing: "哪一句对得上你的情况？决定在你。",
       disclaimer: "这是一个帮你整理想法的工具，不能替代医疗、法律、财务或心理方面的专业帮助。",
       moreTitle: "逐张的牌义，以及牌与牌之间的关系",
-      aiLead: "上面是按牌面和固定规则写的，页面里没有 AI。想要一份把你的处境写进去的完整解读，把这三张牌交给你平时用的 AI：",
+      aiLead: "上面是按牌面和固定规则写的，页面里没有 AI。想要一份把你的处境写进去的解读，把这三张牌带给你平时用的 AI：",
       aiChatgpt: "在 ChatGPT 里打开",
       aiClaude: "在 Claude 里打开",
-      aiCopy: "复制材料",
-      aiNote: "不需要 API key，有免费账号就能用。点开后，你的问题和牌面内容会带进那个 AI 的输入框。复制的材料可以贴给豆包、DeepSeek、Kimi、Gemini 等任意助手。",
+      aiCopy: "复制给我的 AI",
+      aiNote: "点「复制」，再粘贴到 DeepSeek、豆包、Kimi、元宝、ChatGPT 或任何 AI 的对话框里发送。牌面内容和回答方式都写在里面了，不用装任何东西。",
+      aiPeek: "看看复制的内容",
       storyTitle: "三张牌之间发生了什么",
       youAsked: "你问的是：",
       between: "两张牌之间",
@@ -272,7 +273,7 @@
       honest: "要直说的一点：",
       majors: (n) => `三张里有 ${n} 张大阿卡纳：这件事碰到的是人生里比较大的课题，不只是日常琐事。`,
       manyRev: (n) => `三张里有 ${n} 张逆位：很多事情发生在你心里，或者正被拖着。`,
-      copied: "已复制，直接贴给任意 AI 助手。",
+      copied: "已复制。打开你常用的 AI，粘贴发送。",
       detailsTitle: (name) => `【${name}】的更多细节`,
       techTitle: "技术附注（元素、生命之树、易经）",
       picture: "画面",
@@ -316,7 +317,6 @@
         leaves: (a, b) => `【${b}】的视线已经越过【${a}】`,
         none: (a, b) => `【${a}】和【${b}】并排站着`,
       },
-      promptIntro: "你是一位经验丰富、说话直接的塔罗师。请用中文为下面这个人写一份解读。\n\n规则：\n1. 只用 JSON 里给出的事实（牌、画面细节、视线关系、元素），不要编造画面。\n2. 把三张牌讲成一个连贯的故事，以「谁面向谁、谁背对谁」为骨架，并把这个人的处境织进去。\n3. 先说难听的部分。不要用「宇宙正在为你对齐」「神圣时机」这类套话。\n4. 结构：先用两三句话直接回答问题；再讲牌阵里的故事；最后给两三条具体可做的事。\n\n",
     },
   };
   const T = DICT[LANG], TEN = DICT.en;
@@ -339,12 +339,14 @@
 
   function rnd(max) { const a = new Uint32Array(1); let x; const lim = Math.floor(0xffffffff / max) * max; do { window.crypto.getRandomValues(a); x = a[0]; } while (x >= lim); return x % max; }
 
+  const BLINDFOLDED = { swords_02: 1, swords_08: 1 };
   const FLIP_GAZE = { left: "right", right: "left", up_left: "down_right", down_right: "up_left", down_left: "up_right", up_right: "down_left" };
   const FLIP_FACE = { left: "right", right: "left" };
   function geo(item) {
     const g = item.card.dim2_visual_clairvoyant.spatial_geometry;
     let face = g.body_facing, gaze = g.primary_gaze_direction;
     if (item.reversed) { face = FLIP_FACE[face] || face; gaze = FLIP_GAZE[gaze] || gaze; }
+    if (BLINDFOLDED[item.card.identity.id]) gaze = "blind"; /* the figure cannot look at anyone */
     return { face, gaze, left: face === "left" || gaze.indexOf("left") >= 0, right: face === "right" || gaze.indexOf("right") >= 0 };
   }
   function relation(a, b) {
@@ -528,7 +530,7 @@
     const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
     if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
     h += `</div>`;
-    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
+    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><button class="primary" id="btnCopy">${T.aiCopy}</button><a class="btn ghost" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn ghost" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a></div><p class="note">${T.aiNote}</p><details class="peek"><summary>${T.aiPeek}</summary><textarea id="aiText" readonly rows="12"></textarea></details></div>`;
     h += `<p class="disclaimer">${T.disclaimer}</p>`;
     say(h, null, "closing");
     S.done = true;
@@ -541,6 +543,7 @@
     const brief = encodeURIComponent(compactBrief(S.spread, S.A, S.rels, S.lights));
     $("aiChatgpt").href = "https://chatgpt.com/?q=" + brief;
     $("aiClaude").href = "https://claude.ai/new?q=" + brief;
+    $("aiText").value = aiPrompt(S.spread, S.A, S.rels, S.lights);
   }
   /* the question, situation or topic changed mid-session: refresh the parts that depend on them */
   function refreshSession() {
@@ -746,7 +749,11 @@
       if (fbs.length) L.push("", `The person already heard a short scripted reading and said how well each card fits: ${fbs.join("; ")}. Build on what fits; for a card that does not fit, try another side of it.`);
       if (S.extra) L.push(`One clarifying card was drawn for "${TEN.roles[S.extra.pos]}": ${S.extra.item.card.identity.name_en}. Picture: ${en(S.extra.item.card.dim2_visual_clairvoyant, "story_beat")} Meaning: ${en(S.extra.item.card.dim3_interpretation, "upright_core")}`);
     }
-    L.push("", "Rules: use only the facts above and do not invent picture details. Run it the way a reader does at the table: start from what is happening in each picture and who faces whom, bring each card to this person's situation, and ask them one short question before going deeper. Then join the three cards into one account and answer the question in one sentence shaped like 'as things stand this leans toward ...; for it to become ..., it would take ...'. End with one small thing to do this week and one question to take away. Everyday words only, no stock phrases such as 'the universe is aligning'. Do not state the future as certain and do not decide for them.");
+    const all = q + " " + bg;
+    if (CRISIS.test(all)) L.push("", "The message shows signs of self-harm or acute distress: set the reading aside and ask them to reach someone they trust or a local crisis line now.");
+    else if (SENS.test(all)) L.push("", "This is a health, legal or life-and-death question the cards cannot answer: say so in the first line and point to the doctor or lawyer; read the cards only for this person's own state and what they can do, and do not predict the outcome.");
+    if (A.missing.length) L.push("", `The side none of these cards touch: ${A.missing.map((e) => MISS.en[e].replace(/\bI myself want\b/, "they themselves want").replace(/\bI feel\b/, "they feel")).join("; ")}. Pick the one that fits best and name it in one sentence.`);
+    L.push("", "How to answer: write the way a friend who reads cards would text back. First line: the lean as things stand, which card it rests on, and what it would take to change; cards cannot tell what another person thinks, so speak of how it looks from this person's side. Then run the three cards together, one picture detail each, tied straight to this person's matter; anything they did not say goes in as an 'if'. Say the hard part plainly, no comforting, no scaring. If the question touches something cards cannot see (illness, court outcomes, exact dates), say so. Hedge once only. End with one concrete thing to do this week and one question for them. " + (EN ? "200 to 350 words" : "300 到 500 个汉字") + ", no headings, no lists, no bold, no talk of elements, and do not echo these instructions as labels. Use only the picture facts above.");
     return L.join("\n");
   }
   function cardDetail(c) {
@@ -761,27 +768,71 @@
     h += `<h5>${T.astro}</h5><p>${esc(tx(d1, "book_t_title"))} · ${d1.element_primary}${node ? " · " + esc(node) : ""}${k.pillar ? " · " + esc(k.pillar.replace(/_/g, " ")) : ""}</p><p class="muted">${esc(tx(d1.astrology, "astrological_essence"))}</p>`;
     return h;
   }
-  function copyBrief(spread, A, rels, lights) {
-    const payload = {
-      question: $("question").value.trim(), situation: $("background").value.trim(), topic: useTopic,
-      cards: spread.map((x, i) => {
-        const c = x.card, g = geo(x);
-        return {
-          position: T.roles[i], card: c.identity.name_en + (EN ? "" : ` / ${c.identity.name_zh}`), orientation: x.reversed ? "reversed" : "upright",
-          element: A.els[i], facing: g.face, gaze: g.gaze,
-          picture_in_one_sentence: tx(c.dim2_visual_clairvoyant, "story_beat"),
-          picture: tx(c.dim2_visual_clairvoyant.spatial_geometry, "horizon_or_exit_cue"),
-          symbols: (c.dim2_visual_clairvoyant.iconography || []).map((o) => `${tx(o, "object")}: ${tx(o, "visual_detail")}`),
-          core: x.reversed ? c.dim3_interpretation.reversed_5d_matrix && Object.keys(T.revKeys).reduce((m, key) => { m[key] = tx(c.dim3_interpretation.reversed_5d_matrix, key); return m; }, {}) : tx(c.dim3_interpretation, "upright_core"),
-          do_not_say: tx(c.dim3_interpretation, "anti_cliche_rules"),
-        };
-      }),
-      between_cards: [0, 1].map((i) => T.connect[rels[i]](cname(spread[i].card), cname(spread[i + 1].card), T.roleInline[i], T.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front")),
-      elemental_dignities: A.dign.map((x, i) => ({ card: cname(spread[i].card), status: x.status, net: x.net })),
-      missing_elements: A.missing,
-      iching: lastIching ? { primary: tx(lastIching.primary, "name"), moving_lines: lastIching.moving, changed: lastIching.changed ? tx(lastIching.changed, "name") : null } : undefined,
+  /* the side of the matter that goes unsaid when a whole element is absent, in the asker's own voice */
+  const MISS = {
+    zh: { Fire: "我自己想要什么、想不想做", Water: "我心里的感受，和这件事里的人情", Air: "把事情想明白、把话说出口", Earth: "钱、身体和每天怎么过这些实际安排" },
+    en: { Fire: "what I myself want", Water: "how I feel about it and the people in it", Air: "thinking it through and saying it out loud", Earth: "money, health and the day-to-day practicalities" },
+  };
+  const GAZE_WORDS = {
+    zh: { front: "直视着你", blind: "蒙着眼", left: "看向左边", right: "看向右边", down_left: "看向左下", down_right: "看向右下", up_left: "看向左上", up_right: "看向右上", mixed: "几道视线方向不同", none: "" },
+    en: { front: "looking straight at you", blind: "blindfolded", left: "looking left", right: "looking right", down_left: "looking down to the left", down_right: "looking down to the right", up_left: "looking up to the left", up_right: "looking up to the right", mixed: "gazes in different directions", none: "" },
+  };
+  /* the text a visitor pastes into their own assistant: card facts in the page language plus how to answer */
+  function aiPrompt(spread, A, rels, lights) {
+    const zh = !EN, sep = zh ? "；" : "; ", L = [];
+    const q = $("question").value.trim(), bg = $("background").value.trim();
+    L.push(zh ? "你是一位说话直接、口语化的塔罗师。像朋友在微信上回我消息那样写。" : "You are a tarot reader who talks plainly and directly. Write the way a friend would text me back.");
+    L.push("", (zh ? "我的问题：" : "My question: ") + (q || (zh ? "（没写，当成开放的问题来看）" : "(none given; read it as an open question)")));
+    if (bg) L.push((zh ? "我的情况：" : "My situation: ") + bg);
+    L.push("", zh ? "我抽到的三张牌（伟特牌，从左到右）：" : "The three cards I drew (Rider-Waite-Smith, left to right):");
+    const cardLine = (x, label) => {
+      const c = x.card, g = geo(x), d2 = c.dim2_visual_clairvoyant, d3 = c.dim3_interpretation;
+      const objs = (d2.iconography || []).map((o) => tx(o, "object")).filter(Boolean).slice(0, 3).join(sep);
+      const facing = [T.facing[g.face], GAZE_WORDS[LANG][g.gaze]].filter(Boolean).join(zh ? "，" : ", ");
+      const rv = d3.reversed_5d_matrix || {};
+      const mean = x.reversed ? [tx(rv, "blocked"), tx(rv, "internalized")].filter(Boolean).join(zh ? " 也可能是：" : " Or: ") : tx(d3, "upright_core");
+      let t = `${label}${zh ? "｜" : ": "}${cname(c)}${zh ? "，" : ", "}${x.reversed ? T.reversed : T.upright}${zh ? "。" : "."}`;
+      t += zh ? `\n   画面：${tx(d2, "story_beat")}` : `\n   Picture: ${tx(d2, "story_beat")}`;
+      if (objs) t += zh ? `\n   画面里还有：${objs}` : `\n   Also in the picture: ${objs}`;
+      if (facing) t += zh ? `\n   人物：${facing}${x.reversed ? "（这张牌是倒着的，朝向已经按倒过来算）" : ""}` : `\n   Figure: ${facing}${x.reversed ? " (the card is upside-down; directions already account for that)" : ""}`;
+      t += zh ? `\n   ${x.reversed ? "逆位的意思" : "意思"}：${mean}` : `\n   ${x.reversed ? "Reversed, it means" : "Meaning"}: ${mean}`;
+      return t;
     };
-    const text = T.promptIntro + "```json\n" + JSON.stringify(payload, null, 2) + "\n```";
+    spread.forEach((x, i) => L.push(cardLine(x, `${i + 1}. ${T.roles[i]}`)));
+    const links = [0, 1].filter((i) => rels[i] !== "none").map((i) => T.connect[rels[i]](cname(spread[i].card), cname(spread[i + 1].card), T.roleInline[i], T.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front"));
+    if (links.length) L.push("", (zh ? "牌和牌之间：" : "Between the cards: ") + links.map((t) => t.replace(/[【】]/g, "")).join(zh ? "" : " "));
+    if (A.missing.length) L.push("", (zh ? "这三张牌都没碰到的一面：" : "The side none of these cards touch: ") + A.missing.map((e) => MISS[LANG][e]).join(sep) + (zh ? "。" : "."));
+    if (S && S.spread === spread) {
+      const fbs = spread.map((x, i) => (S.fb[i] ? `${cname(x.card)}${zh ? "：" : ": "}${T.sess[S.fb[i]]}` : "")).filter(Boolean);
+      if (fbs.length) L.push("", (zh ? "我已经看过一版简短的解读，每张牌像不像我的情况：" : "I already read a short scripted version; how well each card fits me: ") + fbs.join(sep) + (zh ? "。像的接着讲；不像的那张，换它的另一面来看。" : ". Build on what fits; for a card that does not fit, try another side of it."));
+      if (S.extra) L.push("", cardLine(S.extra.item, (zh ? "补抽的一张，看的是「" : "One extra card, drawn for \"") + T.roles[S.extra.pos] + (zh ? "」" : "\"")));
+    }
+    const all = q + " " + bg, crisis = CRISIS.test(all), sens = !crisis && SENS.test(all), other = !sens && OTHER.test(q.toLowerCase());
+    if (crisis) L.push("", zh ? "注意：如果我的话里有伤害自己的念头，先放下占卜，请我马上联系信任的人或当地的心理援助热线。" : "Note: if my message shows thoughts of self-harm, set the reading aside and ask me to reach someone I trust or a local crisis line now.");
+    if (sens) L.push("", zh ? "注意：这是牌答不了结果的问题（健康、法律、生死）。开头就说牌看不到结果，让我去问医生或律师；三张牌只用来看我自己的状态和我能做的事，不预测结果，吓人的牌要说明讲的是我的心情，第三张读成我接下来能怎么照顾自己、怎么陪家人。" : "Note: this is a question cards cannot answer (health, legal, life and death). Say in the first line that cards cannot see the outcome and point me to the doctor or lawyer; use the three cards only for my own state and what I can do, do not predict the outcome, say that a frightening card is about how I feel, and read the third card as how I can look after myself and be there for my family.");
+    const R = zh ? [
+      sens ? "第一句先说牌看不到这件事的结果，再说牌能看的是什么。" : "第一句就给倾向：照现在这样走，偏向哪边，凭的是哪张牌，要变需要什么。" + (other ? "别人心里怎么想牌说不准，只讲从我这边看到的走向。" : ""),
+      "接着把三张牌连起来讲。每张只挑一处画面细节，马上接到我的事上。我没说过的事，用「如果」来讲。",
+      "难听的话直接说。别安慰我，别把每张牌都圆成好话，也别吓我。",
+      A.missing.length ? "「这三张牌都没碰到的一面」里，挑最贴我这件事的一条，用一句话点出来。" : "",
+      "我的问题碰到牌看不到的事（病情、官司、具体日期）时，直说看不到；没碰到就不用提。留余地的话全文只说一次。",
+      "最后给一件这周就能做的具体小事，再问我一个问题。我回答了，你再往下讲。",
+      "全文 300 到 500 字，口语，长短句混着写。不要小标题、列表、加粗，不讲元素和牌义理论。画面只用上面给的，不要自己补细节。这几条是写给你看的，别把里面的字眼（比如「难听的话」「没碰到的一面」）当标签写进回答。",
+    ] : [
+      sens ? "First line: say cards cannot see the outcome of this, then say what they can show." : "First line: the lean as things stand, which card it rests on, and what it would take to change." + (other ? " Cards cannot tell what another person thinks; speak only of how it looks from my side." : ""),
+      "Then run the three cards together. One picture detail per card, tied straight to my matter. Anything I did not tell you goes in as an 'if'.",
+      "Say the hard part plainly. No comforting, no turning every card into good news, no scaring.",
+      A.missing.length ? "From the side none of these cards touch, pick the one item that fits my matter best and name it in one sentence." : "",
+      "If my question touches something cards cannot see (illness, court outcomes, exact dates), say so; if it does not, leave that out. Hedge once in the whole reply.",
+      "End with one concrete thing I can do this week, then ask me one question. When I answer, go on from there.",
+      "200 to 350 words, spoken style, mixed sentence lengths. No headings, lists or bold, no talk of elements or card theory. Use only the picture facts above; add none of your own. These rules are for you: do not echo their wording as labels (such as \"the hard part\" or \"the side not touched\").",
+    ];
+    L.push("", zh ? "怎么回我：" : "How to answer:");
+    R.filter(Boolean).forEach((r, i) => L.push(`${i + 1}. ${r}`));
+    return L.join("\n");
+  }
+  function copyBrief(spread, A, rels, lights) {
+    const text = aiPrompt(spread, A, rels, lights);
     const done = () => toast(T.copied);
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, () => fallbackCopy(text, done));
     else fallbackCopy(text, done);

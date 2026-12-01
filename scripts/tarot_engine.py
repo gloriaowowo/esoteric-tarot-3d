@@ -447,6 +447,7 @@ def analyze_spread(drawn, dignity_rules, spread_key, lang="en"):
 PLAIN_POSITIONS = {
     "three_card": {"zh": ["怎么走到这里", "现在卡在哪", "下一步"], "en": ["How you got here", "Where it is stuck", "The next step"]},
 }
+BLINDFOLDED = {"swords_02", "swords_08"}  # the figure cannot look at anyone, whatever the gaze label says
 HEAVY_CARDS = {"major_13", "major_15", "major_16", "swords_03", "swords_08", "swords_09", "swords_10", "cups_05", "pentacles_05", "wands_10"}
 SUIT_THEME = {
     "zh": {"cups": "感受和关系", "swords": "想法和沟通", "wands": "行动和冲劲", "pentacles": "钱、身体和实际的事"},
@@ -455,6 +456,11 @@ SUIT_THEME = {
 ELEMENT_PLAIN = {
     "zh": {"Fire": "行动和冲劲", "Water": "感受和关系", "Air": "想法和沟通", "Earth": "钱、身体和实际的事"},
     "en": {"Fire": "drive and action", "Water": "feeling and relationships", "Air": "thinking and talking", "Earth": "money, body and practical matters"},
+}
+# What the asker has left out when a whole element is absent from the spread.
+MISSING_SIDE = {
+    "zh": {"Fire": "你自己想要什么、想不想做", "Water": "你心里的感受，和这件事里的人情", "Air": "把事情想明白、把话说出口", "Earth": "钱、身体和每天怎么过这些实际安排"},
+    "en": {"Fire": "what you yourself want", "Water": "how you feel about it and the people in it", "Air": "thinking it through and saying it out loud", "Earth": "money, health and the day-to-day practicalities"},
 }
 FACING_WORDS = {
     "zh": {"front": "正对着你", "left": "朝左", "right": "朝右", "back": "背对着你", "mixed": "几个人朝向不同", "none": "没有人物", "falling": "正在坠落",
@@ -572,6 +578,8 @@ def _lean(drawn, lang):
         "none": "The middle card has no facing to read. Build a conditional lean yourself from what the second card says is stuck and what the third card asks for; do not leave the person without one.",
     }
     out = {"stance": st, "sentence": (zh if lang == "zh" else en)[st]}
+    if st == "front" and drawn[1]["card"]["identity"]["id"] in BLINDFOLDED:
+        out["sentence"] = out["sentence"].replace("中间那张牌直视着你", "中间那张牌里的人蒙着眼").replace("The middle card looks straight at you", "The figure in the middle card is blindfolded")
     if drawn[2]["reversed"]:
         out["third_card_reversed"] = "第三张牌是倒着的：下一步现在被压住或延后，先别急。" if lang == "zh" else "The third card is upside-down: the next step is held back or delayed for now, so do not rush it."
     out["basis"] = ("中间那张牌的朝向说明提问的人准备好了没有，第三张牌画的是走下去会遇到的事。这是近期、照现状走的偏向，情况变了就会变。" if lang == "zh"
@@ -601,7 +609,7 @@ def reading_sheet(drawn, result, question, lang="en"):
             "image_path": result["cards"][i].get("image_path"),
             "figure": tags[i],
             "body": fw.get(face, face),
-            "gaze": GAZE_WORDS[lang].get(gaze, fw.get(gaze, gaze)),
+            "gaze": ("蒙着眼" if zh else "blindfolded") if c["identity"]["id"] in BLINDFOLDED else GAZE_WORDS[lang].get(gaze, fw.get(gaze, gaze)),
             "picture": _pick(d2, "story_beat", lang),
             "in_the_picture": [_pick(o, "object", lang) for o in d2.get("iconography", []) if _pick(o, "object", lang)],
         }
@@ -616,8 +624,6 @@ def reading_sheet(drawn, result, question, lang="en"):
         sl = d3.get("domain_slices", {})
         entry["by_topic"] = {("感情" if zh else "love"): _pick(sl, "love_relationship", lang), ("工作" if zh else "work"): _pick(sl, "career_decision", lang), ("自己" if zh else "self"): _pick(sl, "inner_psyche", lang)}
         entry["do_not_say"] = _pick(d3, "anti_cliche_rules", lang)
-        entry["small_step_idea"] = _pick(d3, "next_step", lang)
-        entry["closing_question_idea"] = _pick(d3, "reflection_question", lang)
         cards.append({k: v for k, v in entry.items() if v not in (None, [], {})})
 
     between = []
@@ -629,7 +635,7 @@ def reading_sheet(drawn, result, question, lang="en"):
         e1, e2 = drawn[i]["card"]["dim1_esoteric"]["element_primary"], drawn[i + 1]["card"]["dim1_esoteric"]["element_primary"]
         link = {"cards": f"{names[i]} → {names[i + 1]}"}
         if rel != "none":  # neither figure is turned toward or away from the other: nothing worth saying
-            link["who_faces_whom"] = _link_sentence(rel, tags[i], tags[i + 1], _has_light(drawn[i + 1]), _sides(drawn[i + 1])["gaze"] == "front", again, lang)
+            link["who_faces_whom"] = _link_sentence(rel, tags[i], tags[i + 1], _has_light(drawn[i + 1]), _sides(drawn[i + 1])["gaze"] == "front" and drawn[i + 1]["card"]["identity"]["id"] not in BLINDFOLDED, again, lang)
         link["how_they_mix"] = _pick(matrix[e1][e2], "effect", lang)
         between.append(link)
 
@@ -652,10 +658,14 @@ def reading_sheet(drawn, result, question, lang="en"):
         top = max(suits, key=suits.get)
         if suits[top] >= 2 and top in SUIT_THEME[lang]:
             glance.append(f"有 {suits[top]} 张是同一种花色：重点在{SUIT_THEME[lang][top]}。" if zh else f"{suits[top]} cards share a suit: the weight is on {SUIT_THEME[lang][top]}.")
-    missing = result["deterministic_analysis"].get("missing_elements") or []
+    missing = [e for e in (result["deterministic_analysis"].get("missing_elements") or []) if e in MISSING_SIDE[lang]]
+    not_here = None
     if missing and len(drawn) >= 3:
-        words = ("、" if zh else " or ").join(ELEMENT_PLAIN[lang][e] for e in missing if e in ELEMENT_PLAIN[lang])
-        glance.append(f"这几张牌里没有讲{words}的牌，这是眼下最容易被忽略的一面。" if zh else f"Nothing in this spread speaks of {words}; that is the side easiest to overlook.")
+        not_here = {
+            "what": [MISSING_SIDE[lang][e] for e in missing],
+            "how_to_use": ("这几张牌都没碰到的一面，常常是整场最有用的一句。讲完三张、合起来的时候带出来，接到用户自己的事上，用问句或「如果」来说（例：牌面上都是责任和条件，你自己想不想，没有出场）。挑最贴这件事的一条，不提「元素」。" if zh
+                           else "The side none of these cards touch is often the most useful line of the whole reading. Bring it in when you join the cards, tie it to the person's own matter, and put it as a question or an 'if' (for example: everything here is duty and conditions; what you want has not shown up). Pick the one that fits best and never say 'element'."),
+        }
     revs = sum(1 for d in drawn if d["reversed"])
     if len(drawn) >= 3 and revs * 2 > len(drawn):
         glance.append(f"{len(drawn)} 张里有 {revs} 张逆位：很多事情发生在心里，或者正被拖着。" if zh else f"{revs} of the {len(drawn)} cards are reversed: much of this is happening inside, or is being delayed.")
@@ -676,13 +686,17 @@ def reading_sheet(drawn, result, question, lang="en"):
     sheet["first_glance"] = glance
     sheet["cards"] = cards
     sheet["between_cards"] = between
+    if not_here:
+        sheet["not_in_these_cards"] = not_here
     if spread_key == "three_card" and len(drawn) == 3:
         sheet["lean_for_should_i_or_will_it_questions"] = _lean(drawn, lang)
+        step = _pick(drawn[2]["card"]["dim3_interpretation"], "next_step", lang)
         sheet["closing_ideas"] = {
-            "how_to_use": ("只是起点。小事和结尾的问题都要改写成针对这个人、这件事的；不贴就自己另写。" if zh
-                           else "Starting points only. Rewrite both the small step and the closing question for this person and this matter; if they do not fit, write your own."),
-            "small_step_idea": cards[2].get("small_step_idea"),
-            "closing_question_idea": cards[1].get("closing_question_idea"),
+            "small_step_idea": step,
+            "small_step_how_to_use": ("只是起点，要改写成针对这个人、这件事的；不贴就自己另写。" if zh
+                                      else "A starting point only. Rewrite it for this person and this matter; if it does not fit, write your own."),
+            "closing_question": ("自己写，没有现成的。从用户原话里挑他最放不下的那件事，接上这副牌里的一样东西（第二张画面里的一个细节，或者这几张牌都没碰到的那一面），问一个他这周自己就能回答的问题。问题里要有他这件事的词，换一个人就问不通。" if zh
+                                 else "Write it yourself; there is no ready-made one. Take the thing the person cannot put down, in their own words, join it to one thing from this spread (a detail in the second card's picture, or the side none of the cards touch), and ask a question they can answer for themselves this week. It must use words from their matter, so that it would not work for anyone else."),
         }
     if result.get("iching_cross_check"):
         sheet["iching_cross_check"] = result["iching_cross_check"]
