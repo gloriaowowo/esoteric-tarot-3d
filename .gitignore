@@ -11,3 +11,7 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+
+# local research notes, not part of the project
+research_notes/
+reports/
