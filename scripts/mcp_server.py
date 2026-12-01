@@ -15,6 +15,7 @@ Usage in mcpServers config:
 }
 """
 
+import base64
 import json
 import os
 import random
@@ -40,7 +41,8 @@ TOOLS = [
             "Cryptographically secure random tarot draw across 78 image-verified RWS cards (1971 printing), "
             "computing Golden Dawn Elemental Dignities, Kabbalah Tree of Life nodes/pillars, "
             "deterministic cross-card visual sightline geometry, anti-sycophancy guardrails, "
-            "and optional I Ching 3-coin cross-verification."
+            "and optional I Ching 3-coin cross-verification. Also returns each card picture as image content: "
+            "use the JSON for facing and gaze, and the pictures for storytelling detail."
         ),
         "inputSchema": {
             "type": "object",
@@ -75,6 +77,10 @@ TOOLS = [
                 "seed": {
                     "type": "integer",
                     "description": "Optional integer seed for reproducible draws."
+                },
+                "include_images": {
+                    "type": "boolean",
+                    "description": "Return the card pictures as image content next to the JSON so a vision model can look at them for storytelling detail. Default: true for spreads of up to 5 cards."
                 },
                 "count": {
                     "type": "integer",
@@ -125,6 +131,10 @@ TOOLS = [
                 "with_iching": {
                     "type": "boolean",
                     "default": False
+                },
+                "include_images": {
+                    "type": "boolean",
+                    "description": "Return the Rider-Waite-Smith pictures of the named cards as image content. Default: true for up to 5 cards. Set false when the user's deck has different art."
                 },
                 "save_journal": {
                     "type": "boolean",
@@ -308,6 +318,34 @@ def handle_tool_call(name, arguments):
     raise ValueError(f"Unknown tool: {name}")
 
 
+def card_images(tname, args, payload):
+    """Image content blocks for the cards of a reading, so a vision model can look at the pictures."""
+    if tname not in ("tarot_draw_spread", "tarot_analyze_physical_cards") or not isinstance(payload, dict):
+        return []
+    cards = payload.get("cards") or []
+    want = args.get("include_images")
+    if want is False or (want is None and len(cards) > 5):
+        return []
+    zh = payload.get("language") == "zh"
+    blocks = []
+    for entry in cards:
+        path = entry.get("image_path")
+        if not path or not os.path.isfile(path):
+            continue
+        ident = entry["card"]["identity"]
+        name = ident.get("name_zh" if zh else "name_en") or ident.get("name_en") or ident.get("name") or ident["id"]
+        rev = entry.get("orientation") == "reversed"
+        if zh:
+            cap = f"牌图 {entry['position']['index']}：{name}" + ("（逆位：图片是正放的，读的时候按倒过来看）" if rev else "")
+        else:
+            cap = f"Picture {entry['position']['index']}: {name}" + (" (reversed: the image is shown upright, read it as turned upside down)" if rev else "")
+        with open(path, "rb") as fh:
+            data = base64.b64encode(fh.read()).decode("ascii")
+        blocks.append({"type": "text", "text": cap})
+        blocks.append({"type": "image", "data": data, "mimeType": "image/jpeg"})
+    return blocks
+
+
 def send_response(msg):
     sys.stdout.write(json.dumps(msg, ensure_ascii=False) + "\n")
     sys.stdout.flush()
@@ -346,10 +384,9 @@ def main():
                 tname = params.get("name")
                 targs = params.get("arguments", {})
                 payload = handle_tool_call(tname, targs)
-                result = {
-                    "content": [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}],
-                    "isError": False,
-                }
+                content = [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, indent=2)}]
+                content += card_images(tname, targs or {}, payload)
+                result = {"content": content, "isError": False}
             else:
                 if req_id is not None:
                     send_response({"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}})

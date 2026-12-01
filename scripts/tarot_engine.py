@@ -28,6 +28,7 @@ MASTER_PATH = os.path.join(ROOT, "data/processed/tarot_3d_master_78.json")
 DIGNITY_PATH = os.path.join(ROOT, "data/processed/elemental_dignities_rules.json")
 WILHELM_CSV = os.path.join(ROOT, "data/raw/iching-wilhelm-dataset/data/iching_wilhelm_translation.csv")
 JOURNAL_DIR = os.path.join(ROOT, "journal")
+IMAGE_DIR = os.path.join(ROOT, "dataset", "images")
 JOURNAL_JSONL = os.path.join(JOURNAL_DIR, "readings.jsonl")
 
 SPREADS = {
@@ -416,6 +417,10 @@ def analyze_spread(drawn, dignity_rules, spread_key, lang="en"):
         }
         if not en:
             entry["orientation_zh"] = "逆位" if item["reversed"] else "正位"
+        img_path = os.path.join(IMAGE_DIR, c["identity"].get("rws_image_file", ""))
+        if os.path.isfile(img_path):
+            # Path of the card picture, for agents that can open images. The file always shows the card upright.
+            entry["image_path"] = img_path
         cards_payload.append(entry)
 
     spread_name = SPREADS.get(spread_key, {}).get(nk, "Custom spread" if en else "自定义牌阵")
