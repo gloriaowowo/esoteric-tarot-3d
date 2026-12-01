@@ -22,7 +22,7 @@
       facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
       partA: "The story in the cards",
-      partB: "What it means for your question",
+      partB: "What the story is telling you",
       revNote: "This card came out upside-down: what the picture shows is held back or delayed.",
       overview: {
         sameWay: "All three figures face the same way; no two of them meet face to face.",
@@ -165,7 +165,7 @@
       facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
       partA: "牌的故事",
-      partB: "落到你的问题",
+      partB: "这个故事在对你说什么",
       revNote: "这张牌是倒着出现的：画面里的事被压住或延后了。",
       overview: {
         sameWay: "三张牌里的人都朝着同一边，没有谁和谁面对面。",
