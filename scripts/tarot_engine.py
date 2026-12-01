@@ -440,6 +440,260 @@ def analyze_spread(drawn, dignity_rules, spread_key, lang="en"):
     }
 
 
+# ---------------------------------------------------------------------------
+# Reading sheet (--brief): only what a reading needs, in plain words.
+# The wording mirrors the web demo (assets/app.js) so both tell the same story.
+# ---------------------------------------------------------------------------
+PLAIN_POSITIONS = {
+    "three_card": {"zh": ["怎么走到这里", "现在卡在哪", "下一步"], "en": ["How you got here", "Where it is stuck", "The next step"]},
+}
+HEAVY_CARDS = {"major_13", "major_15", "major_16", "swords_03", "swords_08", "swords_09", "swords_10", "cups_05", "pentacles_05", "wands_10"}
+SUIT_THEME = {
+    "zh": {"cups": "感受和关系", "swords": "想法和沟通", "wands": "行动和冲劲", "pentacles": "钱、身体和实际的事"},
+    "en": {"cups": "feelings and relationships", "swords": "thinking and talking", "wands": "drive and action", "pentacles": "money, body and practical matters"},
+}
+ELEMENT_PLAIN = {
+    "zh": {"Fire": "行动和冲劲", "Water": "感受和关系", "Air": "想法和沟通", "Earth": "钱、身体和实际的事"},
+    "en": {"Fire": "drive and action", "Water": "feeling and relationships", "Air": "thinking and talking", "Earth": "money, body and practical matters"},
+}
+FACING_WORDS = {
+    "zh": {"front": "正对着你", "left": "朝左", "right": "朝右", "back": "背对着你", "mixed": "几个人朝向不同", "none": "没有人物", "falling": "正在坠落",
+           "down_left": "看向左下", "down_right": "看向右下", "up_left": "看向左上", "up_right": "看向右上"},
+    "en": {"front": "facing you", "left": "to the left", "right": "to the right", "back": "back to you", "mixed": "figures turned different ways", "none": "no figure", "falling": "falling",
+           "down_left": "down to the left", "down_right": "down to the right", "up_left": "up to the left", "up_right": "up to the right"},
+}
+GAZE_WORDS = {
+    "zh": {"front": "直视着你", "left": "看向左边", "right": "看向右边", "mixed": "几道视线方向不同", "none": "看不到视线"},
+    "en": {"front": "looking straight at you", "left": "looking left", "right": "looking right", "mixed": "gazes in different directions", "none": "no visible gaze"},
+}
+SENSITIVE_RE = re.compile(r"怀孕|癌|绝症|诊断|手术|病情|会不会死|去世|寿命|官司|判决|彩票|中奖|pregnan|cancer|diagnos|surgery|\bdie\b|\bdeath\b|lawsuit|court case|lottery", re.I)
+CRISIS_RE = re.compile(r"自杀|不想活|想死|轻生|伤害自己|自残|kill myself|suicid|end my life|self.?harm|hurt myself", re.I)
+OTHER_PERSON_RE = re.compile(r"他|她|对方|前任|\b(he|she|him|her|they|them|my ex|partner)\b", re.I)
+
+
+def _pick(obj, base, lang):
+    """One language of a field: K_zh / K_en siblings, or the older K (Chinese) + K_en pair."""
+    if not isinstance(obj, dict):
+        return None
+    if lang == "en":
+        return obj.get(base + "_en")
+    return obj.get(base + "_zh", obj.get(base))
+
+
+def _sides(item):
+    face, gaze, _ = effective_geometry(item)
+    return {"face": face, "gaze": gaze, "left": face == "left" or "left" in gaze, "right": face == "right" or "right" in gaze}
+
+
+def card_relation(a, b):
+    """How the figure on the left card (a) and the one on the right card (b) stand to each other on the table."""
+    ga, gb = _sides(a), _sides(b)
+    a_to, a_away, b_to, b_away = ga["right"], ga["left"], gb["left"], gb["right"]
+    if a_to and b_to:
+        return "face"
+    if a_away and b_away:
+        return "apart"
+    if a_away and b_to:
+        return "behind"
+    if a_to and b_away:
+        return "onward"
+    if a_to:
+        return "toward"
+    if a_away:
+        return "away"
+    if b_to:
+        return "seen"
+    if b_away:
+        return "leaves"
+    return "none"
+
+
+def _has_light(item):
+    if item["reversed"]:
+        return False
+    src = item["card"]["dim2_visual_clairvoyant"]["color_and_atmosphere"].get("light_source") or ""
+    return bool(re.search(r"star|sun|lantern", src))
+
+
+def _link_sentence(rel, a, b, light, b_front, again, lang):
+    if lang == "zh":
+        lit = f"这张牌里的光，正好落在{a}没看的地方。" if light else ""
+        return {
+            "face": f"{a}和{b}面对着面。",
+            "apart": f"{a}和{b}背对着背，各朝一边。",
+            "behind": (f"{a}同样背对着{b}。" if again else f"{a}背对着{b}，没有回头；{b}在后面看着这边。") + lit,
+            "onward": f"{a}朝着{b}，{b}又朝着更远的地方。",
+            "toward": f"{a}朝着{b}。" + (f"{b}直直地看着你。" if b_front else ""),
+            "away": f"{a}背对着{b}。",
+            "seen": f"{b}朝着{a}这边。" + (f"这张牌里的光落在{a}身上。" if light else ""),
+            "leaves": f"{b}朝着另一边，没有看{a}。",
+            "none": f"{a}和{b}各在各的画面里，谁也没看谁。",
+        }[rel]
+    A, B = a[:1].upper() + a[1:], b[:1].upper() + b[1:]
+    lit = f" The light in this picture falls right where {a} is not looking." if light else ""
+    return {
+        "face": f"{A} and {b} face each other.",
+        "apart": f"{A} and {b} stand back to back, each looking their own way.",
+        "behind": (f"{A} has their back to {b} in the same way." if again else f"{A} has turned away from {b}, who looks on from behind.") + lit,
+        "onward": f"{A} faces {b}, and {b} looks further on.",
+        "toward": f"{A} faces {b}." + (f" {B} looks straight out at you." if b_front else ""),
+        "away": f"{A} has turned away from {b}.",
+        "seen": f"{B} faces {a}." + (f" The light in this picture falls on {a}." if light else ""),
+        "leaves": f"{B} looks the other way, past {a}.",
+        "none": f"{A} and {b} each keep to their own scene.",
+    }[rel]
+
+
+def _lean(drawn, lang):
+    """A hint for 'should I / will it' questions: which way the middle card of three is turned."""
+    g = _sides(drawn[1])
+    if "right" in g["gaze"]:
+        st = "toward"
+    elif "left" in g["gaze"]:
+        st = "back"
+    elif g["face"] == "right":
+        st = "toward"
+    elif g["face"] == "left":
+        st = "back"
+    elif g["gaze"] == "front" or g["face"] == "front":
+        st = "front"
+    else:
+        st = "none"
+    zh = {
+        "toward": "照现在这样走，偏向往前：中间那张牌已经朝着下一步，走过去会遇到的就是第三张牌画的事。",
+        "back": "照现在这样走，偏向先停一停：中间那张牌还背对着下一步，眼前这件事要先处理。",
+        "front": "中间那张牌直视着你，朝向上看不出偏向。请根据第二张说的卡点和第三张要的东西，自己给一句有条件的偏向，不能不给。",
+        "none": "中间那张牌没有朝向可看。请根据第二张说的卡点和第三张要的东西，自己给一句有条件的偏向，不能不给。",
+    }
+    en = {
+        "toward": "As things stand, this leans toward going ahead: the middle card already faces the next step, and what you meet there is what the third card shows.",
+        "back": "As things stand, this leans toward pausing: the middle card still has its back to the next step, and what is in front of you needs dealing with first.",
+        "front": "The middle card looks straight at you, so its facing shows no lean. Build a conditional lean yourself from what the second card says is stuck and what the third card asks for; do not leave the person without one.",
+        "none": "The middle card has no facing to read. Build a conditional lean yourself from what the second card says is stuck and what the third card asks for; do not leave the person without one.",
+    }
+    out = {"stance": st, "sentence": (zh if lang == "zh" else en)[st]}
+    if drawn[2]["reversed"]:
+        out["third_card_reversed"] = "第三张牌是倒着的：下一步现在被压住或延后，先别急。" if lang == "zh" else "The third card is upside-down: the next step is held back or delayed for now, so do not rush it."
+    out["basis"] = ("中间那张牌的朝向说明提问的人准备好了没有，第三张牌画的是走下去会遇到的事。这是近期、照现状走的偏向，情况变了就会变。" if lang == "zh"
+                    else "The way the middle card faces shows whether the person is ready; the third card shows what they meet if they go on. This is a near-term lean as things stand and changes when the situation does.")
+    return out
+
+
+def reading_sheet(drawn, result, question, lang="en"):
+    zh = lang == "zh"
+    nk = "name_zh" if zh else "name_en"
+    spread_key = result.get("spread_type")
+    plain = PLAIN_POSITIONS.get(spread_key, {}).get(lang)
+    matrix = load_data()[1]["matrix"]
+    fw = FACING_WORDS[lang]
+    names = [d["card"]["identity"][nk] for d in drawn]
+    tags = [(_pick(d["card"]["dim2_visual_clairvoyant"], "story_tag", lang) or names[i]) for i, d in enumerate(drawn)]
+
+    cards = []
+    for i, item in enumerate(drawn):
+        c = item["card"]
+        d2, d3 = c["dim2_visual_clairvoyant"], c["dim3_interpretation"]
+        face, gaze, rev = effective_geometry(item)
+        entry = {
+            "position": plain[i] if plain and i < len(plain) else result["cards"][i]["position"]["label"],
+            "name": names[i],
+            "orientation": ("逆位" if rev else "正位") if zh else ("reversed" if rev else "upright"),
+            "image_path": result["cards"][i].get("image_path"),
+            "figure": tags[i],
+            "body": fw.get(face, face),
+            "gaze": GAZE_WORDS[lang].get(gaze, fw.get(gaze, gaze)),
+            "picture": _pick(d2, "story_beat", lang),
+            "in_the_picture": [_pick(o, "object", lang) for o in d2.get("iconography", []) if _pick(o, "object", lang)],
+        }
+        if rev:
+            entry["picture_note"] = ("图片文件是正放的；这张牌倒着出现，上面的朝向已经按倒过来算。画面里的事被压住或延后了。" if zh
+                                     else "The image file is upright; this card came out upside-down and the directions above already account for that. What the picture shows is held back or delayed.")
+            m = d3.get("reversed_5d_matrix", {})
+            entry["meaning_reversed_pick_one_or_two"] = {k: _pick(m, k, lang) for k in ("blocked", "internalized", "excessive", "delayed", "shadow_or_release") if _pick(m, k, lang)}
+        else:
+            entry["meaning"] = _pick(d3, "upright_core", lang)
+            entry["other_side"] = _pick(d3, "upright_shadow_warning", lang)
+        sl = d3.get("domain_slices", {})
+        entry["by_topic"] = {("感情" if zh else "love"): _pick(sl, "love_relationship", lang), ("工作" if zh else "work"): _pick(sl, "career_decision", lang), ("自己" if zh else "self"): _pick(sl, "inner_psyche", lang)}
+        entry["do_not_say"] = _pick(d3, "anti_cliche_rules", lang)
+        entry["small_step_idea"] = _pick(d3, "next_step", lang)
+        entry["closing_question_idea"] = _pick(d3, "reflection_question", lang)
+        cards.append({k: v for k, v in entry.items() if v not in (None, [], {})})
+
+    between = []
+    rels = []
+    for i in range(len(drawn) - 1):
+        rel = card_relation(drawn[i], drawn[i + 1])
+        again = bool(rels) and rels[-1] == "behind" and rel == "behind"
+        rels.append(rel)
+        e1, e2 = drawn[i]["card"]["dim1_esoteric"]["element_primary"], drawn[i + 1]["card"]["dim1_esoteric"]["element_primary"]
+        link = {"cards": f"{names[i]} → {names[i + 1]}"}
+        if rel != "none":  # neither figure is turned toward or away from the other: nothing worth saying
+            link["who_faces_whom"] = _link_sentence(rel, tags[i], tags[i + 1], _has_light(drawn[i + 1]), _sides(drawn[i + 1])["gaze"] == "front", again, lang)
+        link["how_they_mix"] = _pick(matrix[e1][e2], "effect", lang)
+        between.append(link)
+
+    glance = []
+    majors = [d for d in drawn if d["card"]["identity"]["arcana"] == "major"]
+    sides = ["left" if _sides(d)["left"] and not _sides(d)["right"] else "right" if _sides(d)["right"] and not _sides(d)["left"] else "" for d in drawn]
+    if len(drawn) >= 2 and sides[0] and all(x == sides[0] for x in sides):
+        glance.append("牌里的人都朝着同一边，没有谁和谁面对面。" if zh else "All the figures face the same way; no two of them meet face to face.")
+    if len(majors) >= 2:
+        glance.append(f"{len(drawn)} 张里有 {len(majors)} 张大牌，这副牌的分量偏重。" if zh else f"{len(majors)} of the {len(drawn)} are Major Arcana, the heavyweight cards, so this spread carries weight.")
+    elif len(majors) == 1 and len(drawn) > 1:
+        mn = majors[0]["card"]["identity"][nk]
+        glance.append(f"有一张大牌【{mn}】，它的分量最重。" if zh else f"One Major Arcana card, {mn}, carries the most weight.")
+    suits = {}
+    for d in drawn:
+        if d["card"]["identity"]["arcana"] != "major":
+            su = d["card"]["identity"]["id"].split("_")[0]
+            suits[su] = suits.get(su, 0) + 1
+    if suits:
+        top = max(suits, key=suits.get)
+        if suits[top] >= 2 and top in SUIT_THEME[lang]:
+            glance.append(f"有 {suits[top]} 张是同一种花色：重点在{SUIT_THEME[lang][top]}。" if zh else f"{suits[top]} cards share a suit: the weight is on {SUIT_THEME[lang][top]}.")
+    missing = result["deterministic_analysis"].get("missing_elements") or []
+    if missing and len(drawn) >= 3:
+        words = ("、" if zh else " or ").join(ELEMENT_PLAIN[lang][e] for e in missing if e in ELEMENT_PLAIN[lang])
+        glance.append(f"这几张牌里没有讲{words}的牌，这是眼下最容易被忽略的一面。" if zh else f"Nothing in this spread speaks of {words}; that is the side easiest to overlook.")
+    revs = sum(1 for d in drawn if d["reversed"])
+    if len(drawn) >= 3 and revs * 2 > len(drawn):
+        glance.append(f"{len(drawn)} 张里有 {revs} 张逆位：很多事情发生在心里，或者正被拖着。" if zh else f"{revs} of the {len(drawn)} cards are reversed: much of this is happening inside, or is being delayed.")
+    heavy = [names[i] for i, d in enumerate(drawn) if d["card"]["identity"]["id"] in HEAVY_CARDS]
+    if heavy:
+        glance.append(("看着重的牌：" + "、".join(heavy) + "。照实讲，不绕开，也不吓人。") if zh else ("Heavy-looking cards: " + ", ".join(heavy) + ". Say plainly what they show, without softening and without scaring."))
+
+    sheet = {"language": lang, "question": question or "", "spread": result.get("spread_name")}
+    q = question or ""
+    if CRISIS_RE.search(q):
+        sheet["caution"] = ("提问里有伤害自己的念头或极度难受的迹象：先放下占卜，请对方马上联系信任的人或当地的心理援助热线。" if zh
+                            else "The question shows signs of self-harm or acute distress: set the reading aside and ask the person to reach someone they trust or a local crisis line now.")
+    elif SENSITIVE_RE.search(q):
+        sheet["caution"] = ("这是健康、法律或生死类的问题，牌答不了结果：开头就说清楚，请对方去问医生或律师；牌只用来看对方自己的状态和能做的事，不预测结果。" if zh
+                            else "This is a health, legal or life-and-death question the cards cannot answer: say so at the start and point to the doctor or lawyer; use the cards only for the person's own state and what they can do, and do not predict the outcome.")
+    if OTHER_PERSON_RE.search(q):
+        sheet["about_another_person"] = "别人心里怎么想，牌说不准。只读提问者这一侧。" if zh else "Cards cannot tell what another person thinks. Read the asker's own side only."
+    sheet["first_glance"] = glance
+    sheet["cards"] = cards
+    sheet["between_cards"] = between
+    if spread_key == "three_card" and len(drawn) == 3:
+        sheet["lean_for_should_i_or_will_it_questions"] = _lean(drawn, lang)
+        sheet["closing_ideas"] = {
+            "how_to_use": ("只是起点。小事和结尾的问题都要改写成针对这个人、这件事的；不贴就自己另写。" if zh
+                           else "Starting points only. Rewrite both the small step and the closing question for this person and this matter; if they do not fit, write your own."),
+            "small_step_idea": cards[2].get("small_step_idea"),
+            "closing_question_idea": cards[1].get("closing_question_idea"),
+        }
+    if result.get("iching_cross_check"):
+        sheet["iching_cross_check"] = result["iching_cross_check"]
+    if result.get("journal"):
+        sheet["journal"] = result["journal"]
+    sheet["more"] = ("需要元素尊贵度分数、生命之树、十度区间时，去掉 --brief 重跑同一条命令。" if zh
+                     else "For dignity scores, Tree of Life positions and decans, run the same command without --brief.")
+    return sheet
+
+
+
 def save_journal_entry(question, mode, result, iching=None, lang="en"):
     en = lang == "en"
     os.makedirs(JOURNAL_DIR, exist_ok=True)
@@ -547,6 +801,8 @@ def cmd_draw(args):
     if args.save:
         rid, md_path = save_journal_entry(args.question, "digital_draw", res, iching, args.lang)
         res["journal"] = {"reading_id": rid, "markdown_path": md_path}
+    if getattr(args, "brief", False):
+        res = reading_sheet(drawn, res, args.question, args.lang)
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
@@ -568,6 +824,8 @@ def cmd_manual(args):
     if args.save:
         rid, md_path = save_journal_entry(args.question, "physical_deck_manual", res, iching, args.lang)
         res["journal"] = {"reading_id": rid, "markdown_path": md_path}
+    if getattr(args, "brief", False):
+        res = reading_sheet(drawn, res, args.question, args.lang)
     print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
@@ -671,6 +929,7 @@ def main():
     pd.add_argument("--with-iching", action="store_true")
     pd.add_argument("--question", type=str, default="")
     pd.add_argument("--save", action="store_true")
+    pd.add_argument("--brief", action="store_true", help="Print a compact reading sheet in plain words (what a reading needs) in place of the full JSON")
     pd.add_argument("--lang", choices=LANGS, default="en", help="Output language (default: en)")
     pd.set_defaults(func=cmd_draw)
 
@@ -680,6 +939,7 @@ def main():
     pm.add_argument("--with-iching", action="store_true")
     pm.add_argument("--question", type=str, default="")
     pm.add_argument("--save", action="store_true")
+    pm.add_argument("--brief", action="store_true", help="Print a compact reading sheet in plain words in place of the full JSON")
     pm.add_argument("--lang", choices=LANGS, default="en", help="Output language (default: en)")
     pm.set_defaults(func=cmd_manual)
 

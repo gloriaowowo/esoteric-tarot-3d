@@ -43,13 +43,12 @@
         extraLead: (role, name) => `One more card for "${role}": ${name}.`,
         extraAdds: "What it adds:",
         closeTitle: "Two last things",
-        carry: "After this, what is the one line you are taking with you?",
         you: "You",
       },
       revNote: "This card came out upside-down: what the picture shows is held back or delayed.",
       overview: {
         sameWay: "All three figures face the same way; no two of them meet face to face.",
-        majors: (n) => `${n} of the three are Major Arcana, the heavyweight cards: this touches something big in your life.`,
+        majors: (n) => `${n} of the three are Major Arcana, the heavyweight cards, so this spread carries weight.`,
         suit: (n, theme) => `${n} of the three share a suit: the weight is on ${theme}.`,
         oneMajor: (name) => `One Major Arcana card, ${name}, carries the most weight here.`,
         minors: "All three are everyday cards: this is about day-to-day matters.",
@@ -199,13 +198,12 @@
         extraLead: (role, name) => `为「${role}」加抽的一张：${name}。`,
         extraAdds: "它补充的是：",
         closeTitle: "最后两件事",
-        carry: "这次聊完，你带走的是哪一句？",
         you: "你",
       },
       revNote: "这张牌是倒着出现的：画面里的事被压住或延后了。",
       overview: {
         sameWay: "三张牌里的人都朝着同一边，没有谁和谁面对面。",
-        majors: (n) => `三张里有 ${n} 张大牌：这件事碰到的是人生里比较大的课题。`,
+        majors: (n) => `三张里有 ${n} 张大牌，这副牌的分量偏重。`,
         suit: (n, theme) => `三张里有 ${n} 张是同一种花色：重点在${theme}。`,
         oneMajor: (name) => `三张里有一张大牌【${name}】，它的分量最重。`,
         minors: "三张都是小牌：讲的是日常层面的事。",
@@ -529,7 +527,7 @@
     if (step) h += `<p class="step" style="margin-top:0"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)}</p>`;
     const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
     if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
-    h += `</div><p class="ask">${esc(T.sess.carry)}</p>`;
+    h += `</div>`;
     h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
     h += `<p class="disclaimer">${T.disclaimer}</p>`;
     say(h, null, "closing");

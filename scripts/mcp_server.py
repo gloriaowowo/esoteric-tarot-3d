@@ -78,6 +78,10 @@ TOOLS = [
                     "type": "integer",
                     "description": "Optional integer seed for reproducible draws."
                 },
+                "brief": {
+                    "type": "boolean",
+                    "description": "true (default): return a compact reading sheet in plain words, with who faces whom between cards. false: return the full JSON with dignity scores, Tree of Life positions and decans."
+                },
                 "include_images": {
                     "type": "boolean",
                     "description": "Return the card pictures as image content next to the JSON so a vision model can look at them for storytelling detail. Default: true for spreads of up to 5 cards."
@@ -131,6 +135,10 @@ TOOLS = [
                 "with_iching": {
                     "type": "boolean",
                     "default": False
+                },
+                "brief": {
+                    "type": "boolean",
+                    "description": "true (default): return a compact reading sheet in plain words, with who faces whom between cards. false: return the full JSON with dignity scores, Tree of Life positions and decans."
                 },
                 "include_images": {
                     "type": "boolean",
@@ -214,6 +222,13 @@ TOOLS = [
 ]
 
 
+def _maybe_brief(args, drawn, res, lang):
+    """Reading tools answer with the compact reading sheet unless brief is false."""
+    if args.get("brief") is False:
+        return res
+    return engine.reading_sheet(drawn, res, args.get("question", ""), lang)
+
+
 def handle_tool_call(name, arguments):
     args = arguments or {}
     lang = args.get("lang", "en")
@@ -248,7 +263,7 @@ def handle_tool_call(name, arguments):
         if args.get("save_journal"):
             rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_draw", res, iching, lang)
             res["journal"] = {"reading_id": rid, "markdown_path": md_path}
-        return res
+        return _maybe_brief(args, drawn, res, lang)
 
     if name == "tarot_analyze_physical_cards":
         idx = engine.build_lookup_index(cards)
@@ -267,7 +282,7 @@ def handle_tool_call(name, arguments):
         if args.get("save_journal"):
             rid, md_path = engine.save_journal_entry(args.get("question", ""), "mcp_physical_manual", res, iching, lang)
             res["journal"] = {"reading_id": rid, "markdown_path": md_path}
-        return res
+        return _maybe_brief(args, drawn, res, lang)
 
     if name == "tarot_lookup_card":
         if args.get("card"):
@@ -328,17 +343,20 @@ def card_images(tname, args, payload):
         return []
     zh = payload.get("language") == "zh"
     blocks = []
-    for entry in cards:
+    for n, entry in enumerate(cards, 1):
         path = entry.get("image_path")
         if not path or not os.path.isfile(path):
             continue
-        ident = entry["card"]["identity"]
-        name = ident.get("name_zh" if zh else "name_en") or ident.get("name_en") or ident.get("name") or ident["id"]
-        rev = entry.get("orientation") == "reversed"
+        if "card" in entry:  # full JSON
+            ident = entry["card"]["identity"]
+            name = ident.get("name_zh" if zh else "name_en") or ident.get("name_en") or ident["id"]
+        else:  # reading sheet
+            name = entry.get("name", "")
+        rev = entry.get("orientation") in ("reversed", "逆位")
         if zh:
-            cap = f"牌图 {entry['position']['index']}：{name}" + ("（逆位：图片是正放的，读的时候按倒过来看）" if rev else "")
+            cap = f"牌图 {n}：{name}" + ("（逆位：图片是正放的，读的时候按倒过来看）" if rev else "")
         else:
-            cap = f"Picture {entry['position']['index']}: {name}" + (" (reversed: the image is shown upright, read it as turned upside down)" if rev else "")
+            cap = f"Picture {n}: {name}" + (" (reversed: the image is shown upright, read it as turned upside down)" if rev else "")
         with open(path, "rb") as fh:
             data = base64.b64encode(fh.read()).decode("ascii")
         blocks.append({"type": "text", "text": cap})
