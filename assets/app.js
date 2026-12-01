@@ -11,8 +11,8 @@
     en: {
       loading: "Loading the 78 cards…",
       loadFail: "Could not load the card data. If you opened this file directly, run `python3 -m http.server 8000` in the repo folder and visit http://localhost:8000",
-      roles: ["What led here", "Where you are now", "Where it is heading"],
-      roleInline: ["what led here", "where you are now", "where it is heading"],
+      roles: ["What led here", "Where you are now", "The next step"],
+      roleInline: ["what led here", "where you are now", "the next step"],
       topics: { general: "Anything", love: "Love", work: "Work", self: "Myself" },
       topicLead: { love: "In love:", work: "At work:", self: "For you:" },
       reversed: "reversed",
@@ -21,38 +21,71 @@
       gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", mixed: "several gazes", none: "no figure" },
       facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
-      ansTitle: "First, your question",
-      noQ: "You did not type a question, so this is read as an open one. Add a question above and the answer is rebuilt.",
-      qKind: {
-        decide: "This is a should-I question.",
-        will: "This is a question about how something turns out.",
-        why: "This is a question about causes, so the first card carries most of the answer.",
-        how: "This is a question about what to do, so the third card carries most of the answer.",
-        when: "This is a question about timing. Three cards give an order of events.",
-        choice: "This is a question about choosing between options. The cards describe your state as you choose.",
-        open: "This is an open question, read in the order of the three cards.",
+      partA: "The story in the cards",
+      partB: "What it means for your question",
+      revNote: "This card came out upside-down: what the picture shows is held back or delayed.",
+      overview: {
+        sameWay: "All three figures face the same way; no two of them meet face to face.",
+        majors: (n) => `${n} of the three are Major Arcana, the heavyweight cards: this touches something big in your life.`,
+        suit: (n, theme) => `${n} of the three share a suit: the weight is on ${theme}.`,
+        oneMajor: (name) => `One Major Arcana card, ${name}, carries the most weight here.`,
+        minors: "All three are everyday cards: this is about day-to-day matters.",
       },
+      suitTheme: { cups: "feelings and relationships", swords: "thinking and talking", wands: "drive and action", pentacles: "money, body and practical matters" },
+      storyLink: {
+        face: (a, b) => `${cap(a)} and ${b} face each other.`,
+        apart: (a, b) => `${cap(a)} and ${b} stand back to back, each looking their own way.`,
+        behind: (a, b, light) => `${cap(a)} has turned away from ${b}, who looks on from behind.${light ? ` The light in this picture falls right where ${a} is not looking.` : ""}`,
+        behindAgain: (a, b, light) => `${cap(a)} has their back to ${b} in the same way.${light ? ` The light in this picture falls right where ${a} is not looking.` : ""}`,
+        onward: (a, b) => `${cap(a)} faces ${b}, and ${b} looks further on.`,
+        toward: (a, b, light, bFront) => `${cap(a)} faces ${b}.${bFront ? ` ${cap(b)} looks straight out at you.` : ""}`,
+        away: (a, b) => `${cap(a)} has turned away from ${b}.`,
+        seen: (a, b, light) => `${cap(b)} faces ${a}.${light ? ` The light in this picture falls on ${a}.` : ""}`,
+        leaves: (a, b) => `${cap(b)} looks the other way, past ${a}.`,
+        none: (a, b) => `${cap(a)} and ${b} each keep to their own scene.`,
+      },
+      oneLine: "In one line:",
+      askedLine: (q) => `You asked: “${q}”`,
+      noQ: "You did not type a question, so this is read as an open one. Add a question above and this part is rebuilt.",
+      qKind: {
+        decide: "This is a should-I question, read here as: if things go on as they are, what does this path look like? The decision stays with you.",
+        will: "This is a question about how something turns out, read here as: if things go on as they are, which way does it lean in the near term?",
+        why: "This is a question about causes, so the first card matters most.",
+        how: "This is a question about what to do, so the third card matters most.",
+        when: "This is a question about timing, read here as an order of events: what has to shift first, and what comes after.",
+        choice: "This is a question about choosing between options, read here as the state you are choosing from.",
+        open: "It is read here in the order of the three cards.",
+      },
+      thirdParty: "Cards cannot tell what another person thinks. This reads your side: what you need to see about this.",
+      sensitive: "Questions about health, pregnancy, court cases, death or lottery numbers are not for cards; please ask the right professional. Treat what follows only as a way to sort your thoughts.",
+      crisis: "If you are in a very hard place or thinking about harming yourself, please reach out now to someone you trust or a local crisis line.",
       readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
       rowLabels: {
-        decide: ["", "What holds you before you decide", "What you meet if you go ahead"],
-        will: ["", "Where things stand", "Where this leads if nothing changes"],
-        why: ["The cause", "What it has become", ""],
-        how: ["", "See this first", "The next step"],
-        when: ["", "What has to shift first", "What comes after"],
-        choice: ["", "Your state as you choose", "What follows the choice"],
-        open: ["How it started", "Now", "Where it is going"],
+        decide: ["how you came to this decision", "what holds you before you decide", "what you meet if you go ahead"],
+        will: ["what has happened so far", "where things stand", "where this leads if nothing changes"],
+        why: ["the cause", "what it has become", "where it goes if left alone"],
+        how: ["how this came about", "what to see first", "the next step"],
+        when: ["what is already behind you", "what has to shift first", "what comes after"],
+        choice: ["what put the choice in front of you", "your state as you choose", "what follows the choice"],
+        open: ["how it started", "now", "the next step"],
       },
-      leanLabel: "The lean of the cards:",
-      viewLabel: "From the pictures:",
+      leanLabel: "Plainly:",
       lean: {
-        toward: "The middle card faces the third card: you are already looking at the next step.",
-        back: "The middle card has its back to the third card and faces the first: your attention is still on what happened, and that needs dealing with first.",
-        front: "The middle card looks straight at you: the decision is in your hands.",
-        none: "The middle card shows no clear direction, so the lean comes from what the third card says.",
-        futRev: "The third card is reversed: the next step is held back or delayed for now, so do not rush it.",
+        toward: "As things stand, this leans toward going ahead: the middle card already faces the next step, and what you meet there is what the third card shows.",
+        back: "As things stand, this leans toward pausing: the middle card still has its back to the next step, and what is in front of you needs dealing with first.",
+        front: "The cards lean neither way: the middle card looks straight at you, and the decision is in your hands.",
+        none: "The cards show no clear lean: prepare for what the third card shows.",
+        futRev: "The third card is upside-down: the next step is held back or delayed for now, so do not rush it.",
       },
-      leanRule: "Rule used here: the way the middle card faces shows whether you are ready; the third card shows what you meet if you go on.",
-      aiLead: "The answer above is assembled from fixed rules; this page has no AI inside. For a full reading written around your situation, hand these three cards to the AI you already use:",
+      leanNote: "This describes the near term as things stand. If the situation changes, so does the reading.",
+      leanRule: "Why: the way the middle card faces shows whether you are ready; the third card shows what you meet if you go on.",
+      stepLabel: "One thing to do this week:",
+      stepLabelRev: "While that is held back, one small thing for this week:",
+      takeLabel: "A question to take with you:",
+      closing: "Which line fits your situation? The decision is yours.",
+      disclaimer: "This is a tool for sorting your thoughts. It does not replace medical, legal, financial or mental-health help.",
+      moreTitle: "Card-by-card meanings and how the cards relate",
+      aiLead: "What you read above is built from the pictures and fixed rules; this page has no AI inside. For a full reading that works your situation in, hand these three cards to the AI you already use:",
       aiChatgpt: "Open in ChatGPT",
       aiClaude: "Open in Claude",
       aiCopy: "Copy the brief",
@@ -116,13 +149,13 @@
         leaves: (a, b) => `${b} is already looking past ${a}`,
         none: (a, b) => `${a} and ${b} stand side by side`,
       },
-      promptIntro: "You are an experienced, plain-spoken tarot reader. Write a reading for the person below, in English.\n\nRules:\n1. Use only the facts in the JSON (cards, picture details, sightlines, elements). Do not invent picture details.\n2. Tell it as one story across the three cards, built on who faces whom, and weave in the person's situation.\n3. Name the hard part first. No stock phrases such as \"the universe is aligning\" or \"divine timing\".\n4. Structure: a direct answer in 2-3 sentences; the story in the spread; 2-3 concrete things to do.\n\n",
+      promptIntro: "你是一位经验丰富、说话直接的塔罗师。请用中文为下面这个人写一份解读。\n\n规则：\n1. 只用 JSON 里给出的事实（牌、画面细节、视线关系、元素），不要编造画面。\n2. 先讲牌的故事：用几句话说清三张牌的画面里发生了什么、谁朝着谁。这一段先不提提问者。\n3. 再把故事落到这个人身上：故事里的每一拍对应他写下的哪件事，然后用一句话直接回答，说成「照现在这样走，偏向……；要变成……，需要……」。\n4. 最后给一件这周能做的小事，和一个带走的问题。\n5. 说日常的话，不用「宇宙」「能量」这类词；不把未来说死，不替人做决定。\n\n",
     },
     zh: {
       loading: "正在加载 78 张牌…",
       loadFail: "牌面数据加载失败。如果你是直接双击打开文件，请在仓库目录运行 `python3 -m http.server 8000` 后访问 http://localhost:8000",
-      roles: ["怎么走到这里", "现在卡在哪", "接下来往哪走"],
-      roleInline: ["过去的成因", "现在的处境", "接下来的走向"],
+      roles: ["怎么走到这里", "现在卡在哪", "下一步"],
+      roleInline: ["过去的成因", "现在的处境", "下一步"],
       topics: { general: "都可以", love: "感情", work: "工作", self: "自己" },
       topicLead: { love: "放到感情里：", work: "放到工作里：", self: "对你自己：" },
       reversed: "逆位",
@@ -131,38 +164,71 @@
       gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", mixed: "多道视线", none: "画面无人物" },
       facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
-      ansTitle: "先回答你的问题",
+      partA: "牌的故事",
+      partB: "落到你的问题",
+      revNote: "这张牌是倒着出现的：画面里的事被压住或延后了。",
+      overview: {
+        sameWay: "三张牌里的人都朝着同一边，没有谁和谁面对面。",
+        majors: (n) => `三张里有 ${n} 张大牌：这件事碰到的是人生里比较大的课题。`,
+        suit: (n, theme) => `三张里有 ${n} 张是同一种花色：重点在${theme}。`,
+        oneMajor: (name) => `三张里有一张大牌【${name}】，它的分量最重。`,
+        minors: "三张都是小牌：讲的是日常层面的事。",
+      },
+      suitTheme: { cups: "感受和关系", swords: "想法和沟通", wands: "行动和冲劲", pentacles: "钱、身体和实际的事" },
+      storyLink: {
+        face: (a, b) => `${a}和${b}面对着面。`,
+        apart: (a, b) => `${a}和${b}背对着背，各朝一边。`,
+        behind: (a, b, light) => `${a}背对着${b}，没有回头；${b}在后面看着这边。${light ? `这张牌里的光，正好落在${a}没看的地方。` : ""}`,
+        behindAgain: (a, b, light) => `${a}同样背对着${b}。${light ? `这张牌里的光，正好落在${a}没看的地方。` : ""}`,
+        onward: (a, b) => `${a}朝着${b}，${b}又朝着更远的地方。`,
+        toward: (a, b, light, bFront) => `${a}朝着${b}。${bFront ? `${b}直直地看着你。` : ""}`,
+        away: (a, b) => `${a}背对着${b}。`,
+        seen: (a, b, light) => `${b}朝着${a}这边。${light ? `这张牌里的光落在${a}身上。` : ""}`,
+        leaves: (a, b) => `${b}朝着另一边，没有看${a}。`,
+        none: (a, b) => `${a}和${b}各在各的画面里，谁也没看谁。`,
+      },
+      oneLine: "一句话：",
+      askedLine: (q) => `你问的是「${q}」。`,
       noQ: "你没有填问题，这里按开放的问题来读。在上面填上问题，这一段会重新生成。",
       qKind: {
-        decide: "这是一个「要不要」的问题。",
-        will: "这是一个问结果的问题。",
-        why: "这是一个问原因的问题，答案主要在第一张牌。",
-        how: "这是一个问怎么做的问题，答案主要在第三张牌。",
-        when: "这是一个问时间的问题。三张牌给的是先后顺序。",
-        choice: "这是一个做选择的问题。三张牌讲的是你做选择时的状态。",
-        open: "这是一个开放的问题，按三张牌的先后顺序来读。",
+        decide: "这是一个「该不该」的问题，这里把它读成：照现在这样走，这条路会怎样。决定在你手上。",
+        will: "这是一个问结果的问题，这里把它读成：照现在这样走，近期会往哪边去。",
+        why: "这是一个问原因的问题，重点看第一张牌。",
+        how: "这是一个问怎么做的问题，重点看第三张牌。",
+        when: "这是一个问时间的问题，这里把它读成先后顺序：什么先松动，什么才会来。",
+        choice: "这是一个做选择的问题，这里读的是你做选择时的状态。",
+        open: "这里按三张牌的先后顺序来读。",
       },
+      thirdParty: "别人心里怎么想，牌说不准。这里读你这一侧：关于这件事，你需要看清什么。",
+      sensitive: "健康、怀孕、官司、生死、彩票这类问题不适合用牌来答，请找对应的专业人士。下面的内容只当作整理心情的参考。",
+      crisis: "如果你现在很难受，或者有伤害自己的念头，请马上联系你信任的人或当地的心理援助热线。",
       readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
       rowLabels: {
-        decide: ["", "决定之前卡住你的", "顺着走下去会遇到的"],
-        will: ["", "现在的状况", "照现在这样走下去"],
-        why: ["原因在这里", "它现在的样子", ""],
-        how: ["", "先看清的事", "下一步"],
-        when: ["", "先要松动的", "然后轮到的"],
-        choice: ["", "你做选择时的状态", "选完之后要面对的"],
-        open: ["起因", "现在", "走向"],
+        decide: ["你是怎么走到这个决定面前的", "决定之前卡住你的", "顺着走下去会遇到的"],
+        will: ["之前发生的事", "现在的状况", "照现在这样走下去"],
+        why: ["原因在这里", "它现在的样子", "放着不管会走向"],
+        how: ["这件事的来由", "先看清的事", "下一步"],
+        when: ["已经过去的", "先要松动的", "然后轮到的"],
+        choice: ["让你面临选择的", "你做选择时的状态", "选完之后要面对的"],
+        open: ["起因", "现在", "下一步"],
       },
-      leanLabel: "牌面的倾向：",
-      viewLabel: "从画面看：",
+      leanLabel: "直接说：",
       lean: {
-        toward: "中间这张牌朝着第三张牌：你已经在往下一步看了。",
-        back: "中间这张牌背对着第三张牌，朝着第一张：你的注意力还留在过去那件事上，眼前这件事要先处理。",
-        front: "中间这张牌直视着你：决定在你手上。",
-        none: "中间这张牌看不出明显的朝向，倾向要靠第三张牌的内容来判断。",
-        futRev: "第三张牌是逆位：下一步现在被压住或延后，先别急着定。",
+        toward: "照现在这样走，偏向往前：中间那张牌已经朝着下一步，走过去会遇到的就是第三张牌画的事。",
+        back: "照现在这样走，偏向先停一停：中间那张牌还背对着下一步，眼前这件事要先处理。",
+        front: "牌面没有偏向哪一边：中间那张牌直视着你，决定在你手上。",
+        none: "牌面没有明显的偏向：照第三张牌画的事去准备。",
+        futRev: "第三张牌是倒着的：下一步现在被压住或延后，先别急。",
       },
-      leanRule: "这里用的规则：中间这张牌的朝向说明你准备好了没有，第三张牌说明走下去会遇到什么。",
-      aiLead: "上面这段是按固定规则拼出来的，页面里没有 AI。想要一份围绕你的处境写的完整解读，把这三张牌交给你平时用的 AI：",
+      leanNote: "这说的是照现在走的近期走向。情况变了，牌的话也会变。",
+      leanRule: "依据：中间那张牌的朝向说明你准备好了没有，第三张牌画的是走下去会遇到的事。",
+      stepLabel: "这周可以做的一件事：",
+      stepLabelRev: "在它松动之前，这周可以先做一件小事：",
+      takeLabel: "带走一个问题：",
+      closing: "哪一句对得上你的情况？决定在你。",
+      disclaimer: "这是一个帮你整理想法的工具，不能替代医疗、法律、财务或心理方面的专业帮助。",
+      moreTitle: "逐张的牌义，以及牌与牌之间的关系",
+      aiLead: "上面是按牌面和固定规则写的，页面里没有 AI。想要一份把你的处境写进去的完整解读，把这三张牌交给你平时用的 AI：",
       aiChatgpt: "在 ChatGPT 里打开",
       aiClaude: "在 Claude 里打开",
       aiCopy: "复制材料",
@@ -399,11 +465,11 @@
   }
   const SLICE_KEY = { love: "love_relationship", work: "career_decision", self: "inner_psyche" };
   function firstSentence(s) { const m = String(s || "").match(/^(.+?[。；;!?！？]|.+?\.(?=\s|$))/); return m ? m[1].replace(/[；;]$/, EN ? "." : "。") : String(s || ""); }
-  function answerText(item, full) {
+  function answerText(item, full, pos) {
     const d3 = item.card.dim3_interpretation;
     let s;
     if (item.reversed) s = tx(d3.reversed_5d_matrix, "blocked");
-    else s = (useTopic !== "general" && tx(d3.domain_slices, SLICE_KEY[useTopic])) || tx(d3, "upright_core");
+    else s = (pos !== 0 && useTopic !== "general" && tx(d3.domain_slices, SLICE_KEY[useTopic])) || tx(d3, "upright_core");
     return full ? s : firstSentence(s);
   }
   function stance(item) {
@@ -415,22 +481,69 @@
     if (g.gaze === "front" || g.face === "front") return "front";
     return "none";
   }
-  function renderAnswer(spread, names, q) {
-    const kind = qKind(q);
-    const labels = T.rowLabels[kind];
+  const d2of = (x) => x.card.dim2_visual_clairvoyant;
+  const tagOf = (x) => tx(d2of(x), "story_tag") || cname(x.card);
+  const suitOf = (c) => (c.identity.arcana === "major" ? "major" : c.identity.id.split("_")[0]);
+  const SENS = /怀孕|癌|绝症|诊断|手术|病情|会不会死|去世|寿命|官司|判决|彩票|中奖|pregnan|cancer|diagnos|surgery|\bdie\b|\bdeath\b|lawsuit|court case|lottery/;
+  const CRISIS = /自杀|不想活|想死|轻生|伤害自己|自残|kill myself|suicid|end my life|self.?harm|hurt myself/;
+  const OTHER = /他|她|对方|前任|\b(he|she|him|her|they|them|my ex|partner)\b/;
+
+  /* ---------- part A: the story in the cards (says nothing about the visitor) ---------- */
+  function overview(spread) {
+    const sides = spread.map((x) => { const st = stance(x); return st === "toward" || st === "back" ? st : ""; });
+    if (sides[0] && sides[0] === sides[1] && sides[1] === sides[2]) return T.overview.sameWay;
+    const majors = spread.filter((x) => x.card.identity.arcana === "major");
+    if (majors.length >= 2) return T.overview.majors(majors.length);
+    const cnt = {};
+    spread.forEach((x) => { const su = suitOf(x.card); if (su !== "major") cnt[su] = (cnt[su] || 0) + 1; });
+    const top = Object.keys(cnt).sort((p, q) => cnt[q] - cnt[p])[0];
+    if (top && cnt[top] >= 2 && T.suitTheme[top]) return T.overview.suit(cnt[top], T.suitTheme[top]);
+    if (majors.length === 1) return T.overview.oneMajor(cname(majors[0].card));
+    return T.overview.minors;
+  }
+  function storyPart(spread, names, rels, lights) {
+    const sp = EN ? " " : "";
+    let h = `<h2>${T.partA}</h2><p class="overview">${esc(overview(spread))}</p>`;
+    spread.forEach((x, i) => {
+      const beat = tx(d2of(x), "story_beat") || tx(d2of(x).spatial_geometry, "horizon_or_exit_cue");
+      let link = "";
+      if (i > 0) {
+        const again = i === 2 && rels[1] === rels[0] && rels[1] === "behind";
+        link = T.storyLink[again ? "behindAgain" : rels[i - 1]](tagOf(spread[i - 1]), tagOf(x), lights[i - 1], geo(x).gaze === "front");
+      }
+      h += `<p class="scene"><span class="who">${esc(names[i])}${x.reversed ? ` <span class="rv">(${T.reversed})</span>` : ""}</span>${esc(beat)}${x.reversed ? sp + esc(T.revNote) : ""}${link ? `<span class="lk">${esc(link)}</span>` : ""}</p>`;
+    });
+    const gists = spread.map((x) => tx(d2of(x), "story_gist")).filter(Boolean);
+    if (gists.length === 3) h += `<p class="headline"><strong>${T.oneLine}</strong> ${esc(EN ? cap(gists.join("; ")) + "." : gists.join("；") + "。")}</p>`;
+    return h;
+  }
+
+  /* ---------- part B: what it means for the visitor's question ---------- */
+  function answerPart(spread, q, bg) {
+    const kind = qKind(q), labels = T.rowLabels[kind], all = (q + " " + bg).toLowerCase();
     const fullIdx = { why: 0, how: 2, will: 2 }[kind];
-    let h = `<div class="answer"><h3>${T.ansTitle}</h3>`;
-    h += `<p class="kind">${q ? T.qKind[kind] : T.noQ}${useTopic !== "general" ? " " + esc(T.readAs(T.topics[useTopic], topicGuessed)) : ""}</p><ul>`;
-    spread.forEach((item, i) => {
-      if (!labels[i]) return;
-      h += `<li><span class="lab">${labels[i]}</span><b>${esc(names[i])}</b>${item.reversed ? ` <span class="rv">(${T.reversed})</span>` : ""}<span class="txt">${esc(answerText(item, i === fullIdx))}</span></li>`;
+    const sp = EN ? " " : "";
+    let h = `<h2 class="sub">${T.partB}</h2>`;
+    if (CRISIS.test(all)) h += `<p class="warn">${T.crisis}</p>`;
+    else if (SENS.test(all)) h += `<p class="warn">${T.sensitive}</p>`;
+    let k = q ? T.askedLine(q) + " " + T.qKind[kind] : T.noQ;
+    if (q && OTHER.test(q.toLowerCase()) && (kind === "will" || kind === "why" || kind === "when")) k += sp + T.thirdParty;
+    if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
+    h += `<p class="kind">${esc(k)}</p>`;
+    if (bg) h += `<p class="kind">${T.youSaid} ${esc(bg)}</p>`;
+    h += `<div class="answer"><ul>`;
+    spread.forEach((x, i) => {
+      h += `<li><span class="lab">${esc(EN ? cap(tagOf(x)) : tagOf(x))} · ${labels[i]}</span><span class="txt">${esc(answerText(x, i === fullIdx, i))}</span></li>`;
     });
     h += "</ul>";
-    const leanKinds = { decide: 1, will: 1, when: 1, choice: 1 };
     let lean = T.lean[stance(spread[1])];
-    if (spread[2].reversed) lean += (EN ? " " : "") + T.lean.futRev;
-    h += `<p class="lean"><strong>${leanKinds[kind] ? T.leanLabel : T.viewLabel}</strong> ${esc(lean)}</p>`;
-    if (leanKinds[kind]) h += `<p class="rule">${T.leanRule}</p>`;
+    if (spread[2].reversed) lean += sp + T.lean.futRev;
+    h += `<p class="lean"><strong>${T.leanLabel}</strong> ${esc(lean)}</p><p class="rule">${T.leanNote}${sp}${T.leanRule}</p>`;
+    const step = tx(spread[2].card.dim3_interpretation, "next_step");
+    if (step) h += `<p class="step"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)}</p>`;
+    const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
+    if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
+    h += `<p class="rule">${T.closing}</p>`;
     return h + "</div>";
   }
 
@@ -466,35 +579,19 @@
   function beatBody(item) {
     return `<p>${meaning(item)}</p>${slice(item)}`;
   }
-  function renderStory(spread, scroll) {
-    resolveTopic();
-    const A = analyse(spread);
-    const names = spread.map((x) => cname(x.card));
-    const rels = [relation(spread[0], spread[1]), relation(spread[1], spread[2])];
-    const lights = [hasLight(spread[1]), hasLight(spread[2])];
-    const q = $("question").value.trim(), bg = $("background").value.trim();
-    const sep = EN ? "; " : "；", end = EN ? "." : "。";
+  /* the older card-by-card view, kept behind a fold */
+  function moreHtml(spread, A, names, rels, lights) {
     let h = "";
-    if (q) h += `<p class="asked">${T.youAsked} <b>${esc(T.storyQ(q))}</b></p>`;
-    if (bg) h += `<p class="asked">${T.youSaid} <b>${esc(bg)}</b></p>`;
-    h += renderAnswer(spread, names, q);
-    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
-    h += `<h2 class="sub">${T.storyTitle}</h2>`;
-    const h1 = T.headline[rels[0]](names[0], names[1], lights[0]);
-    const h2 = T.headline[rels[1]](names[1], names[2], lights[1]);
-    h += `<p class="headline">${esc(EN ? cap(h1) : h1)}${sep}${esc(h2)}${end}</p>`;
     spread.forEach((item, i) => {
       h += `<div class="beat"><h3>${T.roles[i]}</h3>
         <p class="cardline">${esc(names[i])}${item.reversed ? ` <span class="rv" style="color:var(--coral);font-size:14px;font-weight:500">(${T.reversed})</span>` : ""}</p>
         ${beatBody(item)}</div>`;
       if (i < 2) {
         const r = rels[i], rel = DIGNITY.matrix[A.els[i]][A.els[i + 1]];
-        const light = lights[i], bFront = geo(spread[i + 1]).gaze === "front";
-        h += `<div class="between"><span class="tag">${T.between}</span>${esc(T.connect[r](names[i], names[i + 1], T.roleInline[i], T.roleInline[i + 1], light, bFront))}
+        h += `<div class="between"><span class="tag">${T.between}</span>${esc(T.connect[r](names[i], names[i + 1], T.roleInline[i], T.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front"))}
           <span class="el">${T.elements}: ${T.el[A.els[i]]} + ${T.el[A.els[i + 1]]} — ${esc(tx(rel, "effect"))}</span></div>`;
       }
     });
-    /* whole-spread notes */
     const centre = spread[1].card, cd3 = centre.dim3_interpretation;
     const majors = spread.filter((x) => x.card.identity.arcana === "major").length;
     const revs = spread.filter((x) => x.reversed).length;
@@ -505,16 +602,27 @@
     if (revs >= 2) li += `<li>${esc(T.manyRev(revs))}</li>`;
     const honest = spread[1].reversed ? (tx(cd3, "anti_cliche_rules") || [])[0] : tx(cd3, "upright_shadow_warning");
     if (honest) li += `<li><strong>${T.honest}</strong> ${rich(honest)}</li>`;
-    const hook = (tx(spread[1].card.dim2_visual_clairvoyant, "clairvoyant_hooks") || [])[0];
+    const hook = (tx(centre.dim2_visual_clairvoyant, "clairvoyant_hooks") || [])[0];
     if (hook) li += `<li><strong>${T.lookClosely}</strong> ${rich(hook)}</li>`;
-    h += `<div class="whole"><h3>${T.whole}</h3><ul>${li}</ul></div>`;
+    return h + `<div class="whole"><h3>${T.whole}</h3><ul>${li}</ul></div>`;
+  }
+  function renderStory(spread, scroll) {
+    resolveTopic();
+    const A = analyse(spread);
+    const names = spread.map((x) => cname(x.card));
+    const rels = [relation(spread[0], spread[1]), relation(spread[1], spread[2])];
+    const lights = [hasLight(spread[1]), hasLight(spread[2])];
+    const q = $("question").value.trim(), bg = $("background").value.trim();
+    let h = storyPart(spread, names, rels, lights) + answerPart(spread, q, bg);
+    h += `<div class="cta"><p>${T.aiLead}</p><div class="row" style="margin-top:0"><a class="btn primary" id="aiChatgpt" target="_blank" rel="noopener">${T.aiChatgpt}</a><a class="btn primary" id="aiClaude" target="_blank" rel="noopener">${T.aiClaude}</a><button class="ghost" id="btnCopy">${T.aiCopy}</button></div><p class="note">${T.aiNote}</p></div>`;
+    h += `<p class="disclaimer">${T.disclaimer}</p>`;
     $("story").innerHTML = h;
     $("btnCopy").onclick = () => copyBrief(spread, A, rels, lights);
     const brief = encodeURIComponent(compactBrief(spread, A, rels, lights));
     $("aiChatgpt").href = "https://chatgpt.com/?q=" + brief;
     $("aiClaude").href = "https://claude.ai/new?q=" + brief;
     /* details */
-    let d = "";
+    let d = `<details><summary>${T.moreTitle}</summary><div class="inner">${moreHtml(spread, A, names, rels, lights)}</div></details>`;
     spread.forEach((item) => { d += `<details><summary>${esc(T.detailsTitle(cname(item.card)))}</summary><div class="inner">${cardDetail(item.card)}</div></details>`; });
     let tech = `<h5>${T.dignity}</h5><ul>` + spread.map((x, i) => `<li><strong>${esc(names[i])}</strong> (${T.el[A.els[i]]}) — ${esc(A.dign[i].status)}, ${T.net} ${A.dign[i].net >= 0 ? "+" : ""}${A.dign[i].net}<br><span class="muted">${A.dign[i].notes.map(esc).join(" · ")}</span></li>`).join("") + "</ul>";
     if (lastIching) {
@@ -540,11 +648,12 @@
       const c = x.card, g = geo(x), d3 = c.dim3_interpretation;
       const mean = x.reversed ? `Reversed, read as blocked: ${en(d3.reversed_5d_matrix, "blocked")}` : en(d3, "upright_core");
       const sl = !x.reversed && useTopic !== "general" ? ` For this topic: ${en(d3.domain_slices, SLICE_KEY[useTopic])}` : "";
-      L.push(`${i + 1}. ${cap(TEN.roleInline[i])}: ${nm(x)}${EN ? "" : " (" + c.identity.name_zh + ")"}, ${x.reversed ? "reversed" : "upright"}, ${A.els[i]}. Figure faces ${g.face}, gaze ${g.gaze.replace("_", " ")}. ${mean}${sl}`);
+      const pic = en(c.dim2_visual_clairvoyant, "story_beat");
+      L.push(`${i + 1}. ${cap(TEN.roleInline[i])}: ${nm(x)}${EN ? "" : " (" + c.identity.name_zh + ")"}, ${x.reversed ? "reversed" : "upright"}, ${A.els[i]}.${pic ? " Picture: " + pic : ""} Figure faces ${g.face}, gaze ${g.gaze.replace("_", " ")}. Meaning: ${mean}${sl}`);
     });
     L.push("");
     [0, 1].forEach((i) => L.push(`Between cards ${i + 1} and ${i + 2}: ${TEN.connect[rels[i]](nm(spread[i]), nm(spread[i + 1]), TEN.roleInline[i], TEN.roleInline[i + 1], lights[i], geo(spread[i + 1]).gaze === "front")}`));
-    L.push("", "Rules: use only the facts above and do not invent picture details. Open with a direct answer to the question in 2-3 sentences, tied to their situation. Then tell the three cards as one story built on who faces whom. Name the hard part first. No stock phrases such as 'the universe is aligning'. End with 2-3 concrete things to do.");
+    L.push("", "Rules: use only the facts above and do not invent picture details. First tell the story in the cards in a few sentences: what happens in the three pictures and who faces whom, without mentioning the person. Then bring it to this person: match each beat to something they wrote, and answer the question in one sentence shaped like 'as things stand this leans toward ...; for it to become ..., it would take ...'. End with one small thing to do this week and one question to take away. Everyday words only, no stock phrases such as 'the universe is aligning'. Do not state the future as certain and do not decide for them.");
     return L.join("\n");
   }
   function cardDetail(c) {
@@ -567,6 +676,7 @@
         return {
           position: T.roles[i], card: c.identity.name_en + (EN ? "" : ` / ${c.identity.name_zh}`), orientation: x.reversed ? "reversed" : "upright",
           element: A.els[i], facing: g.face, gaze: g.gaze,
+          picture_in_one_sentence: tx(c.dim2_visual_clairvoyant, "story_beat"),
           picture: tx(c.dim2_visual_clairvoyant.spatial_geometry, "horizon_or_exit_cue"),
           symbols: (c.dim2_visual_clairvoyant.iconography || []).map((o) => `${tx(o, "object")}: ${tx(o, "visual_detail")}`),
           core: x.reversed ? c.dim3_interpretation.reversed_5d_matrix && Object.keys(T.revKeys).reduce((m, key) => { m[key] = tx(c.dim3_interpretation.reversed_5d_matrix, key); return m; }, {}) : tx(c.dim3_interpretation, "upright_core"),

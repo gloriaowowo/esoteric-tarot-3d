@@ -122,3 +122,16 @@ a.btn{display:inline-block;text-decoration:none;cursor:pointer}
 a.btn.primary{background:linear-gradient(180deg,#e2c178,#c79f4d);color:#1b1608;padding:11px 20px;border-radius:10px;font-weight:650;font-size:15px}
 .cta .note{margin:10px 0 0;color:var(--muted);font-size:13px}
 .story h2.sub{margin:26px 0 4px}
+
+/* two-part reading */
+.story h2{color:var(--gold)}
+.overview{color:var(--muted);font-size:14.5px;margin:2px 0 12px}
+.scene{margin:12px 0;font-size:16.5px;line-height:1.7}
+.scene .who{display:block;font-size:12.5px;letter-spacing:.6px;color:var(--cyan);margin-bottom:1px}
+.scene .who .rv{color:var(--coral)}
+.scene .lk{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.story .kind{margin:4px 0 6px;color:var(--muted);font-size:14.5px}
+.story .warn{background:rgba(242,108,108,.08);border:1px solid rgba(242,108,108,.4);border-radius:10px;padding:10px 12px;font-size:14.5px;margin:8px 0}
+.answer .step{margin:12px 0 0}
+.answer .take{margin:10px 0 0}
+.disclaimer{color:var(--muted);font-size:12.5px;margin:14px 0 0}

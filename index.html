@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esoteric Tarot 3D — Draw three tarot cards and read them as one story</title>
-  <meta name="description" content="Shuffle, pick three tarot cards and see how the figures on them look at each other. A free tarot reading demo built on a 78-card Rider-Waite-Smith dataset, with an open-source tarot MCP server and agent skill." />
+  <meta name="description" content="Ask a question, shuffle and pick three tarot cards. First the story the three pictures tell together, then what it means for your question. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
   <link rel="canonical" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="en" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="zh" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Esoteric Tarot 3D — Draw three tarot cards and read them as one story" />
-  <meta property="og:description" content="Shuffle, pick three tarot cards and see how the figures on them look at each other. A free tarot reading demo built on a 78-card Rider-Waite-Smith dataset, with an open-source tarot MCP server and agent skill." />
+  <meta property="og:description" content="Ask a question, shuffle and pick three tarot cards. First the story the three pictures tell together, then what it means for your question. A free tarot reading built on a 78-card Rider-Waite-Smith picture dataset, with an open-source tarot MCP server and agent skill." />
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./assets/app.css?v=3" />
+  <link rel="stylesheet" href="./assets/app.css?v=4" />
   <script>window.APP_LANG="en";window.APP_BASE="./";</script>
-  <script src="./assets/app.js?v=3" defer></script>
+  <script src="./assets/app.js?v=4" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -33,7 +33,7 @@
     <div id="app" class="hidden">
       <section id="tab-read">
         <h1>Three cards, one story</h1>
-        <p class="lede">Pick three cards. This page looks at which way the figures face and what they are looking at, then tells you what is happening between the cards.</p>
+        <p class="lede">Ask a question and draw three cards. First you get the story the three pictures tell together, then what that story means for your question.</p>
         <div class="panel">
           <div class="step-title"><span class="step-num">1</span>What is on your mind?</div>
           <label class="fld" for="question">Your question</label>
@@ -52,7 +52,7 @@
             <button class="ghost" id="btnManual">I drew my own cards</button>
           </div>
           <div class="row">
-            <label class="check"><input type="checkbox" id="allowRev" checked /> Allow reversed cards</label>
+            <label class="check"><input type="checkbox" id="allowRev" /> Include reversed (upside-down) cards</label>
             <label class="check"><input type="checkbox" id="withIching" /> Add an I Ching cross-check</label>
           </div>
           <div id="manualBox" class="hidden">
@@ -66,7 +66,7 @@
         </div>
         <div class="panel">
           <div class="step-title"><span class="step-num">3</span>Your cards</div>
-          <div class="slots"><div class="slot"><div class="slot-role" id="role0">What led here</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">Where you are now</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">Where it is heading</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
+          <div class="slots"><div class="slot"><div class="slot-role" id="role0">What led here</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">Where you are now</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">The next step</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
         </div>
         <div id="storyWrap" class="hidden">
           <div class="panel story" id="story"></div>

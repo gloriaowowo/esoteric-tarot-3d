@@ -126,6 +126,20 @@ print(dim2["clairvoyant_hooks_zh"])
 
 ---
 
+## Story fields (schema 1.2.0)
+
+Each card also carries five short plain-language lines, in Chinese and English:
+
+| Field | Where | What it is |
+|---|---|---|
+| `story_tag` | `dim2_visual_clairvoyant` | A short name for the main figure or object, usable inside a sentence |
+| `story_beat` | `dim2_visual_clairvoyant` | One sentence saying what is visibly happening in the picture |
+| `story_gist` | `dim2_visual_clairvoyant` | The same picture in under ten words |
+| `next_step` | `dim3_interpretation` | One small thing a person could do this week |
+| `reflection_question` | `dim3_interpretation` | One question that grows out of a visible detail |
+
+These lines were written by a language model from the picture and interpretation fields already in this dataset, then checked by script and spot-checked by hand. They add no new picture facts.
+
 ## Languages
 
 Every text field comes in Chinese and English. A field named `x_zh` has an `x_en` sibling; a Chinese field without a suffix (for example `reversed_5d_matrix.blocked`) has an `_en` sibling next to it (`blocked_en`). The Chinese text is the source of record. The English text was machine-translated from it in November 2026 and spot-checked.

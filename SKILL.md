@@ -62,8 +62,8 @@ When discussing the dataset's `eastern_resonance` fields (Wuxing, I Ching), say 
    - **elemental dignities** (which card is strengthened by its neighbours, which is weakened).
 5. **Reversed cards use the five-way matrix.** A reversal is never just the opposite of the upright meaning. Pick the one or two entries from the card's `reversed_5d_matrix` (blocked, internalized, excessive, delayed, shadow or release) that fit the question.
 6. **Output structure.**
-   - **Direct answer** (2–3 sentences) to the user's question.
-   - **The story in the spread**: tensions between cards, sightlines, concrete picture details.
-   - **What to do** (2–3 points) for the user's situation, specific enough to act on.
+   - **The story in the cards** comes first: in a few everyday sentences, what happens in the pictures and who faces whom (use each card's `story_beat` and the sightline output). Do not mention the user yet.
+   - **What it means for the question**: restate the question (say so if you reworded a yes/no or "should I" question), match each beat of the story to something the user told you, then answer in one sentence as a lean with a condition: "as things stand this leans toward ...; for it to become ..., it would take ...".
+   - **One small thing to do this week and one question to take away** (see `next_step` and `reflection_question`). Do not state the future as certain and do not decide for the user.
    - **Technical notes** (short): dignity scores, Tree of Life positions, decans, and the I Ching result if it was enabled.
    - **Record**: if `--save` was used, give the `reading_id` and tell the user they can come back later to record the outcome.

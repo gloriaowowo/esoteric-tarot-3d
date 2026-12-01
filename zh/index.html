@@ -4,20 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事</title>
-  <meta name="description" content="洗牌、亲手选三张塔罗牌，看牌面上的人物彼此怎么看、谁背对着谁，再把三张牌连成一个故事。基于 78 张伟特塔罗视觉数据集的免费在线抽牌，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <meta name="description" content="写下你的问题，洗牌，亲手选三张塔罗牌。先看三张牌的画面连起来讲了什么故事，再看这个故事对你的问题意味着什么。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
   <link rel="canonical" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="en" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <link rel="alternate" hreflang="zh" href="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <link rel="alternate" hreflang="x-default" href="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Esoteric Tarot 3D — 抽三张塔罗牌，连成一个故事" />
-  <meta property="og:description" content="洗牌、亲手选三张塔罗牌，看牌面上的人物彼此怎么看、谁背对着谁，再把三张牌连成一个故事。基于 78 张伟特塔罗视觉数据集的免费在线抽牌，附开源塔罗 MCP Server 与 Agent Skill。" />
+  <meta property="og:description" content="写下你的问题，洗牌，亲手选三张塔罗牌。先看三张牌的画面连起来讲了什么故事，再看这个故事对你的问题意味着什么。免费在线抽牌，基于 78 张伟特塔罗的画面数据集，附开源塔罗 MCP Server 与 Agent Skill。" />
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../assets/app.css?v=3" />
+  <link rel="stylesheet" href="../assets/app.css?v=4" />
   <script>window.APP_LANG="zh";window.APP_BASE="../";</script>
-  <script src="../assets/app.js?v=3" defer></script>
+  <script src="../assets/app.js?v=4" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -33,9 +33,9 @@
     <div id="app" class="hidden">
       <section id="tab-read">
         <h1>三张牌，一个故事</h1>
-        <p class="lede">选三张牌。这个页面会看牌面上的人物朝哪边、在看什么，然后告诉你三张牌之间发生了什么。</p>
+        <p class="lede">写下你的问题，抽三张牌。先看三张牌的画面连起来讲了什么，再看这个故事对你的问题意味着什么。</p>
         <div class="panel">
-          <div class="step-title"><span class="step-num">1</span>你在纠结什么？</div>
+          <div class="step-title"><span class="step-num">1</span>你想问什么？</div>
           <label class="fld" for="question">你的问题</label>
           <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
           <label class="fld" for="background">用一两句话说说你的处境（可不填）</label>
@@ -52,7 +52,7 @@
             <button class="ghost" id="btnManual">我自己抽好了实体牌</button>
           </div>
           <div class="row">
-            <label class="check"><input type="checkbox" id="allowRev" checked /> 允许逆位</label>
+            <label class="check"><input type="checkbox" id="allowRev" /> 加入逆位（倒着出现的牌）</label>
             <label class="check"><input type="checkbox" id="withIching" /> 加一个易经三钱互证</label>
           </div>
           <div id="manualBox" class="hidden">
@@ -66,7 +66,7 @@
         </div>
         <div class="panel">
           <div class="step-title"><span class="step-num">3</span>你的牌</div>
-          <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在卡在哪</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">接下来往哪走</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
+          <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在卡在哪</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">下一步</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
         </div>
         <div id="storyWrap" class="hidden">
           <div class="panel story" id="story"></div>

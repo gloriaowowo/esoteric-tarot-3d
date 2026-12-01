@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "1.2.0",
   "dataset_name": "esoteric-tarot-3d-master-78",
   "generated_at": "2026-11-30",
   "card_count": 78,
@@ -12,7 +12,8 @@
     ],
     "image_source": "Rider-Waite-Smith scans (1971 U.S. Games Systems printing of the 1909 artwork) via metabismuth/tarot-json",
     "license": "MIT",
-    "translation_note": "English (_en) text fields were machine-translated from the Chinese originals in 2026-11 and spot-checked; the Chinese fields are the source of record."
+    "translation_note": "English (_en) text fields were machine-translated from the Chinese originals in 2026-11 and spot-checked; the Chinese fields are the source of record.",
+    "story_fields_note": "story_tag / story_beat / story_gist (dim2) and next_step / reflection_question (dim3) were added in 1.2.0. They are short plain-language lines written by a language model from the existing picture and interpretation fields of this dataset, then spot-checked by hand. They add no new picture facts."
   },
   "cards": [
     {
@@ -163,7 +164,13 @@
           "The bundle is so small it can hardly hold any real-world security, which shows this matter relies not on stored resources but on the courage to restart with a light pack.",
           "The white dog leaps up behind his feet: if the querent is torn over whether to stake everything, watch for the instinct or the acquaintance beside you who seems small but keeps reminding you."
         ],
-        "waite_1910_desc_excerpt": "With light step, as if earth and its trammels had little power to restrain him, a young man in gorgeous vestments pauses at the brink of a precipice among the great heights of the world; he surveys the blue distance before him—its expanse of sky rather than the prospect below."
+        "waite_1910_desc_excerpt": "With light step, as if earth and its trammels had little power to restrain him, a young man in gorgeous vestments pauses at the brink of a precipice among the great heights of the world; he surveys the blue distance before him—its expanse of sky rather than the prospect below.",
+        "story_tag_zh": "站在崖边的青年",
+        "story_tag_en": "the young traveler at the cliff",
+        "story_beat_zh": "青年仰头望天，一只脚迈向悬崖外，手里捏着白玫瑰，白狗在脚后跃起。",
+        "story_beat_en": "A young person looks up at the sky and steps toward a cliff edge, holding a white rose while a white dog leaps behind.",
+        "story_gist_zh": "有人仰着头走向崖边",
+        "story_gist_en": "someone looks up and steps off a cliff edge"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "未受污染的跃迁与盲目边界",
@@ -207,7 +214,11 @@
         "cross_card_hooks_en": [
           "The Fool steps toward the left: if a shock card such as The Tower or Ten of Swords sits immediately to the left, he is heading headlong into an unseen pit; if an open card such as The Star or The Sun sits to the left, he is travelling light toward an open situation.",
           "As a pure Air card, it is restrained when meeting Earth cards (Pentacles) (Air and Earth clash), which easily produces the tug of \"ideas are free but real-world conditions are stuck.\""
-        ]
+        ],
+        "next_step_zh": "写下你迈出第一步之前的底线和备用方案。",
+        "next_step_en": "Write down your bottom line and a backup plan before you take the first step.",
+        "reflection_question_zh": "你的下一步踩空时，你在看哪里？",
+        "reflection_question_en": "Where are your eyes pointed as your next step leaves the ground?"
       }
     },
     {
@@ -349,7 +360,13 @@
           "His outer robe is blazing red and his inner robe pure white, and a snake is belted at his waist: if the querent has had many ideas lately but fragmentary execution, the problem is often not lack of ability but mistaking \"performance\" for \"execution.\"",
           "The picture has almost no background horizon, and all focus is locked on the figure and the altar. This suggests you should hold the lead yourself now and not wait for others to open things for you."
         ],
-        "waite_1910_desc_excerpt": "In the Magician's right hand is a wand raised towards heaven, while the left hand is pointing to the earth... On the table in front of the Magician are the symbols of the four Tarot suits, signifying the elements of natural life, which lie like counters before the adept, and he adapts them as he wills."
+        "waite_1910_desc_excerpt": "In the Magician's right hand is a wand raised towards heaven, while the left hand is pointing to the earth... On the table in front of the Magician are the symbols of the four Tarot suits, signifying the elements of natural life, which lie like counters before the adept, and he adapts them as he wills.",
+        "story_tag_zh": "举白杖的人",
+        "story_tag_en": "the figure with the white wand",
+        "story_beat_zh": "人站在黄色背景前，一手举白杖指天，一手指地，桌上摆着四件器物。",
+        "story_beat_en": "A figure stands before a yellow background with one hand raising a white wand and the other pointing down, beside a table of four tools.",
+        "story_gist_zh": "有人一手指天一手指地",
+        "story_gist_en": "someone points one hand up and one down"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "主动显化与工具掌控",
@@ -393,7 +410,11 @@
         "cross_card_hooks_en": [
           "The Magician's left hand (the right side of the picture) points to the ground: if a Pentacles card sits immediately to the right, the idea can be cashed out and grounded quickly; if The Devil or Seven of Swords sits immediately to the right, it strongly warns of \"shrewd calculation or false packaging.\"",
           "As an Air/Mercury card, it meets Fire (Wands) with wind feeding the flames (a burst of drive and creativity); it meets Earth (Pentacles) with an Air-Earth clash (finding grounding tedious, high ambitions but poor execution)."
-        ]
+        ],
+        "next_step_zh": "写下你已有的三项能力，挑一个具体目标。",
+        "next_step_en": "List three skills you already have and pick one specific goal for them.",
+        "reflection_question_zh": "你面前的桌上，已经摆着哪几样本事？",
+        "reflection_question_en": "What is already laid out on your own table?"
       }
     },
     {
@@ -535,7 +556,13 @@
           "Many people from memory reverse the left and right of the two pillars, but in the original image: **the black pillar B is on the left and the white pillar J is on the right**. In a spread, if a murky/hidden-danger card sits immediately to her left and a clear, bright card immediately to her right, she is the gatekeeper stuck between \"the known and the unknown.\"",
           "The almost overlooked strip of blue sea behind the veil shows that the undercurrents beneath the situation are far larger than the surface; do not trust the standard answer the other party gives, and look at the blanks of what is left unsaid."
         ],
-        "waite_1910_desc_excerpt": "The scroll in her hands is inscribed with the word Tora, signifying the Greater Law, the Secret Law and the second sense of the Word. It is partly covered by her mantle, to shew that some things are implied and some spoken. She is seated between the white and black pillars--J. and B.--of the mystic Temple."
+        "waite_1910_desc_excerpt": "The scroll in her hands is inscribed with the word Tora, signifying the Greater Law, the Secret Law and the second sense of the Word. It is partly covered by her mantle, to shew that some things are implied and some spoken. She is seated between the white and black pillars--J. and B.--of the mystic Temple.",
+        "story_tag_zh": "黑白柱间的坐者",
+        "story_tag_en": "the seated figure between two pillars",
+        "story_beat_zh": "蓝袍人坐在一黑一白两根石柱之间，膝上的卷轴被斗篷遮去一半，身后挂着帷幕。",
+        "story_beat_en": "A figure sits between one black and one white pillar, a half-covered scroll on the lap and a patterned curtain hanging behind.",
+        "story_gist_zh": "有人坐在两根柱子之间",
+        "story_gist_en": "someone sits quietly between two pillars"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "静默洞察与未揭之幕",
@@ -579,7 +606,11 @@
         "cross_card_hooks_en": [
           "As a Moon/Water card, it clashes with Fire (Wands/The Chariot) as Water against Fire (impatient impulse fights deep intuition; the more hurried, the less clearly you see); with Earth (Pentacles/The Hermit) Water and Earth nourish each other (settled insight, very steady work behind the scenes).",
           "If the High Priestess and the Hierophant appear together, they form the classic contrast of \"hidden intuition vs public institution\": you must distinguish the rules on the table from the truth beneath it."
-        ]
+        ],
+        "next_step_zh": "留出安静的半小时，写下你的第一直觉。",
+        "next_step_en": "Set aside a quiet half hour and write down your first instinct.",
+        "reflection_question_zh": "帷幕后只露出一线海，你猜那边是什么？",
+        "reflection_question_en": "Only a thin strip of sea shows behind the curtain; what do you guess is out there?"
       }
     },
     {
@@ -721,7 +752,13 @@
           "The ripe wheat field running across the whole bottom edge means results need the natural growth cycle of \"sow, irrigate, wait for ripening,\" and forcing the seedlings ruins the harvest.",
           "The shield beside her is heart-shaped, not a war shield: if the question is about competition or negotiation, taste, experience, emotional value, and a win-win warmth work far better than head-on confrontation."
         ],
-        "waite_1910_desc_excerpt": "A stately figure, seated, having rich vestments and royal aspect, as of a daughter of heaven and earth. Her diadem is of twelve stars, gathered in a cluster. The symbol of Venus is on the shield which rests near her. A field of corn is ripening in front of her, and beyond there is a fall of water."
+        "waite_1910_desc_excerpt": "A stately figure, seated, having rich vestments and royal aspect, as of a daughter of heaven and earth. Her diadem is of twelve stars, gathered in a cluster. The symbol of Venus is on the shield which rests near her. A field of corn is ripening in front of her, and beyond there is a fall of water.",
+        "story_tag_zh": "麦田前的戴冠者",
+        "story_tag_en": "the crowned figure by the wheat",
+        "story_beat_zh": "戴星冠的人斜倚在红垫上，面前是金黄麦田，林间有瀑布流下。",
+        "story_beat_en": "A figure wearing a star crown reclines on red cushions before a golden wheat field, with a waterfall running down through trees.",
+        "story_gist_zh": "有人靠在麦田边休息",
+        "story_gist_en": "someone rests beside a field of wheat"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "丰饶孕育与感官滋养",
@@ -765,7 +802,11 @@
         "cross_card_hooks_en": [
           "As an Earth/Venus card, it is nourished by Water (Cups) (Water and Earth feed each other; emotion and creativity are very abundant); it easily conflicts with Air (Swords) (excessive rational nitpicking spoils the relaxed mood).",
           "If the Empress and the Emperor appear together, they form the classic double axis of \"nourishing incubation vs structuring and rule-setting\": without one, things become either loose and disordered or dry and rigid."
-        ]
+        ],
+        "next_step_zh": "今晚早点睡，并好好吃一顿正餐。",
+        "next_step_en": "Go to bed early tonight and sit down to one proper meal.",
+        "reflection_question_zh": "你上一次这样舒服地靠着，是什么时候？",
+        "reflection_question_en": "When did you last lean back and rest as comfortably as this?"
       }
     },
     {
@@ -907,7 +948,13 @@
           "Compared with the lush Empress, the Emperor has only barren mountains behind him with a nearly invisible line of blue water at the bottom. This says the other person (or your strategy right now) values rules, results, and security, but has **very low emotional warmth and flexibility**.",
           "He sits on the stone throne as immovable as a mountain: if you ask whether the other party will take the initiative to bow and compromise, the picture already gives the answer; he recognises only strength, boundaries, and clear terms."
         ],
-        "waite_1910_desc_excerpt": "He has a form of the Crux ansata for his sceptre and a globe in his left hand. He is a crowned monarch--commanding, stately, seated on a throne, the arms of which are fronted by rams' heads. He is executive and realization, the power of this world."
+        "waite_1910_desc_excerpt": "He has a form of the Crux ansata for his sceptre and a globe in his left hand. He is a crowned monarch--commanding, stately, seated on a throne, the arms of which are fronted by rams' heads. He is executive and realization, the power of this world.",
+        "story_tag_zh": "坐石座的红袍者",
+        "story_tag_en": "the red-robed figure on the throne",
+        "story_beat_zh": "红袍人端坐在巨大的灰石座上，一手握金色符号，一手握金球，身后是光秃的山。",
+        "story_beat_en": "A figure in a red robe sits on a huge gray stone throne holding a golden symbol and a golden orb, with bare mountains behind.",
+        "story_gist_zh": "有人稳稳坐在石座上",
+        "story_gist_en": "someone sits firmly on a stone throne"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "铁腕秩序与现实担当",
@@ -951,7 +998,11 @@
         "cross_card_hooks_en": [
           "As a strong Fire card of Aries, it clashes with Water (Cups) (Water against Fire; rational order hits emotional needs head on); with Air (Swords) wind feeds the flames (decisive strategy and sharp tactics, but even colder in tone).",
           "If the Emperor and The Tower appear together, it strongly warns that \"over-rigid authority or structure is about to meet an irreversible shock.\""
-        ]
+        ],
+        "next_step_zh": "列出你这周要守住的三条规则和边界。",
+        "next_step_en": "List three rules or boundaries you will hold to this week.",
+        "reflection_question_zh": "你身上的盔甲，在挡着谁？",
+        "reflection_question_en": "Who is your armor keeping out?"
       }
     },
     {
@@ -1093,7 +1144,13 @@
           "The crossed keys lie at the Hierophant's feet and are not in the kneelers' hands, hinting that to get a promotion, entry, or permission you usually need to follow the proper process, earn credentials, or gain the endorsement of senior figures or an institution; forcing your way in will not work.",
           "Both monks have their backs to the viewer, showing only bald heads: in relationships or at work, also be alert to whether you are blindly following authority or having your own judgment ground down by group standards."
         ],
-        "waite_1910_desc_excerpt": "He wears the triple crown and is seated between two pillars... with his right hand he gives the well-known ecclesiastical sign which is called that of esotericism... At his feet are the crossed keys, and two priestly ministers in albs kneel before him. He is the ruling power of external religion."
+        "waite_1910_desc_excerpt": "He wears the triple crown and is seated between two pillars... with his right hand he gives the well-known ecclesiastical sign which is called that of esotericism... At his feet are the crossed keys, and two priestly ministers in albs kneel before him. He is the ruling power of external religion.",
+        "story_tag_zh": "戴三层冠的坐者",
+        "story_tag_en": "the figure in the triple crown",
+        "story_beat_zh": "戴三层冠的人坐在两柱间举手，面前两名修士跪着，脚边交叉放着两把钥匙。",
+        "story_beat_en": "A figure in a triple crown sits between two pillars with a raised hand, while two kneeling monks face them and two keys cross on the floor.",
+        "story_gist_zh": "有人坐着，面前跪着两个人",
+        "story_gist_en": "someone sits while two people kneel before them"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "正统传承与制度契约",
@@ -1137,7 +1194,11 @@
         "cross_card_hooks_en": [
           "As an Earth/Taurus card, it is nourished by Water (Cups) (Water and Earth feed each other: warm lineage of teaching, a stable emotional commitment); it easily clashes with Air (Swords) (independent critical thinking directly conflicts with established dogma).",
           "It is a mirror contrast with The Devil (No. 15, also composed of two figures standing below a ruler): the Hierophant is order and contract that people identify with voluntarily, while The Devil is warped dependence held by the chains of desire."
-        ]
+        ],
+        "next_step_zh": "找一位业内老手，请教一个具体问题。",
+        "next_step_en": "Ask one experienced person in your field one specific question.",
+        "reflection_question_zh": "你身上哪条规矩，是别人传给你的？",
+        "reflection_question_en": "Which of your rules was handed to you by someone else?"
       }
     },
     {
@@ -1279,7 +1340,13 @@
           "Both stand naked, with no weapons and no clothing to hide behind. This means the relationship or cooperation can be sustained only by **real transparency**; any concealment, fence-sitting, or disguise would quickly fail under the great sun overhead.",
           "The Hebrew letter Zayin means \"sword,\" a reminder that the essence of The Lovers is actually **making a choice and making a cut**: once A is chosen, you must cleanly say goodbye to B."
         ],
-        "waite_1910_desc_excerpt": "The sun shines in the zenith, and beneath is a great winged figure with arms extended, pouring down influences. In the foreground are two human figures, male and female, unveiled before each other... Behind the man is the Tree of Life, bearing twelve fruits, and the Tree of the Knowledge of Good and Evil is behind the woman."
+        "waite_1910_desc_excerpt": "The sun shines in the zenith, and beneath is a great winged figure with arms extended, pouring down influences. In the foreground are two human figures, male and female, unveiled before each other... Behind the man is the Tree of Life, bearing twelve fruits, and the Tree of the Knowledge of Good and Evil is behind the woman.",
+        "story_tag_zh": "天使下的男女",
+        "story_tag_en": "the couple beneath the angel",
+        "story_beat_zh": "一男一女裸身分立在山峰两侧，男子望着女子，女子抬头望着云中张开红翼的天使。",
+        "story_beat_en": "A man and a woman stand bare on either side of a peak, the man looking at the woman and the woman at an angel above.",
+        "story_gist_zh": "有人隔着山峰望着另一个人",
+        "story_gist_en": "someone looks across a peak at another person"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "价值对齐与清醒抉择",
@@ -1323,7 +1390,11 @@
         "cross_card_hooks_en": [
           "As a Gemini/Air card, it meets Fire (Wands) with wind feeding the flames (love at first sight, passion, and very fast decisions); it meets Earth (Pentacles) with an Air-Earth clash (a flutter of the heart pulled against real-world conditions/material considerations).",
           "It forms a higher/lower-order contrast with The Devil (No. 15, also a naked man and woman on left and right with a high-ranking figure in the middle): The Lovers is a union by free will in daylight, while The Devil is bondage by obsession and fear in the dark of night."
-        ]
+        ],
+        "next_step_zh": "写下你最看重的三件事，再对照眼前的选择。",
+        "next_step_en": "Write down the three things you value most, then hold your current choice up against them.",
+        "reflection_question_zh": "一个在看天使，一个在看对方，你在看谁？",
+        "reflection_question_en": "One looks up at the angel and one looks at the other; where do you look?"
       }
     },
     {
@@ -1465,7 +1536,13 @@
           "Note the Cancer metaphor: the chariot is really a hard-shelled \"crab,\" seemingly invincible outside with a resolute gaze, but inside (Cancer's Water) it cares deeply about belonging and the dignity of victory; do not see only his tough side.",
           "He has turned completely away from the city walls and river behind him, meaning burn the boats and no turning back; the querent must be clear about \"where exactly am I going,\" because without direction the chariot cannot be pulled."
         ],
-        "waite_1910_desc_excerpt": "On the shoulders of the victorious hero are supposed to be the Urim and Thummim. He has led captivity captive; he is conquest on all planes--in the mind, in science, in progress... two sphinxes thus draw his chariot. He is above all things triumph in the mind."
+        "waite_1910_desc_excerpt": "On the shoulders of the victorious hero are supposed to be the Urim and Thummim. He has led captivity captive; he is conquest on all planes--in the mind, in science, in progress... two sphinxes thus draw his chariot. He is above all things triumph in the mind.",
+        "story_tag_zh": "驾车的披甲者",
+        "story_tag_en": "the armored charioteer",
+        "story_beat_zh": "披甲的人站在车上直视前方，车前伏着一黑一白两只狮身人面像，手里没有缰绳。",
+        "story_beat_en": "An armored figure stands in a chariot looking straight ahead, with one black and one white sphinx lying in front and no reins in hand.",
+        "story_gist_zh": "有人驾着车直视前方",
+        "story_gist_en": "someone rides a chariot looking straight ahead"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "意志控场与定向破局",
@@ -1509,7 +1586,11 @@
         "cross_card_hooks_en": [
           "As a Cancer/Water card, it clashes with Fire (Wands/The Emperor) as Water against Fire (tense emotion turns into impatience and combativeness, so beware of overexertion); with Earth (Pentacles) Water and Earth feed each other (goals get grounded and practical progress is very steady).",
           "If it appears with The Fool, it forms a sharp contrast of \"leaving with a light pack and no plan vs breaking out with armour and a set direction.\""
-        ]
+        ],
+        "next_step_zh": "选定唯一的主目标，砍掉一条分散精力的支线。",
+        "next_step_en": "Pick one main goal and drop one side task that scatters your attention.",
+        "reflection_question_zh": "车前一黑一白，你心里有哪两股力在拉扯？",
+        "reflection_question_en": "Two sphinxes, one black and one white, lie ahead; which two pulls are in you?"
       }
     },
     {
@@ -1651,7 +1732,13 @@
           "She wears no armour at all (compare the iron armour of the previous Chariot card): true confidence does not need to be proven by bluffing or being armed to the teeth.",
           "The infinity symbol over her head is the same as the Magician's, but the Magician exerts force outward while Strength draws it inward, hinting that what is tested now is not explosive power but **lasting endurance and emotional steadiness**."
         ],
-        "waite_1910_desc_excerpt": "A woman, over whose head there broods the same symbol of life which we have seen in the card of the Magician, is closing the jaws of a lion. The only point in which this design differs from the conventional presentations is that her beneficent fortitude has already subdued the lion, which is being led by a chain of flowers."
+        "waite_1910_desc_excerpt": "A woman, over whose head there broods the same symbol of life which we have seen in the card of the Magician, is closing the jaws of a lion. The only point in which this design differs from the conventional presentations is that her beneficent fortitude has already subdued the lion, which is being led by a chain of flowers.",
+        "story_tag_zh": "抚狮的白衣人",
+        "story_tag_en": "the white-robed figure with lion",
+        "story_beat_zh": "白衣人弯腰，双手轻托红色雄狮的上下颌，狮子低头贴近，尾巴夹在腿间。",
+        "story_beat_en": "A figure in white bends down and gently holds the jaws of a red lion, which lowers its head close with its tail tucked between its legs.",
+        "story_gist_zh": "有人轻轻托着狮子的嘴",
+        "story_gist_en": "someone gently holds a lion's jaws"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "以柔克刚与内在定力",
@@ -1695,7 +1782,11 @@
         "cross_card_hooks_en": [
           "As a Leo/Fire card, it meets Air (Swords) with wind feeding the flames (very persuasive and commanding, able to win people over with reason); with Water (Cups) beware that emotional waves will test your composure.",
           "When Strength (No. 8, inner taming) comes right after The Chariot (No. 7, outer conquest): if the two appear together, they clearly point to \"you can charge outward, but you must steady your mind inside.\""
-        ]
+        ],
+        "next_step_zh": "写下你最近害怕的一件事和最想要的一件事。",
+        "next_step_en": "Write down one thing you fear and one thing you want this week.",
+        "reflection_question_zh": "如果你心里有头狮子，它在怕什么？",
+        "reflection_question_en": "If a lion lived in you, what would it be afraid of?"
       }
     },
     {
@@ -1836,7 +1927,13 @@
           "He looks down at the lantern, not into the distance, which shows that right now there is no need to worry about the end state three years later; you only need to see the one small step in front of you that can be put into practice.",
           "Waite's original text specifically points out that the Hermit standing high with a lamp is not to keep things to himself, but hints \"the clarity I have reached, you can climb up to as well.\""
         ],
-        "waite_1910_desc_excerpt": "It is a star which shines in the lantern. I have said that this is a card of attainment, and to extend this conception the figure is seen holding up his beacon on an eminence... His beacon intimates that 'where I am, you also may be.'"
+        "waite_1910_desc_excerpt": "It is a star which shines in the lantern. I have said that this is a card of attainment, and to extend this conception the figure is seen holding up his beacon on an eminence... His beacon intimates that 'where I am, you also may be.'",
+        "story_tag_zh": "提灯的灰袍人",
+        "story_tag_en": "the gray-cloaked figure with the lantern",
+        "story_beat_zh": "灰袍人独自站在雪山顶，低头望着高举的提灯，灯里有一颗金色六角星。",
+        "story_beat_en": "A figure in a gray hooded robe stands alone on a snowy peak, holding up a lantern with a golden star inside.",
+        "story_gist_zh": "有人独自在山顶举着灯",
+        "story_gist_en": "someone holds up a lantern alone on a summit"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "主动抽离与定向微光",
@@ -1880,7 +1977,11 @@
         "cross_card_hooks_en": [
           "The Hermit's lantern points left: when he appears at the far right of a three-card spread, it is visually like a lantern bearer shining back on the blind spot or the back of the middle card.",
           "As an Earth card, it is nourished by Water (Cups) (Water and Earth feed each other: quiet healing, sorting out emotions); with Air (Swords) Air and Earth clash (easily falls into the inner friction of overthinking and stagnation)."
-        ]
+        ],
+        "next_step_zh": "回看一件做过的事，写下三条你亲自验证过的经验。",
+        "next_step_en": "Look back at one past project and write three lessons you checked yourself.",
+        "reflection_question_zh": "灯照亮的这一小圈里，你亲眼确认过什么？",
+        "reflection_question_en": "In the small circle this lantern lights, what have you confirmed with your own eyes?"
       }
     },
     {
@@ -2022,7 +2123,13 @@
           "Notice that all four living creatures in the corners hold **open books** (compare card 21, The World, where the books are gone). In a turning period, the most important task is to read the new rules, learn, and review, not to complain about luck.",
           "The hub at the very center of the golden wheel does not move, while the outer ring spins fast. A querent who clings only to the gains and losses of the outer ring (short-term ups and downs, the other person's passing attitude) will inevitably get dizzy. Only by steadying the hub (the long-term bottom line) can they catch the tailwind."
         ],
-        "waite_1910_desc_excerpt": "The symbolic picture stands for the perpetual motion of a fluidic universe and for the flux of human life. The Sphinx is the equilibrium therein. The transliteration of Taro as Rota is inscribed on the wheel, counterchanged with the letters of the Divine Name."
+        "waite_1910_desc_excerpt": "The symbolic picture stands for the perpetual motion of a fluidic universe and for the flux of human life. The Sphinx is the equilibrium therein. The transliteration of Taro as Rota is inscribed on the wheel, counterchanged with the letters of the Divine Name.",
+        "story_tag_zh": "云中的金轮",
+        "story_tag_en": "the golden wheel in the clouds",
+        "story_beat_zh": "刻着字母的金色大轮悬在云间，轮顶坐着持剑的蓝色狮身人面像，一条蛇下滑，犬头生灵往上爬。",
+        "story_beat_en": "A big golden wheel carved with letters hangs among clouds, a blue sphinx with a sword on top, a snake sliding down and a dog-headed creature climbing up.",
+        "story_gist_zh": "有一只大轮悬在半空",
+        "story_gist_en": "there is a big wheel hanging in the sky"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "周期转向与顺势乘风",
@@ -2066,7 +2173,11 @@
         "cross_card_hooks_en": [
           "As a Jupiter Fire card, when it meets Air (Swords), wind feeds the fire (information shifts and the change of direction come very fast). When it meets Water (Cups), emotional swings easily amplify the ups and downs.",
           "When the Wheel of Fortune falls in the center of the spread, it acts directly as a \"pivot of turning\": the cards to its left represent the old cycle that is taking its final bow, and the cards to its right represent the new cycle about to rise."
-        ]
+        ],
+        "next_step_zh": "写下一件不管风向怎么变，你都握得住的本事。",
+        "next_step_en": "Write down one skill that stays yours however things change.",
+        "reflection_question_zh": "轮子上有的往下滑，有的往上爬，你在哪一段？",
+        "reflection_question_en": "Some figures slide down and some climb up the wheel; where are you on it?"
       }
     },
     {
@@ -2208,7 +2319,13 @@
           "Notice that her sword is **held vertically upright** (not swinging, but in a ruling position ready to fall at any moment) and her scale is **perfectly level**. This means the outcome will depend strictly on objective evidence, contract terms, and the real stakes you have accumulated in the past.",
           "Like the High Priestess and the Hierophant, she sits between two pillars, but only she holds a metal blade in her hand. The matter has entered the stage of black-and-white documentation, where clear weighing and accountability are required."
         ],
-        "waite_1910_desc_excerpt": "It will be seen, however, that the figure is seated between pillars, like the High Priestess, and on this account it seems desirable to indicate that the moral principle which deals unto every man according to his works... In conclusion, the pillars of Justice open into one world and the pillars of the High Priestess into another."
+        "waite_1910_desc_excerpt": "It will be seen, however, that the figure is seated between pillars, like the High Priestess, and on this account it seems desirable to indicate that the moral principle which deals unto every man according to his works... In conclusion, the pillars of Justice open into one world and the pillars of the High Priestess into another.",
+        "story_tag_zh": "持剑提秤的坐者",
+        "story_tag_en": "the figure with sword and scales",
+        "story_beat_zh": "红袍人坐在两根石柱和紫幕之间，一手竖举长剑，一手平提金色天平，目光直视前方。",
+        "story_beat_en": "A figure in a red robe sits between two pillars and a purple curtain, one hand holding a sword straight up and the other a level golden scale.",
+        "story_gist_zh": "有人举着剑提着秤端坐",
+        "story_gist_en": "someone sits tall with a sword and scales"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "因果清算与客观裁断",
@@ -2252,7 +2369,11 @@
         "cross_card_hooks_en": [
           "As a Libra Air card, when it meets Fire (Wands), wind feeds the fire (rulings are decisive and action lands quickly). When it meets Earth (Pentacles), Air and Earth clash (friction between principles and ideals and the calculation of practical interests).",
           "If Justice sits right next to The Tower or Death, it often points to a major formal severance (such as divorce, contract termination, dismissal, or a case closed completely)."
-        ]
+        ],
+        "next_step_zh": "用一张白纸列出事实，再写下你该担的那一份。",
+        "next_step_en": "On a blank page, list the facts and then write the share that is yours to own.",
+        "reflection_question_zh": "秤盘一直平着，你往里放过什么？",
+        "reflection_question_en": "The scale hangs level; what have you put in it so far?"
       }
     },
     {
@@ -2394,7 +2515,13 @@
           "Notice that this wood is growing green leaves. This period of waiting that seems like \"wasted time / progress reset to zero\" is not a dead end but a necessary incubation and deep dive.",
           "The whole picture is upside down (compare card 21, The World, with its upright crossed-leg dance pose). The usual routines you now use to solve problems are certain to fail. Only **thinking in reverse** (seeing what you take as a loss as a stop-loss, and seeing the other person's coldness as a filter) will crack the problem."
         ],
-        "waite_1910_desc_excerpt": "It should be noted (1) that the tree of sacrifice is living wood, with leaves thereon; (2) that the face expresses deep entrancement, not suffering; (3) that the figure, as a whole, suggests life in suspension, but life and not death."
+        "waite_1910_desc_excerpt": "It should be noted (1) that the tree of sacrifice is living wood, with leaves thereon; (2) that the face expresses deep entrancement, not suffering; (3) that the figure, as a whole, suggests life in suspension, but life and not death.",
+        "story_tag_zh": "倒挂的青年",
+        "story_tag_en": "the young person hanging upside down",
+        "story_beat_zh": "青年被一只脚系着，倒挂在长着绿叶的木架上，神情安详，头周围有金色光轮。",
+        "story_beat_en": "A young person hangs upside down from a leafy wooden frame by one foot, looking calm with a golden glow around the head.",
+        "story_gist_zh": "有人倒挂着，神情安静",
+        "story_gist_en": "someone hangs upside down looking calm"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "主动悬停与视角倒置",
@@ -2438,7 +2565,11 @@
         "cross_card_hooks_en": [
           "As a pure Water card, when it meets Fire (Wands / The Chariot), there is a strong Water-Fire clash (hurrying to accelerate while being held firmly on pause, which is the most prone to anxiety and frenzy). When it meets Earth (The Hermit / Pentacles), Water and Earth sit comfortably together (it can settle in and polish the fundamentals).",
           "If The Hanged Man is immediately followed by Death (card 13), it means that after the suspension comes a complete shedding and letting go, and the old shell falls away."
-        ]
+        ],
+        "next_step_zh": "把你最笃定的一个前提，倒过来问一遍。",
+        "next_step_en": "Take the one thing you feel surest about and ask the opposite question.",
+        "reflection_question_zh": "倒过来看，你最笃定的那件事是什么样？",
+        "reflection_question_en": "Seen upside down, what does your surest belief look like?"
       }
     },
     {
@@ -2580,7 +2711,13 @@
           "Death has **no scythe at all**. He only carries the white rose banner and walks slowly forward. What truly causes pain is often not \"the ending itself\" but, like the king on the ground clutching his crown or the young woman turning her head away, desperately resisting the farewell.",
           "Of the four mortals, only the small child dares to look up and face Death directly. This reminds the querent not to cling to old titles and old dignity, and that turning the old page with the simplest honesty actually hurts least."
         ],
-        "waite_1910_desc_excerpt": "The mysterious horseman moves slowly, bearing a black banner emblazoned with the Mystic Rose, which signifies life. Between two pillars on the verge of the horizon there shines the sun of immortality. The horseman carries no visible weapon, but king and child and maiden fall before him."
+        "waite_1910_desc_excerpt": "The mysterious horseman moves slowly, bearing a black banner emblazoned with the Mystic Rose, which signifies life. Between two pillars on the verge of the horizon there shines the sun of immortality. The horseman carries no visible weapon, but king and child and maiden fall before him.",
+        "story_tag_zh": "骑白马的骷髅",
+        "story_tag_en": "the skeleton on the white horse",
+        "story_beat_zh": "黑甲骷髅骑着白马向前走，举着绘白花的黑旗，倒地的国王躺在马蹄边，远处两座塔间升着太阳。",
+        "story_beat_en": "A skeleton in black armor rides a white horse carrying a black flag, past a fallen king, while a sun rises between two distant towers.",
+        "story_gist_zh": "有人骑着白马缓缓走过",
+        "story_gist_en": "someone rides slowly past on a white horse"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "彻底断舍与不可逆蜕变",
@@ -2624,7 +2761,11 @@
         "cross_card_hooks_en": [
           "Death advances slowly toward the sun on the right: the neighboring card on the left often clearly names \"the old issue taking its final bow\", and the neighboring card on the right is \"the new form that rises once the ground is cleared\".",
           "As a Scorpio Water card, when it meets Fire (The Tower / Wands), it triggers a violent clash that smashes the old (the change comes very fiercely). When it meets Earth (Pentacles), Water and Earth are steady together (there is an ending, but the remaining assets after the cleanup are clear)."
-        ]
+        ],
+        "next_step_zh": "写下一件已经结束的旧事，并定好告别的日期。",
+        "next_step_en": "Write down one old thing that has ended and set a date to say goodbye to it.",
+        "reflection_question_zh": "旁人有的倒下、有的合掌、有的抬头看，你是哪一个？",
+        "reflection_question_en": "Some people fall, some pray and some look up with curiosity; which one are you?"
       }
     },
     {
@@ -2766,7 +2907,13 @@
           "One foot in water, one foot on land: if you are torn over \"ideals or bread / feelings or interests\", Temperance's answer is not to choose one or the other but to **find the golden mixing ratio of the two**.",
           "Pouring the two cups back and forth takes great patience. This is not a quick-result card, and any impatience or rushing will spill the water."
         ],
-        "waite_1910_desc_excerpt": "It is held to be pouring the essences of life from chalice to chalice. It has one foot upon the earth and one upon waters... A direct path goes up to certain heights on the verge of the horizon, and above there is a great light, through which a crown is seen vaguely."
+        "waite_1910_desc_excerpt": "It is held to be pouring the essences of life from chalice to chalice. It has one foot upon the earth and one upon waters... A direct path goes up to certain heights on the verge of the horizon, and above there is a great light, through which a crown is seen vaguely.",
+        "story_tag_zh": "倒水的天使",
+        "story_tag_en": "the angel pouring water",
+        "story_beat_zh": "红翼天使一脚踩在水里，一脚踏着岸，把水在两只金杯之间倒来倒去，远处山路通向发光的山顶。",
+        "story_beat_en": "A red-winged angel stands with one foot in a pond and one on the shore, pouring water between two golden cups below a glowing peak.",
+        "story_gist_zh": "有人把水倒在两只杯子间",
+        "story_gist_en": "someone pours water between two cups"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "炼金调和与渐进疗愈",
@@ -2810,7 +2957,11 @@
         "cross_card_hooks_en": [
           "As a Sagittarius Fire card, when it meets Water (Cups) it forms \"Water-Fire alchemy\" (unlike an ordinary Water-Fire head-on clash, Temperance carries its own harmonizing nature and can refine intense emotion into gentle insight). When it meets Air (Swords), it favors rational communication that builds consensus.",
           "Appearing right after Death (card 13): if the two appear together, it means that after the complete farewell, one has entered a period of steady repair and integration into a new order."
-        ]
+        ],
+        "next_step_zh": "把两件总在拉扯的事，每天各做一小点。",
+        "next_step_en": "Take two things that keep pulling at each other and do a little of each every day.",
+        "reflection_question_zh": "两只杯子间的水一滴不洒，你哪件事也能这样慢慢来？",
+        "reflection_question_en": "Not a drop spills between the two cups; what in your life could be done this slowly?"
       }
     },
     {
@@ -2952,7 +3103,13 @@
           "Compare card 6, The Lovers: the blue sky and blazing sun of the background become pitch black, the guardian angel becomes a goat demon, and the two trees become the grape tail and flame tail growing on the two people. It prompts you to look directly: **is this strong attraction a love that nourishes you, or an addictive control that pulls you in deeper?**",
           "The Hebrew letter Ayin means \"eye\". What the Devil fears most is not prayer but **opening your eyes and seeing clearly what you fear and what you crave**. Once the illusion is seen through, he instantly loses his power."
         ],
-        "waite_1910_desc_excerpt": "There is a ring in front of the altar, from which two chains are carried to the necks of two figures, male and female... The figures are tailed, to signify the animal nature, but there is human intelligence in the faces, and he who is exalted above them is not to be their master for ever."
+        "waite_1910_desc_excerpt": "There is a ring in front of the altar, from which two chains are carried to the necks of two figures, male and female... The figures are tailed, to signify the animal nature, but there is human intelligence in the faces, and he who is exalted above them is not to be their master for ever.",
+        "story_tag_zh": "蹲黑台的羊角者",
+        "story_tag_en": "the horned creature on the block",
+        "story_beat_zh": "长着蝠翼和羊角的怪物蹲在黑色石台上，台下一男一女颈上套着宽松的铁链，都长着小角和尾巴。",
+        "story_beat_en": "A horned, bat-winged creature crouches on a black stone block, while a man and a woman below wear loose chains around their necks.",
+        "story_gist_zh": "有人颈上套着松松的铁链",
+        "story_gist_en": "someone stands with a loose chain around the neck"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "执念捆绑与自愿枷锁",
@@ -2996,7 +3153,11 @@
         "cross_card_hooks_en": [
           "As a Capricorn Earth card, when it meets Air (Swords), Air and Earth easily clash (knowing it is wrong and understanding all the reasoning, yet the body and habits simply cannot quit). When it meets Fire (The Tower), it foretells that long-suppressed bondage is about to burst apart violently.",
           "Right next to The Tower (card 16): the result of refusing to take off the chains in the Devil is often the external lightning-strike demolition in the next card, The Tower."
-        ]
+        ],
+        "next_step_zh": "写下：如果今天离开，你最舍不得的那一样是什么。",
+        "next_step_en": "Write down what you would miss most if you walked away today.",
+        "reflection_question_zh": "这条链子松得能摘下来，你为什么还戴着？",
+        "reflection_question_en": "The chain is loose enough to lift off; what keeps it on you?"
       }
     },
     {
@@ -3138,7 +3299,13 @@
           "Notice the 22 golden sparks: the moment of collapse is often also the moment a truth held back for a long time finally bursts out (the Hebrew letter Peh = mouth).",
           "Two people fall head down together. If the question is about a relationship or partnership, it means the outer shell that kept both sides looking respectable can no longer be held."
         ],
-        "waite_1910_desc_excerpt": "I agree rather with Grand Orient that it is the ruin of the House of We, when evil has prevailed therein, and above all that it is the rending of a House of Doctrine. I understand the reference is, however, to a House of Falsehood."
+        "waite_1910_desc_excerpt": "I agree rather with Grand Orient that it is the ruin of the House of We, when evil has prevailed therein, and above all that it is the rending of a House of Doctrine. I understand the reference is, however, to a House of Falsehood.",
+        "story_tag_zh": "被雷劈的石塔",
+        "story_tag_en": "the tower struck by lightning",
+        "story_beat_zh": "闪电劈中孤峰上的石塔，塔顶的金冠飞出去，两个人头朝下向下坠落。",
+        "story_beat_en": "A bolt of lightning strikes a stone tower on a lone peak, knocking off its golden crown as two people fall head first through the air.",
+        "story_gist_zh": "有人头朝下往下掉",
+        "story_gist_en": "someone falls head first from a tower"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "虚假结构的强制瓦解与真相爆破",
@@ -3182,7 +3349,11 @@
         "cross_card_hooks_en": [
           "As a strong Mars Fire card, when The Tower meets Water (Cups), it forms a Water-Fire clash (extremely violent emotional upheaval). When it meets Air (Swords), wind feeds the fire (a verbal clash or sudden news detonates in an instant).",
           "The card that follows The Tower is extremely important: it directly shows what truly remains after the collapse has cleared the ground."
-        ]
+        ],
+        "next_step_zh": "写下一份备用方案，并列出你要止损的一件事。",
+        "next_step_en": "Write a backup plan and name one loss you will stop here.",
+        "reflection_question_zh": "这座塔没有门，你一直躲在里面守着什么？",
+        "reflection_question_en": "This tower has no door; what have you been guarding inside it?"
       }
     },
     {
@@ -3324,7 +3495,13 @@
           "See how she pours into the water and also onto the ground, and the water finally flows back into the pond. It means that now is not the time to be stingy or to calculate too tightly. Sharing your expertise, creativity, or good intentions sincerely will in turn create a positive flow back to you.",
           "The stars in the sky are very bright but far from the ground. The Star stands for **the right general direction, good reputation, and long-term healing**, not instant riches tomorrow."
         ],
-        "waite_1910_desc_excerpt": "A great, radiant star of eight rays, surrounded by seven lesser stars--also of eight rays. The female figure in the foreground is entirely naked. Her left knee is on the land and her right foot upon the water. She pours Water of Life from two great ewers, irrigating sea and land."
+        "waite_1910_desc_excerpt": "A great, radiant star of eight rays, surrounded by seven lesser stars--also of eight rays. The female figure in the foreground is entirely naked. Her left knee is on the land and her right foot upon the water. She pours Water of Life from two great ewers, irrigating sea and land.",
+        "story_tag_zh": "跪池边的倒水人",
+        "story_tag_en": "the figure kneeling by the pond",
+        "story_beat_zh": "赤身的人跪在池边，两手各拿一只水壶，一壶倒进池里，一壶浇在草地上，头顶有八颗星。",
+        "story_beat_en": "A bare figure kneels at a pond's edge with a jug in each hand, pouring one into the water and one onto the grass under eight stars.",
+        "story_gist_zh": "有人在星空下往池里倒水",
+        "story_gist_en": "someone pours water into a pond under the stars"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "劫后澄明与赤诚愿景",
@@ -3368,7 +3545,11 @@
         "cross_card_hooks_en": [
           "The Star faces left and lowers her head to pour water. If The Tower or Three or Five of Swords is immediately to the left, it looks as if she is personally washing and healing the old wounds on the left with living water.",
           "As an Aquarius Air card, when it meets Fire (Wands / The Sun), wind feeds the fire (ideals quickly turn into striking action and public visibility). When it meets Earth (Pentacles), more work is needed to break the lofty blueprint down into real steps."
-        ]
+        ],
+        "next_step_zh": "把一件你做完的作品，拿给一个人看。",
+        "next_step_en": "Show one finished piece of your work to one person.",
+        "reflection_question_zh": "你手里的水壶，现在在浇灌什么？",
+        "reflection_question_en": "What is the jug in your hands watering today?"
       }
     },
     {
@@ -3510,7 +3691,13 @@
           "Notice the yellow path on the ground: though thin and winding, it **runs clearly all the way to the distant mountains**! It hints that even if the fog is heavy now and the ending cannot be seen, do not panic and run around in place. Just take the short stretch you can see on solid ground, and you can pass through the twin towers.",
           "The dog on the left and the wolf on the right only bark at the moon and do not actually lunge to bite at the road. Often what frightens you is not real disaster but the fear you have blown up in your own imagination."
         ],
-        "waite_1910_desc_excerpt": "The path between the towers is the issue into the unknown. The dog and wolf are the fears of the natural mind in the presence of that place of exit, when there is only reflected light to guide it... It illuminates our animal nature... crawling from the abyss of water to the land."
+        "waite_1910_desc_excerpt": "The path between the towers is the issue into the unknown. The dog and wolf are the fears of the natural mind in the presence of that place of exit, when there is only reflected light to guide it... It illuminates our animal nature... crawling from the abyss of water to the land.",
+        "story_tag_zh": "爬出池塘的螯虾",
+        "story_tag_en": "the crayfish leaving the pond",
+        "story_beat_zh": "夜里无人的野地上，一只螯虾爬出水池，路两边有一只狗和一只狼对着月亮叫，路通向远山。",
+        "story_beat_en": "A crayfish crawls out of a pond on an empty night field onto a winding road, with a dog and a wolf howling at the moon beside it.",
+        "story_gist_zh": "有一条路通向夜里的远山",
+        "story_gist_en": "there is a road leading to distant night hills"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "迷雾投影与潜流试探",
@@ -3554,7 +3741,11 @@
         "cross_card_hooks_en": [
           "As a Pisces Water card, when it meets Fire (Wands / The Sun), it can help dispel the fog or trigger anxious agitation (if The Sun is immediately to its right, it is a very strong sign of clouds parting to reveal the sun). When it meets Air (Seven of Swords / Nine of Swords), it clearly amplifies the risk of deception or insomniac drain.",
           "The two grey towers in The Moon echo the twin towers in the distance of Death (card 13): pass through the fog and the twin towers, and the truth comes out."
-        ]
+        ],
+        "next_step_zh": "写下最怕的事，再圈出其中已经发生的事实。",
+        "next_step_en": "Write down what you fear most, then circle only the parts that have actually happened.",
+        "reflection_question_zh": "夜里这条路看不远，你脑子里补上了什么？",
+        "reflection_question_en": "You can only see part of this road at night; what has your mind filled in?"
       }
     },
     {
@@ -3696,7 +3887,13 @@
           "Notice the **red plume on the child's head, exactly the same as The Fool's**. The Fool is innocence before the adventure. The Sun is the \"clear sincerity\" won back after passing through every dark night and The Tower.",
           "Because the sun overhead shines so directly with no shadow, any small secret hidden in the dark, any false affection, or any inflated data **is exposed instantly** before The Sun and cannot be hidden."
         ],
-        "waite_1910_desc_excerpt": "The naked child mounted on a white horse and displaying a red standard... coming out from the walled garden of the sensitive life and passing on the journey home... The sun is that of consciousness in the spirit - the direct as the antithesis of the reflected light."
+        "waite_1910_desc_excerpt": "The naked child mounted on a white horse and displaying a red standard... coming out from the walled garden of the sensitive life and passing on the journey home... The sun is that of consciousness in the spirit - the direct as the antithesis of the reflected light.",
+        "story_tag_zh": "骑白马的孩童",
+        "story_tag_en": "the child on the white horse",
+        "story_beat_zh": "戴红羽的孩童张开双臂骑着白马，举着橙色大旗，矮墙后的向日葵都朝着孩子。",
+        "story_beat_en": "A child wearing a red feather rides a white horse with arms wide and an orange banner raised, as sunflowers behind a low wall face the child.",
+        "story_gist_zh": "有人张开双臂骑着马",
+        "story_gist_en": "someone rides a horse with arms wide open"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "无蔽清明与坦荡绽放",
@@ -3740,7 +3937,11 @@
         "cross_card_hooks_en": [
           "As a pure Sun Fire card, it has a very strong \"warming and illuminating effect\". When it sits next to The Moon, Nine of Swords, or Five of Cups, it can greatly dilute the gloom and point to a clear way back to warmth.",
           "When it meets Air (Swords), wind feeds the fire (the truth comes out and communication is smooth). When it meets Water (Cups), watch for emotions running too hot or a drop from over-high expectations."
-        ]
+        ],
+        "next_step_zh": "找个机会，直接说出你真正想要的一样东西。",
+        "next_step_en": "Take a chance this week to say plainly one thing you really want.",
+        "reflection_question_zh": "花都朝着孩子，你最想让谁看见你的成果？",
+        "reflection_question_en": "The flowers all face the child; who do you most want to see your work?"
       }
     },
     {
@@ -3873,7 +4074,13 @@
           "Everyone in the coffins rises **naked, carrying no possessions**. To answer the higher call and get a second spring, you must leave the old resentment, old titles, and old attachments in the box and come ashore travelling light.",
           "Note how the trumpet's sound lines strike straight down. You have in fact already heard that voice inside (time to change careers, take a stand, make the decision). You can no longer keep pretending to sleep."
         ],
-        "waite_1910_desc_excerpt": "The great angel is here encompassed by clouds, but he blows his bannered trumpet, and the cross as usual is displayed on the banner. The dead are rising from their tombs... It is the card which registers the accomplishment of the great work of transformation in answer to the summons of the Supernal."
+        "waite_1910_desc_excerpt": "The great angel is here encompassed by clouds, but he blows his bannered trumpet, and the cross as usual is displayed on the banner. The dead are rising from their tombs... It is the card which registers the accomplishment of the great work of transformation in answer to the summons of the Supernal.",
+        "story_tag_zh": "吹号的天使",
+        "story_tag_en": "the angel blowing the trumpet",
+        "story_beat_zh": "红翼天使在云上吹着挂红十字旗的金号，海上石棺里灰白色的人纷纷站起，举起手臂。",
+        "story_beat_en": "A red-winged angel in the clouds blows a golden trumpet hung with a red-cross flag, while gray figures in coffins on the sea stand and raise their arms.",
+        "story_gist_zh": "有人从棺材里站起来",
+        "story_gist_en": "someone stands up out of a coffin on the sea"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "终局复盘与使命唤醒",
@@ -3917,7 +4124,11 @@
         "cross_card_hooks_en": [
           "As a pure Fire card, with Air (Swords) the wind feeds the fire (a sudden key message, a review result, or a single sentence that wakes the dreamer). With Earth (Pentacles), it helps turn the awakening into a real career leap or an asset reckoning.",
           "Judgement (No. 20) sits right next to The World (No. 21). If the two appear together, it is a very strong signal of \"passing the big exam, the old chapter closing perfectly, and stepping into a whole new cycle\"."
-        ]
+        ],
+        "next_step_zh": "写下一条教训，再写一句对过去的自己说的原谅。",
+        "next_step_en": "Write one lesson from the past, then one line of forgiveness to your earlier self.",
+        "reflection_question_zh": "号角响起，你准备好站起来了吗？",
+        "reflection_question_en": "The trumpet sounds and the figures rise; are you ready to stand up?"
       }
     },
     {
@@ -4059,7 +4270,13 @@
           "Note that her gaze **turns to the left of the picture** while her body is poised at the centre of the wreath. It is both a look back in homage to the long effort so far, and a reminder not to get so attached to the comfort zone of what you just achieved that you forget the wreath is really a door to the next new adventure.",
           "Her hands hold two of the same white wands as the Magician, and the ruling planet is **Saturn**. This shows the completion did not fall from the sky. It is a solid delivery earned by getting through every test of time and the shaping of structure."
         ],
-        "waite_1910_desc_excerpt": "It represents also the perfection and end of the Cosmos, the secret which is within it... the state of the restored world when the law of manifestation shall have been carried to the highest degree of natural perfection."
+        "waite_1910_desc_excerpt": "It represents also the perfection and end of the Cosmos, the secret which is within it... the state of the restored world when the law of manifestation shall have been carried to the highest degree of natural perfection.",
+        "story_tag_zh": "花环里的舞者",
+        "story_tag_en": "the dancer inside the wreath",
+        "story_beat_zh": "舞者在绿叶花环中间腾跃，双手各拿一根白杖，回头望向一侧，四角云里各有一个守护者。",
+        "story_beat_en": "A dancer leaps inside a green wreath holding a white wand in each hand and looking back over a shoulder, with four creatures in clouds at the corners.",
+        "story_gist_zh": "有人在花环里轻轻起舞",
+        "story_gist_en": "someone dances lightly inside a wreath"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "周期大成与圆满跃迁",
@@ -4103,7 +4320,11 @@
         "cross_card_hooks_en": [
           "The dancer looks back to the left. The neighbouring card on the left often sums up \"the final lesson that made this great achievement possible\". If The Fool or an Ace is right next to it on the right, it is a perfect \"ending is a new beginning\".",
           "As a Saturn, Earth card: with Water (Cups) it is nourished by water and earth (emotional and real-world fulfilment together). With Air (Swords), guard against nitpicking in the closing stage that breaks the overall flow."
-        ]
+        ],
+        "next_step_zh": "写下这一段路最大的伤和最大的收获，当作结业。",
+        "next_step_en": "Write down the biggest scar and the biggest gain from this stretch, as your closing ceremony.",
+        "reflection_question_zh": "回头看一眼，你最想带走的是什么？",
+        "reflection_question_en": "Looking back over your shoulder, what do you most want to keep?"
       }
     },
     {
@@ -4232,7 +4453,13 @@
           "The eight loose Yod-shaped floating leaves are a highly recognisable clairvoyant clue. If the querent is in a burst of inspiration, they must immediately seize the single most central thing and ground it, or the flame will soon scatter.",
           "The cloud is on the right of the picture and the distant castle on the left. If the card next to it on the left is an action card or an Earth card, the spark can truly lead to grounded achievement. If the left card is a procrastination or draining card, it easily becomes a three-minute enthusiasm."
         ],
-        "waite_1910_desc_excerpt": "A hand issuing from a cloud grasps a stout wand or club."
+        "waite_1910_desc_excerpt": "A hand issuing from a cloud grasps a stout wand or club.",
+        "story_tag_zh": "云中握权杖的手",
+        "story_tag_en": "the hand holding the sprouting wand",
+        "story_beat_zh": "一只发光的手从云里伸出来，握着一根冒出嫩叶的木杖，远处山顶有座白色城堡。",
+        "story_beat_en": "A glowing hand reaches out of a cloud holding a wooden staff sprouting leaves, with a white castle on a distant hilltop and a river below.",
+        "story_gist_zh": "有一只手从云里递出木杖",
+        "story_gist_en": "there is a hand offering a leafy staff"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "原始创生火花与待接的火把",
@@ -4276,7 +4503,11 @@
         "cross_card_hooks_en": [
           "As the root of pure Fire, with Air (Swords) the wind feeds the fire (ideas ferment extremely fast, but watch for a loose tongue or thinking too fast). With Water (Cups) it forms a Water-versus-Fire clash (passion and emotional sensitivity pull against each other).",
           "If it appears with the Ten of Wands or a Pentacles card, the current problem is not a lack of inspiration but the need to connect this new spark to real resources, or to put down old baggage first."
-        ]
+        ],
+        "next_step_zh": "给刚冒出的点子做一个最小试做版，本周给人看。",
+        "next_step_en": "Build the smallest possible trial version of your new idea and show it to someone this week.",
+        "reflection_question_zh": "杖上刚长出嫩叶，你想让它先长成什么？",
+        "reflection_question_en": "This staff has just sprouted leaves; what do you want it to grow into?"
       }
     },
     {
@@ -4415,7 +4646,13 @@
           "Note the hidden thread Waite points out: \"the sadness of Alexander the Great holding the whole world\". The sky in the picture is grey-white, not bright yellow, hinting that the querent may not lack present conditions at all, but is caught in faint boredom and anxiety precisely because \"guarding the city already held still feels like not enough\".",
           "He holds a globe in one hand and a wand in the other, while his feet stand firmly on the inner side of the battlement. This is the classic \"working-out / planning phase\". The real departure waits until the Three of Wands."
         ],
-        "waite_1910_desc_excerpt": "A tall man looks from a battlemented roof over sea and shore; he holds a globe in his right hand, while a staff in his left rests on the battlement; another is fixed in a ring. The Rose and Cross and Lily should be noticed on the left side."
+        "waite_1910_desc_excerpt": "A tall man looks from a battlemented roof over sea and shore; he holds a globe in his right hand, while a staff in his left rests on the battlement; another is fixed in a ring. The Rose and Cross and Lily should be noticed on the left side.",
+        "story_tag_zh": "握杖托地球的人",
+        "story_tag_en": "the figure with wand and globe",
+        "story_beat_zh": "红帽人站在城垛上，一手托着小地球仪望向蓝色的海，身后另一根木杖被铁环扣在墙上。",
+        "story_beat_en": "A figure in a red hat on a castle wall holds a small globe and gazes at the sea, with a staff bolted to the wall behind.",
+        "story_gist_zh": "有人站在高处望着大海",
+        "story_gist_en": "someone stands high up gazing at the sea"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "城垛上的战略远眺与跨界抉择",
@@ -4459,7 +4696,11 @@
         "cross_card_hooks_en": [
           "The figure looks out to the left. In a spread, the left neighbouring card directly reveals whether the new territory he watches is an opportunity or a hidden reef. The right neighbouring card corresponds to the existing chips locked behind him by the iron ring.",
           "A progressive chain of Aries Fire: Two of Wands is choosing the route from the battlement, and Three of Wands is the ship already out at sea. If the two appear together, the decision will soon land in execution."
-        ]
+        ],
+        "next_step_zh": "把你的规划写成一张带日期的时间表。",
+        "next_step_en": "Turn your plan into a schedule with real dates on it.",
+        "reflection_question_zh": "身后有屋有田，面前是海，你今天望着哪边？",
+        "reflection_question_en": "Fields and houses lie behind, the sea ahead; which way are you looking today?"
       }
     },
     {
@@ -4588,7 +4829,13 @@
           "The figure has his back fully to the viewer. You cannot see his expression, which shows that the success of this matter does not hinge on the passing emotions of the moment but on \"a longer time cycle and a farther geographic/market boundary\".",
           "Note that the ships at sea are small and far from shore. The results are already on the way but not yet moved into the warehouse. Right now, the thing to avoid most is recalling the fleet halfway out of impatience."
         ],
-        "waite_1910_desc_excerpt": "A calm, stately personage, with his back turned, looking from a cliff's edge at ships passing over the sea. Three staves are planted in the ground, and he leans slightly on one of them."
+        "waite_1910_desc_excerpt": "A calm, stately personage, with his back turned, looking from a cliff's edge at ships passing over the sea. Three staves are planted in the ground, and he leans slightly on one of them.",
+        "story_tag_zh": "扶杖望船的人",
+        "story_tag_en": "the figure watching the ships",
+        "story_beat_zh": "红袍人背对观者站在崖顶，手扶插在地上的木杖，望着金色海面上的三艘帆船。",
+        "story_beat_en": "A figure in a red robe stands on a cliff with their back turned, a hand on a planted staff, watching three sailboats on a golden sea.",
+        "story_gist_zh": "有人在崖顶望着远处的船",
+        "story_gist_en": "someone watches ships from a cliff top"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "根基既立的远航与扩张回音",
@@ -4632,7 +4879,11 @@
         "cross_card_hooks_en": [
           "The three ships are spread to the left and right below the cliff. If a Pentacles card or the Six of Wands is right next to it on the right, the distant layout will bring real gains and triumph. If a Swords card or a reversed Earth card is next to it, check cooperation terms and delivery delays in advance.",
           "The exalted Sun in Aries gives it a strong yang, outward-spreading force. With Air (Swords) it speeds up information flow and the closing of negotiations. Too many Water (Cups) cards beside it easily slow expansion through emotional hesitation."
-        ]
+        ],
+        "next_step_zh": "写下一个你三年后想到达的地方。",
+        "next_step_en": "Write down one place you want to reach in three years.",
+        "reflection_question_zh": "海上三艘船正驶向远岸，你的船往哪儿开？",
+        "reflection_question_en": "Three ships sail toward a far shore; where is yours headed?"
       }
     },
     {
@@ -4761,7 +5012,13 @@
           "Note the bridge at lower right and the empty space in front of the flower gate. It is a visual passage that \"invites you in\". Do not be so used to tense fighting that you stand outside the door doubting even when it is time to enjoy your results and accept the welcome.",
           "The crowd gathers before the manor in the background, showing that the joy of this matter is not for enjoying behind closed doors. It suits public sharing, a shared meal, a signing ceremony, or joining a circle of like-minded people."
         ],
-        "waite_1910_desc_excerpt": "From the four great staves planted in the foreground there is a great garland suspended; two female figures uplift nosegays; at their side is a bridge over a moat, leading to an old manorial house."
+        "waite_1910_desc_excerpt": "From the four great staves planted in the foreground there is a great garland suspended; two female figures uplift nosegays; at their side is a bridge over a moat, leading to an old manorial house.",
+        "story_tag_zh": "杖下举花束的人",
+        "story_tag_en": "the people with bouquets and staffs",
+        "story_beat_zh": "四根木杖撑着花果花环，花环后两个戴花冠的人高举花束，远处有座红顶石城堡。",
+        "story_beat_en": "Four staffs hold up a garland of flowers and fruit, with two people in flower crowns raising bouquets in front of a stone castle.",
+        "story_gist_zh": "有人举着花束在庆贺",
+        "story_gist_en": "someone raises a bouquet in celebration"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "阶段圆满的华盖与归属庆典",
@@ -4805,7 +5062,11 @@
         "cross_card_hooks_en": [
           "As the most stable Fire card, with an earthy, balanced structure, with Earth (Pentacles) it can turn the celebration into a lasting material foundation. If it sits next to the Five of Wands or the Five of Swords, it hints \"the celebration has not ended and competition has arrived\".",
           "Venus in Aries makes it very good at breaking the ice and creating atmosphere. If it resonates with Cups cards, interpersonal and emotional flow is very smooth."
-        ]
+        ],
+        "next_step_zh": "办一个小庆祝，肯定自己已经走过的路。",
+        "next_step_en": "Hold a small celebration to acknowledge how far you have already come.",
+        "reflection_question_zh": "你上一次像他们这样庆祝是什么时候？",
+        "reflection_question_en": "When did you last celebrate the way the people under this garland do?"
       }
     },
     {
@@ -4935,7 +5196,13 @@
           "Five people in five clashing outfits, and the one in blue polka dots in the foreground is even swinging with their back to us. Check your own team, relationship, or inner mind: are there five conflicting thoughts or stakeholders with no one setting rules?",
           "Compared with the cold cruelty and humiliation of the Five of Swords, the Five of Wands is open noise and trial. The one who wins this melee and establishes order can mount the white horse of the Six of Wands next."
         ],
-        "waite_1910_desc_excerpt": "A posse of youths, who are brandishing staves, as if in sport or strife. It is mimic warfare..."
+        "waite_1910_desc_excerpt": "A posse of youths, who are brandishing staves, as if in sport or strife. It is mimic warfare...",
+        "story_tag_zh": "挥杖混战的五人",
+        "story_tag_en": "the five youths with staffs",
+        "story_beat_zh": "五个衣着各异的青年在土坡上挥着萌芽权杖，杖在半空交错。",
+        "story_beat_en": "Five young people in mismatched clothes swing leafy staffs at each other on a bumpy hill under a clear blue sky.",
+        "story_gist_zh": "有人在土坡上挥杖混战",
+        "story_gist_en": "someone swings a staff in a crowded scuffle"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "无裁判的混战与多方自我摩擦",
@@ -4979,7 +5246,11 @@
         "cross_card_hooks_en": [
           "As a Fire card numbered 5 (the severe Sephirah), with Air (Swords) the wind feeds the fire and verbal arguments escalate fast. With Earth (Pentacles) it more often points to concrete profit-sharing, budget fights, or real-world thresholds.",
           "If followed by the Six of Wands or The Emperor, it means you can bring order to this melee and stand out. If followed by the Nine or Ten of Wands, it warns that a pointless tug-of-war is wearing down your energy."
-        ]
+        ],
+        "next_step_zh": "写下脑子里互相冲突的几个目标，给它们排个先后。",
+        "next_step_en": "Write down the goals that are pulling against each other, then put them in order of priority.",
+        "reflection_question_zh": "杖在半空乱挥，谁真的被打中了？",
+        "reflection_question_en": "All those staffs are swinging, but has anyone actually been hit?"
       }
     },
     {
@@ -5108,7 +5379,13 @@
           "Look closely: the horse's green cloth covers its legs entirely. Many experienced picture-reading readers point out that the Six of Wands values \"being seen and surrounded by applause\". The querent should ask themselves whether they are pursuing real, solid work or are in a hurry to get others' envy.",
           "From the five-person melee of the Five of Wands to one rider on a horse escorted by five on foot in the Six of Wands, this is the direct sequel of \"winning the contest and establishing your leadership position\"."
         ],
-        "waite_1910_desc_excerpt": "A laurelled horseman bears one staff adorned with a laurel crown; footmen with staves are at his side."
+        "waite_1910_desc_excerpt": "A laurelled horseman bears one staff adorned with a laurel crown; footmen with staves are at his side.",
+        "story_tag_zh": "戴桂冠的骑马人",
+        "story_tag_en": "the rider with the laurel wreath",
+        "story_beat_zh": "戴桂冠的红袍骑士骑白马前行，举着系了桂冠的权杖，五人举杖跟随。",
+        "story_beat_en": "A rider in a red robe and laurel wreath moves ahead on a white horse, holding up a wreathed staff while five people with staffs follow.",
+        "story_gist_zh": "有人骑马被举杖的人簇拥",
+        "story_gist_en": "someone rides a white horse among staff-bearers"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "公开凯旋的桂冠与众目睽睽的荣光",
@@ -5152,7 +5429,11 @@
         "cross_card_hooks_en": [
           "The knight moves forward to the right. The card immediately to the right in the spread directly decides whether after this triumph you \"press the advantage\" or \"hit a block at the peak\".",
           "As a Fire card of the Tiphareth solar core, with Air (Swords) it greatly helps spreading the word and making a name. With too many reversed Water cards it warns that vanity or emotional blackmail is mixed into the feelings."
-        ]
+        ],
+        "next_step_zh": "说出一件你这周凭本事做成的事，再点名感谢一个帮过你的人。",
+        "next_step_en": "Say out loud one thing you earned this week, and thank by name one person who helped.",
+        "reflection_question_zh": "如果有人给你戴上桂冠，你想让大家看见哪件事？",
+        "reflection_question_en": "If someone placed a wreath on you today, what would you want people to notice you did?"
       }
     },
     {
@@ -5281,7 +5562,13 @@
           "Six sticks reach up from below, yet not a single enemy's face is visible. First verify whether what presses on you is real, armed opponents, or trivial demands from all sides, peer pressure, or hostility you have imagined.",
           "His body faces forward, and his gaze and the lean of his stick are fixed on the **lower right**. In a spread, the card next to it on the right is often the main source of pressure or the negotiating opponent."
         ],
-        "waite_1910_desc_excerpt": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below."
+        "waite_1910_desc_excerpt": "A young man on a craggy eminence brandishing a staff; six other staves are raised towards him from below.",
+        "story_tag_zh": "守在山顶的青年",
+        "story_tag_en": "the youth on the hilltop",
+        "story_beat_zh": "绿衣青年双脚分开站在山顶，双手握杖压住从下方刺来的六根权杖，脚上的两只鞋不一样。",
+        "story_beat_en": "A young person in green stands with feet apart on a hilltop, gripping a staff against six staffs thrusting up from below, wearing two different shoes.",
+        "story_gist_zh": "有人站在山顶挡住刺来的杖",
+        "story_gist_en": "someone holds a hilltop against thrusting staffs"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "高地据守的孤勇与仓促迎战",
@@ -5325,7 +5612,11 @@
         "cross_card_hooks_en": [
           "The figure's gaze and the edge of attack and defence point to the lower right. If a Six of Wands or Pentacles card is on the right, you are defending existing gains and interests. If a Swords card is on the right, it is mostly a sharp-tongued review, debate, or public-opinion pressure.",
           "A Fire card numbered 7 with Air (Swords) easily turns into fierce debate. With Water (Cups) it warns you not to mistake emotional defensiveness for standing on principle."
-        ]
+        ],
+        "next_step_zh": "列出你要守住的一条底线，再写两个支撑它的事实。",
+        "next_step_en": "List one line you want to hold, and write two facts that support it.",
+        "reflection_question_zh": "身后就是崖边，你守着的这块地有多重要？",
+        "reflection_question_en": "With a cliff behind you, how much does the ground you are guarding really matter?"
       }
     },
     {
@@ -5454,7 +5745,13 @@
           "There is not a single human figure in the card. This says the matter is now running faster than people's mental readiness. Stop trying to micromanage every detail. The key is \"be ready for the landing and an immediate response\".",
           "The card right next to the Eight of Wands on the **right** in the spread is the landing point these eight fast-flying wands are about to crash into or set off!"
         ],
-        "waite_1910_desc_excerpt": "The card represents motion through the immovable-a flight of wands through an open country; but they draw to the term of their course. That which they signify is at hand; it may be even on the threshold."
+        "waite_1910_desc_excerpt": "The card represents motion through the immovable-a flight of wands through an open country; but they draw to the term of their course. That which they signify is at hand; it may be even on the threshold.",
+        "story_tag_zh": "飞过河谷的杖",
+        "story_tag_en": "the eight flying staffs",
+        "story_beat_zh": "八根带嫩叶的权杖并排斜飞向下方的河谷，最低一根的杖尖快碰到河岸。",
+        "story_beat_en": "Eight leafy staffs fly side by side across the sky toward a river valley, the lowest one nearly touching the bank.",
+        "story_gist_zh": "有八根杖并排飞向河谷",
+        "story_gist_en": "there are eight staffs flying toward a valley"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "离弦直达的高速推进与即时讯号",
@@ -5498,7 +5795,11 @@
         "cross_card_hooks_en": [
           "A very strong rightward vector (upper left to lower right): in any linear spread, the Eight of Wands pushes the factors on its left at very high speed onto the outcome of the card on its right.",
           "Mercury plus Sagittarius and the Fire element make it resonate strongly with Air (Swords) (information explosions, efficient signing, quick decisions). With Earth (Pentacles) it shows the friction of \"wanting speed, but real-world procedures are slow\"."
-        ]
+        ],
+        "next_step_zh": "清掉一件拖着没做的小事，再回复一条等了你很久的消息。",
+        "next_step_en": "Clear one small task you have been putting off, and answer one message that has been waiting.",
+        "reflection_question_zh": "杖就要落地了，你手里有什么事也快到了？",
+        "reflection_question_en": "These staffs are about to land. What of yours is also almost there?"
       }
     },
     {
@@ -5628,7 +5929,13 @@
           "His body faces forward, but his eyes look warily to the **left of the picture** (which often represents the past or old pain). If a Swords or loss card sits right next to him on the left, he is jumping at shadows after the last bitter defeat. But once he gets through this psychological barrier, the finish line is only one step away.",
           "The eight Wands behind him are packed as densely as iron bars. While protecting yourself, do not shut out the people who truly want to help you."
         ],
-        "waite_1910_desc_excerpt": "The figure leans upon his staff and has an expectant look, as if awaiting an enemy. Behind are eight other staves--erect, in orderly disposition, like a palisade."
+        "waite_1910_desc_excerpt": "The figure leans upon his staff and has an expectant look, as if awaiting an enemy. Behind are eight other staves--erect, in orderly disposition, like a palisade.",
+        "story_tag_zh": "缠绷带的守卫",
+        "story_tag_en": "the bandaged guard",
+        "story_beat_zh": "头缠白绷带的人双手握着一根权杖，警惕地侧目，身后竖着八根权杖像栅栏。",
+        "story_beat_en": "A person with a bandaged head grips one staff and glances warily to the side, with eight staffs standing in a row behind like a fence.",
+        "story_gist_zh": "有人缠着绷带守在杖栅栏前",
+        "story_gist_en": "someone with a bandaged head guards a staff fence"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "带伤守垒的惊人韧性与过度戒备",
@@ -5672,7 +5979,11 @@
         "cross_card_hooks_en": [
           "Eyes fixed sideways to the left: if the left side is the past position or a trauma card (such as Three of Swords, The Tower, Five of Cups), the current heavy guardedness comes almost entirely from the shadow of that history on the left.",
           "Moon in Sagittarius (Yesod) gives it strong instinctive intuition. Placed beside too many Water cards (Cups), it easily turns into sensitive, suspicious emotional drain; meeting Earth (Pentacles), it turns into very steady long-term resilience under pressure."
-        ]
+        ],
+        "next_step_zh": "写下现在还真实存在的危险，划掉已经过去的。",
+        "next_step_en": "Write down the dangers that still exist today, and cross out the ones that have already passed.",
+        "reflection_question_zh": "栅栏外一片安宁，你还在防着什么？",
+        "reflection_question_en": "The land beyond the fence is calm. What are you still guarding against?"
       }
     },
     {
@@ -5802,7 +6113,13 @@
           "His head is completely blocked by the sticks. When the Ten of Wands appears, the querent is often already in a state where 'tactical diligence covers a strategic blind spot': so busy that there is no time to look up and check whether the goal is still there or still worth it.",
           "Note the stern annotation in Waite's original text: it represents not only the oppression of toil but also 'the oppression of success and wealth itself', for example being short of breath under what you sought yourself after a promotion, a flood of business orders, or taking on a big account."
         ],
-        "waite_1910_desc_excerpt": "A man oppressed by the weight of the ten staves which he is carrying."
+        "waite_1910_desc_excerpt": "A man oppressed by the weight of the ten staves which he is carrying.",
+        "story_tag_zh": "抱着十根杖的人",
+        "story_tag_en": "the person carrying ten staffs",
+        "story_beat_zh": "穿橘衣的人弯腰抱着十根粗杖往前走，头被杖挡住，不远处有红顶小镇。",
+        "story_beat_en": "A person in an orange tunic bends forward carrying ten long staffs that hide the face, with a red-roofed town not far ahead.",
+        "story_gist_zh": "有人抱着一大捆杖往前挪",
+        "story_gist_en": "someone hugs a huge bundle of staffs and shuffles forward"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "超载独扛的盲行与责任压顶",
@@ -5846,7 +6163,11 @@
         "cross_card_hooks_en": [
           "The man plods toward the town on the right with his head down. If a Pentacles card or The World sits right beside it on the right, getting through this last delivery stretch will indeed pay off. If the Nine of Swords (specifically flagged as a warning in Waite's original text) sits right beside it on the right, anxiety and overwork will directly destroy results that could otherwise have been achieved.",
           "Saturn in Sagittarius plus Malkuth leaves its fire heavily suppressed by Earth: too many Earth cards (Pentacles) deepen the sense of stiff drudgery, while Air (Swords) suggests breaking the deadlock by analysing rationally and dividing responsibility through communication."
-        ]
+        ],
+        "next_step_zh": "列出你扛着的所有事，选一件交给别人。",
+        "next_step_en": "List everything you are carrying, then hand one item to someone else.",
+        "reflection_question_zh": "杖堆得挡住了脸，哪一根可以先放下？",
+        "reflection_question_en": "The staffs hide the carrier's face. Which one could you put down first?"
       }
     },
     {
@@ -5981,7 +6302,13 @@
           "The figure looks up toward the **upper right** at the tip of the Wand. If a project or opportunity card sits right beside it on the right of the spread, it means the querent (or a young person or new message) is full of curiosity and enthusiasm about that matter on the right.",
           "The whole desert is barren, and only the Wand in his hand is sprouting. It means that even if the outer environment looks dry, this new idea or news still holds fresh vitality ready to break through the soil."
         ],
-        "waite_1910_desc_excerpt": "In a scene similar to the former, a young man stands in the act of proclamation. He is unknown but faithful, and his tidings are strange."
+        "waite_1910_desc_excerpt": "In a scene similar to the former, a young man stands in the act of proclamation. He is unknown but faithful, and his tidings are strange.",
+        "story_tag_zh": "持杖的侍从",
+        "story_tag_en": "the page with the staff",
+        "story_beat_zh": "戴白帽插红羽的青年站在沙地上，抬头看手里权杖冒出的嫩叶。",
+        "story_beat_en": "A young person in a white hat with a red feather stands on sand and looks up at the green leaves sprouting from the staff.",
+        "story_gist_zh": "有人在沙地上抬头看杖上的嫩叶",
+        "story_gist_en": "someone looks up at new leaves on a staff"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "赤诚好奇的火种信使与初探试水",
@@ -6025,7 +6352,11 @@
         "cross_card_hooks_en": [
           "Facing and looking up to the upper right: the neighbouring card on the right of the spread often reveals what this 'new message' or 'new interest' actually is.",
           "The Earth-of-Fire quality means that meeting Earth (Pentacles) lets curiosity be trained into real skill, while meeting too many reversed Air cards easily turns it into all talk and no action, or gullibility toward rumours."
-        ]
+        ],
+        "next_step_zh": "挑一个想试的新东西，今天先花二十分钟入门。",
+        "next_step_en": "Pick one new thing you are curious about and spend twenty minutes on a first try today.",
+        "reflection_question_zh": "四周全是沙，只有这根杖发了芽，你想让什么发芽？",
+        "reflection_question_en": "Everything around is sand except this one sprouting staff. What would you like to see sprout?"
       }
     },
     {
@@ -6161,7 +6492,13 @@
           "Note that he wears **a full set of cold silver steel armour, with the fiery yellow tunic worn over it**. He looks warm and outgoing, but at heart is competitive and fears being tied down; as soon as he feels controlled or loses the sense of novelty, he can ride off at any time.",
           "The horse's forelegs are still in the air and it has not yet found its stride, and his left hand is still tugging the reins. This reminds the querent (or the other person): flooring the throttle at the start feels great, but look at the road first, or the faster you charge, the harder you fall."
         ],
-        "waite_1910_desc_excerpt": "He is shewn as if upon a journey, armed with a short wand, and although mailed is not on a warlike errand. He is passing mounds or pyramids. The motion of the horse is a key to the character of its rider, and suggests the precipitate mood..."
+        "waite_1910_desc_excerpt": "He is shewn as if upon a journey, armed with a short wand, and although mailed is not on a warlike errand. He is passing mounds or pyramids. The motion of the horse is a key to the character of its rider, and suggests the precipitate mood...",
+        "story_tag_zh": "持杖的骑士",
+        "story_tag_en": "the knight with the staff",
+        "story_beat_zh": "披甲的骑士骑着人立而起的红马猛冲，头盔上的红羽向后狂甩，手里举着短杖。",
+        "story_beat_en": "An armored rider on a rearing red horse charges ahead, red plumes streaming back from the helmet, a short leafy staff held up.",
+        "story_gist_zh": "有人骑着扬蹄的马猛冲",
+        "story_gist_en": "someone charges ahead on a rearing horse"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "全速点火的冒险者与易燃易撤的烈马",
@@ -6205,7 +6542,11 @@
         "cross_card_hooks_en": [
           "Galloping to the left: if a Pentacles (Earth) card sits right beside him on the left, a strong tug-of-war forms. The fiery horse hits a thick wall, and either brings the Earth to life or, finding it too slow, storms off in a huff.",
           "Double fire meeting Water (Cups) forms a clash of water and fire (passion evaporating in an instant into emotional friction or alternating hot and cold). Meeting Air (Swords), the wind feeds the fire and action and change come astonishingly fast."
-        ]
+        ],
+        "next_step_zh": "花十分钟写下你要冲向哪里，再加一个备用方案。",
+        "next_step_en": "Spend ten minutes writing down where you are heading, plus one backup plan.",
+        "reflection_question_zh": "马已经扬起前蹄，你要去的地方想清楚了吗？",
+        "reflection_question_en": "The horse has already reared up. Have you thought through where you are going?"
       }
     },
     {
@@ -6341,7 +6682,13 @@
           "Her feet are not primly together but naturally apart. This is an unselfconscious 'aura of subjecthood', suggesting the querent stop being timid, over-pleasing, or shrinking themselves, and instead stand confidently in the main seat.",
           "Her gaze is toward the right of the picture. If a career or person card sits right beside her on the right, she is focusing with enthusiasm, attention, and command on that matter or person on the right."
         ],
-        "waite_1910_desc_excerpt": "The Wands throughout this suit are always in leaf, as it is a suit of life and animation. Emotionally and otherwise, the Queen's personality corresponds to that of the King, but is more magnetic."
+        "waite_1910_desc_excerpt": "The Wands throughout this suit are always in leaf, as it is a suit of life and animation. Emotionally and otherwise, the Queen's personality corresponds to that of the King, but is more magnetic.",
+        "story_tag_zh": "持杖的王后",
+        "story_tag_en": "the queen with the staff",
+        "story_beat_zh": "戴金冠的黄袍王后坐在双狮石座上，一手举向日葵，一手扶权杖，脚边蹲着黑猫。",
+        "story_beat_en": "A queen in a yellow gown and gold crown sits on a lion throne holding a sunflower and a staff, with a black cat crouched at the feet.",
+        "story_gist_zh": "有人坐在石座上举着向日葵",
+        "story_gist_en": "someone sits on a stone throne holding a sunflower"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "自带磁场的明艳主权与直觉锋芒",
@@ -6385,7 +6732,11 @@
         "cross_card_hooks_en": [
           "Gaze turned to the right: the neighbouring card on the right of the spread often shows the person or project she currently cares about most and invests the most passion and charm in.",
           "The Water-of-Fire structure makes her the best at coordinating people's hearts among all the Fire cards: meeting Water (Cups) softens water-fire conflict into deep empathy; meeting Earth (Pentacles) greatly helps turn things into money (Waite's original text also mentions commercial success)."
-        ]
+        ],
+        "next_step_zh": "说出一个你一直压在心里的想法，当面或在群里都行。",
+        "next_step_en": "Say aloud one idea you have been keeping to yourself, in person or in a group chat.",
+        "reflection_question_zh": "黑猫直直盯着你，你的直觉最近在提醒什么？",
+        "reflection_question_en": "The black cat stares straight at you. What has your gut been telling you lately?"
       }
     },
     {
@@ -6528,7 +6879,13 @@
           "Note his seated posture: he is the **most restless of the four Kings, leaning furthest forward**, and his left hand is lightly clenched in a fist! Even in a high position he still longs for new battlefields, big goals, and the sense of control from setting the tone himself.",
           "He looks level strictly toward the **left of the picture**. If a venture, proposal, or person sits right beside him on the left of the spread, this key decision-maker (or the commander persona within you) is focusing fully on it and ready to make the call on the left side."
         ],
-        "waite_1910_desc_excerpt": "The physical and emotional nature to which this card is attributed is dark, ardent, lithe, animated, impassioned, noble. The King uplifts a flowering wand, and wears... what is called a cap of maintenance beneath his crown. He connects with the symbol of the lion, which is emblazoned on the back of his throne."
+        "waite_1910_desc_excerpt": "The physical and emotional nature to which this card is attributed is dark, ardent, lithe, animated, impassioned, noble. The King uplifts a flowering wand, and wears... what is called a cap of maintenance beneath his crown. He connects with the symbol of the lion, which is emblazoned on the back of his throne.",
+        "story_tag_zh": "持杖的国王",
+        "story_tag_en": "the king with the staff",
+        "story_beat_zh": "戴火焰金冠的红袍国王前倾着坐在高背宝座上，握杖抵着石阶，脚边爬着一只黑蜥蜴。",
+        "story_beat_en": "A king in a red robe and flame-shaped gold crown leans forward on a tall throne, a staff planted on the steps and a black lizard crawling nearby.",
+        "story_gist_zh": "有人前倾着坐在宝座上握杖",
+        "story_gist_en": "someone leans forward on a throne holding a staff"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "闭环御火的战略统帅与定调者",
@@ -6572,7 +6929,11 @@
         "cross_card_hooks_en": [
           "Looking level strictly to the left, with his right hand holding the Wand at the left edge: the neighbouring card on the left of the spread is the strategic focus or main rival he is aiming at now. If he faces or appears together with the Queen of Wands (the Queen looks right, the King looks left), it often forms an alliance of equals with great tension and chemistry.",
           "Mature Fire meeting Earth (Pentacles) can really ground a grand blueprint and turn it into money; meeting Air (Swords) greatly helps lofty strategic planning and decisive negotiation."
-        ]
+        ],
+        "next_step_zh": "写下一个你要拍板的方向，再告诉相关的人。",
+        "next_step_en": "Write down one direction you are ready to decide on, then tell the people it affects.",
+        "reflection_question_zh": "宝座已经在你身下，你还在等谁发指令？",
+        "reflection_question_en": "You are already sitting on the throne. Whose instructions are you still waiting for?"
       }
     },
     {
@@ -6710,7 +7071,13 @@
           "The hand in the clouds only offers the cup in mid-air and does not force it into your hand. The Ace of Cups is an 'open invitation', not a 'guaranteed outcome'. If you do not reach out or your heart is locked, the water just flows past in vain.",
           "The water in the cup is already full and overflowing in all directions. If the querent has recently come out of an emotionally dry period, this card often foretells a key opportunity to moisten the heart again and recover the ability to feel."
         ],
-        "waite_1910_desc_excerpt": "The waters are beneath, and thereon are water-lilies; the hand issues from the cloud, holding in its palm the cup, from which four streams are pouring; a dove, bearing in its bill a cross-marked Host, descends to place the Wafer in the Cup."
+        "waite_1910_desc_excerpt": "The waters are beneath, and thereon are water-lilies; the hand issues from the cloud, holding in its palm the cup, from which four streams are pouring; a dove, bearing in its bill a cross-marked Host, descends to place the Wafer in the Cup.",
+        "story_tag_zh": "托金杯的手",
+        "story_tag_en": "the hand holding the cup",
+        "story_beat_zh": "一只手从云里伸出托着金杯，五股水流从杯口落进下方莲池，一只白鸽飞向杯口。",
+        "story_beat_en": "A hand reaches out of a cloud holding a golden cup, five streams pour into a lily pond below, and a white dove dives toward it.",
+        "story_gist_zh": "有一只手从云里托着满溢的杯",
+        "story_gist_en": "there is a hand holding a spilling cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "满溢的初心与情感源泉重启",
@@ -6754,7 +7121,11 @@
         "cross_card_hooks_en": [
           "As the root of pure Water, if the neighbouring cards are mostly Fire (Wands / The Tower), forming a water-fire clash, it easily becomes 'barely moved before evaporated by impatience or conflict'. Meeting Earth (Pentacles) it is nourished by water and earth and is best at settling attraction and inspiration into real results.",
           "The hand in the clouds offers the golden cup from right to left. If a person card (such as The Fool, Page of Cups, or The Lovers) sits right beside it on the left, it looks visually as if fate is handing this new emotion directly to that person."
-        ]
+        ],
+        "next_step_zh": "写下一件你其实很想要、一直没说出口的事。",
+        "next_step_en": "Write down one thing you truly want that you have never said out loud.",
+        "reflection_question_zh": "水从杯口涌出来，你心里有什么也想涌出来？",
+        "reflection_question_en": "Water spills from this cup. What in you wants to spill out too?"
       }
     },
     {
@@ -6892,7 +7263,13 @@
           "Watch the details of their feet and hands: the man on the right steps forward and actively reaches to touch the woman's cup, while the woman on the left stands still but steadily offers her cup. The card often directly mirrors 'who breaks the ice more actively and who responds steadily'.",
           "Though the two are close, each holds their own cup and they have not merged into one. A healthy Two of Cups is always two independent, whole people looking at each other as equals, not swallowing each other."
         ],
-        "waite_1910_desc_excerpt": "A youth and maiden are pledging one another, and above their cups rises the Caduceus of Hermes, between the great wings of which there appears a lion's head."
+        "waite_1910_desc_excerpt": "A youth and maiden are pledging one another, and above their cups rises the Caduceus of Hermes, between the great wings of which there appears a lion's head.",
+        "story_tag_zh": "相对举杯的男女",
+        "story_tag_en": "the two people with cups",
+        "story_beat_zh": "一男一女面对面站着各捧一只金杯，男子伸手轻碰对方的手，头顶悬着一根带翅膀的杖。",
+        "story_beat_en": "Two people stand facing each other, each holding a golden cup, one reaching out to touch the other's hand, with a winged staff floating above.",
+        "story_gist_zh": "有人和对面的人面对面捧着杯",
+        "story_gist_en": "someone holds a cup facing another person"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "平等相感与双向奔赴的契约",
@@ -6936,7 +7313,11 @@
         "cross_card_hooks_en": [
           "The Two of Cups is often seen as the everyday, lighter version of the Major Arcana card The Lovers. If it appears with The Lovers, The World, or the Ten of Pentacles, emotional and real-world commitment advance together. If it sits right beside the Three of Swords or Five of Cups, it may be a relationship that once fit perfectly but has developed a crack.",
           "Kabbalistically it falls on Chokmah (Wisdom, where masculine energy starts) with Venus in Cancer. Meeting Earth (Pentacles), it easily turns a relationship or partnership into a substantive contract. Meeting strong Mars/Swords cards, beware of a moment's quarrel hurting mutual trust."
-        ]
+        ],
+        "next_step_zh": "约对方面对面聊一次，各自说出一个真实想法。",
+        "next_step_en": "Meet one person face to face and each share one honest thought.",
+        "reflection_question_zh": "两个人平静地对视，你上次这样看一个人是什么时候？",
+        "reflection_question_en": "These two look at each other calmly. When did you last look at someone this way?"
       }
     },
     {
@@ -7074,7 +7455,13 @@
           "Three cups raised high with grapes and pumpkins at their feet: this is a card that heavily emphasises 'in-person gatherings, social sharing, and actual celebration'. Do not keep to yourself; bringing the good news to friends or your team will bring unexpected help.",
           "With three people in a love spread, always keep one more watchful eye: use the neighbouring cards to judge whether it really is 'a friend making an introduction / bringing a partner to meet friends' or 'a third party / several ambiguous threads at once' blurring the boundaries."
         ],
-        "waite_1910_desc_excerpt": "Maidens in a garden-ground with cups uplifted, as if pledging one another."
+        "waite_1910_desc_excerpt": "Maidens in a garden-ground with cups uplifted, as if pledging one another.",
+        "story_tag_zh": "举杯跳舞的三人",
+        "story_tag_en": "the three dancers with raised cups",
+        "story_beat_zh": "三位少女围成一圈把三只金杯举向蓝天，正中穿红袍的背对着我们，地上堆着瓜果。",
+        "story_beat_en": "Three young women dance in a ring with golden cups raised to a blue sky, the one in red facing away, with fruit piled on the ground.",
+        "story_gist_zh": "有人围成圈举杯跳舞",
+        "story_gist_en": "someone dances in a ring with a raised cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "共享丰盛与同频圈层的庆典",
@@ -7118,7 +7505,11 @@
         "cross_card_hooks_en": [
           "Mercury in Cancer's active, social water meeting the Three of Pentacles forms a very strong golden team that is 'both in tune and able to work'. Meeting the Seven of Swords or Seven of Cups, beware of empty promises over drinks, gossip passed along, or lost relationship boundaries.",
           "After the Two of Cups' world for two comes the Three of Cups' group revelry, and after that comes the Four of Cups' saturated weariness. It reminds you that joy in moderation nourishes and in excess turns cloying."
-        ]
+        ],
+        "next_step_zh": "找朋友一起庆祝你已经做成的一件小事。",
+        "next_step_en": "Gather a friend or two to celebrate one small thing you have already finished.",
+        "reflection_question_zh": "三只杯子都举向天空，你最近有什么值得举一次杯？",
+        "reflection_question_en": "Three cups are raised to the sky. What recently deserves a toast from you?"
       }
     },
     {
@@ -7256,7 +7647,13 @@
           "The fourth cup offered from the clouds is very close, at his upper left, but as long as he does not unfold his crossed arms and does not look up, this opportunity will just hang there and quietly dissipate.",
           "But to turn it around, ask too: is that fourth cup really what he wants? Sometimes folding arms and not accepting is not blindness, but intuition knowing 'another cup of the same chicken soup will not quench the thirst', and that is why a calm reassessment is needed."
         ],
-        "waite_1910_desc_excerpt": "A young man is seated under a tree and contemplates three cups set on the grass before him; an arm issuing from a cloud offers him another cup. His expression notwithstanding is one of discontent with his environment."
+        "waite_1910_desc_excerpt": "A young man is seated under a tree and contemplates three cups set on the grass before him; an arm issuing from a cloud offers him another cup. His expression notwithstanding is one of discontent with his environment.",
+        "story_tag_zh": "树下抱臂的青年",
+        "story_tag_en": "the youth sitting under the tree",
+        "story_beat_zh": "青年盘腿抱臂靠着树干坐着，低头看草地上的三只杯，云里伸出的手递来第四只。",
+        "story_beat_en": "A young person sits cross-legged with folded arms against a tree, staring at three cups on the grass while a hand from a cloud offers a fourth.",
+        "story_gist_zh": "有人抱臂坐在树下不看递来的杯",
+        "story_gist_en": "someone sits under a tree ignoring an offered cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "饱和后的倦怠与被忽略的第四杯",
@@ -7300,7 +7697,11 @@
         "cross_card_hooks_en": [
           "The hand in the clouds offers the cup from the left. If an Ace, Knight, or Pentacles opportunity card sits right beside it on the left of the spread, it almost directly says 'the new option you ignored or hesitated to take is right there on the left'.",
           "Appearing with The Hermit leans toward high-quality introspective settling. Appearing with the Seven of Cups or Eight of Swords, beware of falling into chronic stagnation of daydreaming on one hand and refusing to do anything on the other."
-        ]
+        ],
+        "next_step_zh": "查一下手边有没有被你搁置的邀请，给个答复。",
+        "next_step_en": "Check whether an invitation near you has been waiting, and give it an answer.",
+        "reflection_question_zh": "一只杯子就递到面前，你为什么不看它一眼？",
+        "reflection_question_en": "A cup is held out directly in front of you. Why not even glance at it?"
       }
     },
     {
@@ -7438,7 +7839,13 @@
           "The ratio of three fallen to two standing (3:2): the loss really is the greater part (60%), so do not insist \"there is nothing to be sad about,\" but 40% of the reserves are still there.",
           "Note that the spilled liquid is two-colored, red and green. What the querent is stuck in may be more than plain sadness. It may be mixed with resentment, a sense of grievance, or barbed bitterness (a trait of Mars in Scorpio)."
         ],
-        "waite_1910_desc_excerpt": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding. It is a card of loss, but something remains over; three have been taken, but two are left."
+        "waite_1910_desc_excerpt": "A dark, cloaked figure, looking sideways at three prone cups; two others stand upright behind him; a bridge is in the background, leading to a small keep or holding. It is a card of loss, but something remains over; three have been taken, but two are left.",
+        "story_tag_zh": "黑袍人",
+        "story_tag_en": "the figure in the black cloak",
+        "story_beat_zh": "披黑斗篷的人低头看着地上三只倒掉的杯子，身后还立着两只。",
+        "story_beat_en": "A figure in a black cloak looks down at three spilled cups on the ground, while two upright cups stand behind.",
+        "story_gist_zh": "有人低头守着倒掉的杯子",
+        "story_gist_en": "someone stands over three spilled cups"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "聚焦匮乏的哀悼与盲区里的余温",
@@ -7482,7 +7889,11 @@
         "cross_card_hooks_en": [
           "The black-cloaked figure faces lower left with his back to the right. If the card immediately to the right is a positive or guiding card (such as The Hermit, The Sun, Queen of Pentacles), it shows that helping hands or a way out in reality are right behind him, and only need the querent to turn around.",
           "As a Water card (with the fierce nature of Mars in Scorpio), if it sits next to a Fire card under elemental dignities, it triggers Water-Fire conflict (regret turns into agitation and impulsiveness). Next to an Earth card, it gets the nourishment of Water and Earth (helping the emotions ground and settle)."
-        ]
+        ],
+        "next_step_zh": "写下这件事之后你手里还剩下的两样东西。",
+        "next_step_en": "Write down two things you still have after this loss.",
+        "reflection_question_zh": "你背后有什么，是你一直没回头看的？",
+        "reflection_question_en": "What stands behind you that you have never turned around to look at?"
       }
     },
     {
@@ -7620,7 +8031,13 @@
           "Note the difference in the two figures' posture: the boy is the taller one who bends to hand over the cup, and the girl looks up to receive it wearing small gloves. In an adult relationship or collaboration, check whether the two of you have unknowingly slipped into an unbalanced \"caregiver vs. child\" script.",
           "Four cups are lined up at the feet, one is set high on the stone platform, and one is being handed over. In past stores of goodwill, old friends, or old work lies warmth and resources that can help you right now."
         ],
-        "waite_1910_desc_excerpt": "Children in an old garden, their cups filled with flowers."
+        "waite_1910_desc_excerpt": "Children in an old garden, their cups filled with flowers.",
+        "story_tag_zh": "递花杯的男孩",
+        "story_tag_en": "the boy handing over a cup",
+        "story_beat_zh": "穿蓝衣的大男孩弯腰把插满白花的杯子递给戴白手套的小女孩，身后有高墙和古宅。",
+        "story_beat_en": "An older boy in blue bends down to hand a cup of white flowers to a small girl in white gloves, with old walls behind them.",
+        "story_gist_zh": "有人弯腰把一杯花递给孩子",
+        "story_gist_en": "someone bends down to hand a child flowers"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "旧日余温、赤子善意与温室滤镜",
@@ -7664,7 +8081,11 @@
         "cross_card_hooks_en": [
           "If connected with the Five of Cups, it means finally moving from mourning loss to warm repair. If it appears with the Eight of Swords or The Hanged Man, beware of becoming a nostalgic prison of being \"trapped in old memories and unable to get out.\"",
           "In the image the boy hands the cup to the right. If the card immediately to the right is a new-beginning card (such as The Fool, Ace of Wands), it means packing up past goodwill and experience to take into a new life. If the card to the right is the Seven of Cups, one is very likely living in lovely fantasies about the past."
-        ]
+        ],
+        "next_step_zh": "做一件小时候纯粹喜欢的小事，哪怕只做十分钟。",
+        "next_step_en": "Do one small thing you loved as a child, even for just ten minutes.",
+        "reflection_question_zh": "小女孩仰头看着杯里的花，你小时候最喜欢什么？",
+        "reflection_question_en": "The little girl looks up at the flowers in the cup. What did you love most as a child?"
       }
     },
     {
@@ -7802,7 +8223,13 @@
           "All seven cups are \"hanging on the clouds,\" and the only cup in the center that gives off red light is also covered by a white cloth (its true face cannot be seen). This shows that what is most lacking right now is not more options but lifting the filter and choosing one to pull back to the ground for a stress test.",
           "The black shadow figure does not even have a face. When indecision erupts, the real cause is often not that the options are too good to choose between, but that one does not dare take responsibility for \"choosing A means giving up B through G.\""
         ],
-        "waite_1910_desc_excerpt": "Strange chalices of vision, but the images are more especially those of the fantastic spirit."
+        "waite_1910_desc_excerpt": "Strange chalices of vision, but the images are more especially those of the fantastic spirit.",
+        "story_tag_zh": "仰望七杯的黑影",
+        "story_tag_en": "the dark figure before seven cups",
+        "story_beat_zh": "全黑的人影背对我们站着，仰头看云里飘着的七只杯子，杯里有人头、蛇、城堡和龙。",
+        "story_beat_en": "A completely black figure stands with its back turned, looking up at seven cups floating in clouds that hold a head, a snake, a castle and a dragon.",
+        "story_gist_zh": "有人仰头看云里浮着的杯子",
+        "story_gist_en": "someone gazes up at cups floating in the clouds"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "云端幻象、选择过载与投射迷雾",
@@ -7846,7 +8273,11 @@
         "cross_card_hooks_en": [
           "The Seven of Cups depends heavily on neighboring cards for its character. If next to The Magician, Eight of Pentacles, or Ace of Swords, it means flashes of inspiration can be filtered and landed. If next to The Moon, Seven of Swords, or The Devil, it is a high-risk warning of self-deception, opaque information, or being fed pie-in-the-sky promises.",
           "In the suit of Cups sequence, it sits between the Six of Cups (nostalgia) and the Eight of Cups (leaving with clear eyes). Often only after going through the disillusionment of the Seven of Cups does a person truly develop the resolve of the Eight of Cups to turn and walk away."
-        ]
+        ],
+        "next_step_zh": "写下脑中的几个想法，标出哪些九十天内真能做成。",
+        "next_step_en": "Write down the ideas in your head and mark which ones could really be done within ninety days.",
+        "reflection_question_zh": "这些杯子都浮在云里，哪一只你愿意伸手去够？",
+        "reflection_question_en": "Every cup is floating in the clouds. Which one would you actually reach for?"
       }
     },
     {
@@ -7984,7 +8415,13 @@
           "He walks through the cold black night in a bright red cloak and red boots. This shows that leaving is not because you have gone numb and dead inside. On the contrary, it is the small flame in you that refuses to settle that forces you to rise.",
           "The figure is walking firmly toward the **right side of the picture**. In a spread, the card immediately to the right of the Eight of Cups directly reveals the new theme or new destination he is really heading to after leaving."
         ],
-        "waite_1910_desc_excerpt": "A man of dejected aspect is deserting the cups of his felicity, enterprise, undertaking or previous concern."
+        "waite_1910_desc_excerpt": "A man of dejected aspect is deserting the cups of his felicity, enterprise, undertaking or previous concern.",
+        "story_tag_zh": "离开金杯的人",
+        "story_tag_en": "the figure leaving the cups",
+        "story_beat_zh": "穿红斗篷的人背对整齐摆好的八只金杯，拄着杖在月光下走向暗色的山口。",
+        "story_beat_en": "A figure in a red cloak turns away from eight neatly stacked golden cups and walks with a staff toward a dark mountain pass under the moon.",
+        "story_gist_zh": "有人背对一排杯子独自上山",
+        "story_gist_en": "someone walks away from cups toward mountains"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "体面缺口后的清醒离场与精神跋涉",
@@ -8028,7 +8465,11 @@
         "cross_card_hooks_en": [
           "The traveler faces away from the left and walks toward the right. The card on the left usually reveals \"the old fixation / old situation that made you resolve to let go,\" and the card on the right points directly to \"the new state awaiting you at the end of the barren mountain ahead.\"",
           "If it appears with The Hermit, it reinforces active solitude and deep spiritual seeking. If it appears with the Four of Pentacles or The Devil, it shows a strong torn pull of \"the heart wants to go, but the hands cling to existing security.\""
-        ]
+        ],
+        "next_step_zh": "写一段话，给你要放下的那件事道个别。",
+        "next_step_en": "Write a short farewell note to the one thing you are ready to leave behind.",
+        "reflection_question_zh": "前面是黑压压的山口，你还愿意往上走吗？",
+        "reflection_question_en": "The pass ahead is dark and steep. Are you still willing to climb it?"
       }
     },
     {
@@ -8166,7 +8607,13 @@
           "He blocks the nine cups with arms crossed, with a scenery-less bright yellow wall behind him. This reminds you that the harvest in front of you really is rich, but you are also nearing the ceiling of the comfort zone of being content with modest wealth.",
           "Waite's original text, rarely, adds a twist itself: \"the picture presents only the material/sensual pleasure side.\" When you draw the Nine of Cups, ask yourself: is this what I truly want for the long term, or does it only satisfy vanity and momentary gratification?"
         ],
-        "waite_1910_desc_excerpt": "A goodly personage has feasted to his heart's content, and abundant refreshment of wine is on the arched counter behind him, seeming to indicate that the future is also assured. The picture offers the material side only, but there are other aspects."
+        "waite_1910_desc_excerpt": "A goodly personage has feasted to his heart's content, and abundant refreshment of wine is on the arched counter behind him, seeming to indicate that the future is also assured. The picture offers the material side only, but there are other aspects.",
+        "story_tag_zh": "抱臂而坐的男子",
+        "story_tag_en": "the smiling man with folded arms",
+        "story_beat_zh": "穿白袍戴红羽帽的男子抱臂坐在长凳上微笑，身后蓝布台上摆着九只金杯。",
+        "story_beat_en": "A man in a white robe and red-feathered hat sits smiling on a bench with folded arms, nine golden cups lined up on a blue-draped shelf behind.",
+        "story_gist_zh": "有人抱臂坐着满意地笑",
+        "story_gist_en": "someone sits with folded arms and a satisfied smile"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "个人愿望兑现与自足的感官欢愉",
@@ -8210,7 +8657,11 @@
         "cross_card_hooks_en": [
           "The Nine of Cups (alone with arms crossed) and the Ten of Cups (family embracing) form a sharp contrast. The leap from nine to ten is exactly the move from \"I am very happy alone\" to \"willing to open my arms and share happiness with each other.\"",
           "As a strong Jupiter-in-Pisces Water card, if it appears with the Nine of Pentacles, it is an extremely strong \"independent abundance, peak enjoyment of a single noble.\" If it appears with The Devil or the Seven of Swords, be highly alert to indulgence, vanity and showiness, or inconsistency between appearance and reality."
-        ]
+        ],
+        "next_step_zh": "写下这周让你满意的三件事，对自己说声辛苦了。",
+        "next_step_en": "Write down three things you are pleased with this week and tell yourself well done.",
+        "reflection_question_zh": "四周只有你和九只杯子，你想让谁来分享这份得意？",
+        "reflection_question_en": "Nothing is around but you and nine cups. Who would you want to share this pride with?"
       }
     },
     {
@@ -8348,7 +8799,13 @@
           "The two children are not looking at the rainbow in the sky at all. Only the adults look up in awe. Sometimes the more an adult clings to a \"textbook perfect family / perfect ending,\" the easier it is to overlook the joy that already exists in plain everyday life.",
           "Do not forget that a rainbow does not appear out of nowhere. It always comes after a thunderstorm, and it will not stay frozen in the sky forever. The Ten of Cups represents very high emotional alignment, but it still needs daily care and must never be treated as a lie-flat free pass."
         ],
-        "waite_1910_desc_excerpt": "Appearance of Cups in a rainbow; it is contemplated in wonder and ecstacy by a man and woman below, evidently husband and wife... The two children dancing near them have not observed the prodigy but are happy after their own manner. There is a home-scene beyond."
+        "waite_1910_desc_excerpt": "Appearance of Cups in a rainbow; it is contemplated in wonder and ecstacy by a man and woman below, evidently husband and wife... The two children dancing near them have not observed the prodigy but are happy after their own manner. There is a home-scene beyond.",
+        "story_tag_zh": "彩虹下相拥的人",
+        "story_tag_en": "the people under the rainbow",
+        "story_beat_zh": "一对男女背对我们相拥，抬头看天上弧形排开的十只杯，两个孩子在一旁牵手转圈。",
+        "story_beat_en": "A couple with their backs turned embrace and look up at ten cups arched across the sky, while two children dance in a circle nearby.",
+        "story_gist_zh": "有人相拥着抬头看彩虹上的杯",
+        "story_gist_en": "someone embraces another, looking up at a rainbow"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "共享归属、情感落地与家园和鸣",
@@ -8392,7 +8849,11 @@
         "cross_card_hooks_en": [
           "Appearing with the Ten of Pentacles forms a double-ten fulfillment of \"emotional belonging + material foundation.\" If the Ten of Cups appears after The Tower or the Five of Cups, it is a very strong recovery signal of \"finally seeing the rainbow after the storm.\"",
           "If it appears with the Seven of Cups or The Moon, calmly discern whether this \"perfect happy picture\" before you is a reality already achieved or an idealizing filter you are using to numb yourself."
-        ]
+        ],
+        "next_step_zh": "约一个你在乎的人，吃一顿不看手机的饭。",
+        "next_step_en": "Invite someone you care about to a meal with no phones.",
+        "reflection_question_zh": "孩子们低头玩耍，你最近留意到身边什么小幸福？",
+        "reflection_question_en": "The children are busy playing and never look up. What small good thing near you have you noticed lately?"
       }
     },
     {
@@ -8536,7 +8997,13 @@
           "His head is clearly **turned to the left** looking at the cup. If a theme card sits immediately to the left in the spread, it shows he is looking toward that matter with curiosity, sincerity, or an apologetic/conciliatory probing message.",
           "As the most tender \"Page\" among the court cards, his intentions are genuine, but his load-bearing capacity is still shallow. He can deliver surprises, inspiration, apologies, and sweet words, but cannot for now shoulder heavy long-term backing."
         ],
-        "waite_1910_desc_excerpt": "A fair, pleasing, somewhat effeminate page, of studious and intent aspect, contemplates a fish rising from a cup to look at him. It is the pictures of the mind taking form."
+        "waite_1910_desc_excerpt": "A fair, pleasing, somewhat effeminate page, of studious and intent aspect, contemplates a fish rising from a cup to look at him. It is the pictures of the mind taking form.",
+        "story_tag_zh": "捧杯的侍从",
+        "story_tag_en": "the page holding the cup",
+        "story_beat_zh": "蓝衣少年站在窄窄的沙滩上，身后是海浪，低头看着杯里探出头的蓝鱼。",
+        "story_beat_en": "A youth in a blue tunic stands on a narrow beach with waves behind and looks down at a blue fish poking its head out of the cup.",
+        "story_gist_zh": "有人低头看着杯里探头的鱼",
+        "story_gist_en": "someone looks at a fish peeking from a cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "潜意识传信、赤子试探与灵感破壳",
@@ -8580,7 +9047,11 @@
         "cross_card_hooks_en": [
           "The Page gazes at the left side of the picture. If a loss or conflict card (such as the Five of Cups, Five of Swords) sits immediately to the left, it is often a signal of actively extending an olive branch, trying gentle repair, or apologizing.",
           "As Earth of Water, when meeting Pentacles cards it can quickly turn a flash of inspiration into a visible work or small gain. When meeting the Seven of Cups it easily stays in empty fantasy, zoning out and only daydreaming without acting."
-        ]
+        ],
+        "next_step_zh": "记下冒出来的一个怪念头，先不评价它。",
+        "next_step_en": "Jot down one odd idea that popped up and hold off on judging it.",
+        "reflection_question_zh": "杯里的鱼在看着你，你最近冒出过什么怪想法？",
+        "reflection_question_en": "The fish in the cup is looking at you. What odd thought has surfaced in you lately?"
       }
     },
     {
@@ -8724,7 +9195,13 @@
           "Note the **dry orange-yellow rock mountain** directly in front of the horse's head. This reminds the querent to test the other person (or oneself): is he someone who can climb mountains and cross ridges with you to deliver on promises, or someone who only enjoys the romantic process of \"offering the cup with deep feeling on the plain\"?",
           "The knight steadily offers the golden cup toward the **right side of the picture**. The card to his right in the spread is often the object he is wholeheartedly rushing toward, the content of the invitation, or the real-world test he is about to run into."
         ],
-        "waite_1910_desc_excerpt": "Graceful, but not warlike; riding quietly, wearing a winged helmet, referring to those higher graces of the imagination which sometimes characterize this card. He too is a dreamer, but the images of the side of sense haunt him in his vision."
+        "waite_1910_desc_excerpt": "Graceful, but not warlike; riding quietly, wearing a winged helmet, referring to those higher graces of the imagination which sometimes characterize this card. He too is a dreamer, but the images of the side of sense haunt him in his vision.",
+        "story_tag_zh": "举杯的骑士",
+        "story_tag_en": "the knight holding the cup",
+        "story_beat_zh": "头盔和靴跟长着翅膀的骑士骑白马缓缓前行，平举一只金杯，前方有溪流和荒山。",
+        "story_beat_en": "A knight with wings on the helmet and boots rides a white horse slowly forward, holding out a golden cup, with a stream and bare mountains ahead.",
+        "story_gist_zh": "有人骑着白马稳稳举杯前行",
+        "story_gist_en": "someone rides a white horse steadily, holding out a cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "优雅递杯的浪漫使者与理想主义追寻",
@@ -8768,7 +9245,11 @@
         "cross_card_hooks_en": [
           "The Knight of Cups advances to the right. If the Knight of Pentacles, Ace of Pentacles, or The Emperor sits immediately to the right, the romantic vision can land smoothly into stable reality. If the Seven of Cups or The Tower sits immediately to the right, it is very likely an empty promise that cannot survive a reality test.",
           "Compared with the Knight of Wands (Fire of Fire, impulsive and burning), the Knight of Cups (Fire of Water) is softer and more focused on emotional probing and poise, but he equally carries the issue of \"a stunning start, with the ending depending on stamina.\""
-        ]
+        ],
+        "next_step_zh": "核对你心动的那件事的三个细节，比如钱、时间和分工。",
+        "next_step_en": "Check three concrete details of the thing you are excited about, such as money, time and who does what.",
+        "reflection_question_zh": "前面是溪和荒山，你的杯子端得稳吗？",
+        "reflection_question_en": "A stream and bare mountains lie ahead. Is your cup held steady?"
       }
     },
     {
@@ -8912,7 +9393,13 @@
           "She is the only one of the four court Queens who is shown in **full left profile gazing down at the cup** (not looking at the viewer at all). This shows she is utterly immersed right now in her own intuition, memories, or emotional sensing. External urging does nothing to her, and only heartfelt resonance can get in.",
           "Look closely at her feet: the water has already lapped to her toes, but she stands on the colored stones and stays dry. If the querent has recently been carrying other people's emotional garbage, this card is the most precise boundary reminder: you may sit with someone on the shore, but do not jump into the sea for them."
         ],
-        "waite_1910_desc_excerpt": "Beautiful, fair, dreamy--as one who sees visions in a cup. This is, however, only one of her aspects; she sees, but she also acts, and her activity feeds her dream."
+        "waite_1910_desc_excerpt": "Beautiful, fair, dreamy--as one who sees visions in a cup. This is, however, only one of her aspects; she sees, but she also acts, and her activity feeds her dream.",
+        "story_tag_zh": "捧盖杯的王后",
+        "story_tag_en": "the queen holding the lidded cup",
+        "story_beat_zh": "戴金冠的王后坐在海边石座上，双手捧着带盖的金杯低头看，海浪停在脚边。",
+        "story_beat_en": "A queen in a gold crown sits on a stone seat by the sea, looking down at a lidded cup in both hands, waves stopping at the feet.",
+        "story_gist_zh": "有人坐在海边低头看着手里的杯",
+        "story_gist_en": "someone sits by the sea looking into a cup"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "深海明镜、直觉洞见与有界慈悲",
@@ -8956,7 +9443,11 @@
         "cross_card_hooks_en": [
           "The Queen faces fully to the **left**, looking down at the cup. In a spread, the card to her left is often the core person or matter she is utterly preoccupied with, sensing, or trying to heal. Her back being to the right may mean she has no time for new matters on the right for now.",
           "When she appears with The High Priestess, intuition, subconscious messages, and secrecy reach their peak. When she appears with the Queen of Swords, it forms a strong contrast of \"utmost empathy vs. utmost rational cutting-off,\" reminding that soft-heartedness and boundary-setting must both be kept."
-        ]
+        ],
+        "next_step_zh": "写下今天的一种情绪，再标出它是自己的还是替人背的。",
+        "next_step_en": "Write down one feeling from today and mark whether it is yours or one you are carrying for someone.",
+        "reflection_question_zh": "杯子盖着盖，你最近把什么情绪盖在里面？",
+        "reflection_question_en": "This cup has a lid on. What feeling have you been keeping under yours lately?"
       }
     },
     {
@@ -9099,7 +9590,13 @@
           "Do not be fooled by his calm face. Look down at what he sits on. Of all the Kings in the deck, **only the King of Cups has his stone throne built directly on raging waves**! This means he (or the querent) is in fact bearing great undercurrents and pressure inside, and is only holding the scene steady by strong self-cultivation and restraint.",
           "A leaping fish on the left and a red ship on the right: when handling the complex situation in front of you, do not look only after emotions (left) or only push results hard (right). The real breakthrough is to use steady high emotional intelligence to stabilize people and affairs together."
         ],
-        "waite_1910_desc_excerpt": "He holds a short sceptre in his left hand and a great cup in his right; his throne is set upon the sea; on one side a ship is riding and on the other a dolphin is leaping."
+        "waite_1910_desc_excerpt": "He holds a short sceptre in his left hand and a great cup in his right; his throne is set upon the sea; on one side a ship is riding and on the other a dolphin is leaping.",
+        "story_tag_zh": "持杯的国王",
+        "story_tag_en": "the king holding the cup",
+        "story_beat_zh": "国王端坐在海浪中的石座上，一手握金杯，一手握短杖，平静望向远方，海面上有海豚和红帆船。",
+        "story_beat_en": "A king sits on a stone seat amid the waves holding a golden cup and a short staff, gazing calmly ahead, with a dolphin and a red boat.",
+        "story_gist_zh": "有人稳稳坐在海浪中的石座上",
+        "story_gist_en": "someone sits calmly on a stone seat amid the waves"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "惊涛之上的定海神针与高情商主权",
@@ -9143,7 +9640,11 @@
         "cross_card_hooks_en": [
           "The King sits firmly in the center with his gaze turned to the **right**. The card on the right side of the spread often reveals the big-picture direction he is weighing or the real-world issue (echoing the red-sailed ship riding the waves on the right).",
           "When he appears with The Emperor, rigid order and soft emotional intelligence combine perfectly. If he appears with The Devil or the Seven of Swords (especially reversed), it is a high-risk sign of calculation of interests and double-faced manipulation under a refined, mild exterior."
-        ]
+        ],
+        "next_step_zh": "情绪翻涌时先停十分钟，再做那个决定。",
+        "next_step_en": "When feelings surge, pause for ten minutes before making that decision.",
+        "reflection_question_zh": "浪在脚下翻，你靠什么让自己坐得稳？",
+        "reflection_question_en": "Waves churn below the throne. What keeps you sitting steady?"
       }
     },
     {
@@ -9282,7 +9783,13 @@
           "An olive branch (peace) hangs on the left of the crown and a palm frond (victory after hard fighting) on the right. Real peace often has to be won by drawing the sword first and speaking plainly, not by continuing to smooth things over.",
           "The peaks below are barren. The core assets that move the situation now are logic, contracts, information gaps and decisiveness. Do not expect to solve the problem through emotional tug-of-war."
         ],
-        "waite_1910_desc_excerpt": "A hand issues from a cloud, grasping a sword, the point of which is encircled by a crown."
+        "waite_1910_desc_excerpt": "A hand issues from a cloud, grasping a sword, the point of which is encircled by a crown.",
+        "story_tag_zh": "刺穿金冠的剑",
+        "story_tag_en": "the sword through the crown",
+        "story_beat_zh": "一只手从云里伸出握着双刃剑，剑尖笔直穿过上方的金冠，下面是光秃的尖山。",
+        "story_beat_en": "A hand reaches out of a cloud gripping a double-edged sword, its tip passing straight through a gold crown above bare, jagged mountains.",
+        "story_gist_zh": "有一把剑从云里直刺金冠",
+        "story_gist_en": "there is a sword thrust up through a crown"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "破雾之刃与不可回避的清晰度",
@@ -9326,7 +9833,11 @@
         "cross_card_hooks_en": [
           "The Ace of Swords extends from the left cloud and points straight up. If it sits next to Wands or The Tower (Fire), the wind feeds the fire and can quickly set off a showdown or violent action. If it sits next to Cups (Water), it signals that reason must cut through the swamp of emotion.",
           "If it follows a fog card such as the Two of Swords, the Eight of Swords or The Moon in a spread, it usually marks the turning point where 'someone finally tears the paper window wide open'."
-        ]
+        ],
+        "next_step_zh": "写下心里最刺耳也最真实的一句话，读一遍。",
+        "next_step_en": "Write down the harshest and truest sentence in your mind, then read it once.",
+        "reflection_question_zh": "剑尖笔直向上，你最想把哪件事说清楚？",
+        "reflection_question_en": "The blade points straight up. What do you most want to make clear?"
       }
     },
     {
@@ -9465,7 +9976,13 @@
           "The crossed arms block the front of her heart completely. This is not only hesitation between two options but a deep defence against others (and even against her own true feelings).",
           "Note that the reefs are right behind her in the water. The querent often says 'I don't have enough information', yet somewhere inside already senses which option hides the reefs, and is just unwilling to take off the blindfold and admit it."
         ],
-        "waite_1910_desc_excerpt": "A hoodwinked female figure balances two swords upon her shoulders... The suggestion of harmony and other favourable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs."
+        "waite_1910_desc_excerpt": "A hoodwinked female figure balances two swords upon her shoulders... The suggestion of harmony and other favourable readings must be considered in a qualified manner, as Swords generally are not symbolical of beneficent forces in human affairs.",
+        "story_tag_zh": "蒙眼的持剑女子",
+        "story_tag_en": "the blindfolded woman with swords",
+        "story_beat_zh": "蒙着眼的女子坐在石凳上，双臂交叉把两把剑抵在肩头，背后是有礁石的海面。",
+        "story_beat_en": "A blindfolded person sits on a stone bench with arms crossed, a sword held at each shoulder, with a rocky sea behind.",
+        "story_gist_zh": "有人蒙着眼抱剑背对大海",
+        "story_gist_en": "someone sits blindfolded holding swords by the sea"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "武装休战与蒙眼僵局",
@@ -9509,7 +10026,11 @@
         "cross_card_hooks_en": [
           "The figure holds one sword in each hand, pointing to the upper left and upper right of the picture. In a three-card spread she is using the two swords to completely separate the left and right cards or to force them into balance. The left and right cards often correspond directly to the two specific options she is torn between.",
           "As an Air card, if it sits next to Water (Cups) it amplifies the imbalance of 'suppressing emotion with reason'. Next to Fire (Wands / The Tower), it quickly breaks this fragile ceasefire."
-        ]
+        ],
+        "next_step_zh": "定一个做决定的日期，再写下现在已知的几条信息。",
+        "next_step_en": "Set a date for deciding, and write down the facts you already know.",
+        "reflection_question_zh": "蒙着眼坐着，你是真的不知道，还是还没敢看？",
+        "reflection_question_en": "Sitting with your eyes covered, do you truly not know, or have you just not dared to look?"
       }
     },
     {
@@ -9638,7 +10159,13 @@
           "Note that the three swords have gone completely through and emerge from below. The sharpest blow has already happened or is erupting now. Covering your ears will not change the facts; the only way is to pull the swords out one by one and clean the wound.",
           "Do not equate 'three' only with a third party in an affair. In the Saturn-in-Libra structure it often stands for a tear among 'ideals, reality and feelings' that cannot be reconciled, or for one honest sentence that shatters an illusion."
         ],
-        "waite_1910_desc_excerpt": "Three swords piercing a heart; cloud and rain behind. Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally."
+        "waite_1910_desc_excerpt": "Three swords piercing a heart; cloud and rain behind. Removal, absence, delay, division, rupture, dispersion, and all that the design signifies naturally.",
+        "story_tag_zh": "被剑刺穿的红心",
+        "story_tag_en": "the heart pierced by swords",
+        "story_beat_zh": "一颗红心悬在灰色雨幕中，三柄长剑交叉穿过它。",
+        "story_beat_en": "A red heart hangs in grey rain with three swords crossing through it.",
+        "story_gist_zh": "有一颗心被三把剑刺穿",
+        "story_gist_en": "there is a heart pierced by three swords"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "刺穿幻想的残酷真相与真实心碎",
@@ -9682,7 +10209,11 @@
         "cross_card_hooks_en": [
           "The Three of Swords is an Air card with the freezing cutting force of Saturn in Libra. Next to the Five of Cups or The Tower, it shows an emotional shock that is very deep and hard to recover from in the short term. If the Four of Swords or The Star follows it, this clearly points to the path of 'withdraw to stop the bleeding first, then recover slowly'.",
           "It almost always comes right after the Two of Swords: when the blindfolded avoidance of the Two of Swords can no longer hold, the moment the blindfold drops the Three of Swords hits head-on."
-        ]
+        ],
+        "next_step_zh": "写下这次伤到你的事，先承认它确实让你难受。",
+        "next_step_en": "Write down what hurt you and admit that it really did.",
+        "reflection_question_zh": "画面里没有地方躲雨，你想先对谁说说这份痛？",
+        "reflection_question_en": "Nothing in the picture offers shelter from the rain. Who could you tell about this hurt?"
       }
     },
     {
@@ -9821,7 +10352,13 @@
           "The knight lies down yet is still in full armour, head to the right and feet to the left. This is not full retirement but a 'tactical shutdown and reboot', and after waking he still has to fight the next battle.",
           "If the querent has recently had severe insomnia or overwork or has just been through a conflict, this card is a direct doctor's order: stop at once, go offline, take leave or cool things down. Pushing on will slide into the reversed burnout collapse."
         ],
-        "waite_1910_desc_excerpt": "The effigy of a knight in the attitude of prayer, at full length upon his tomb. Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin."
+        "waite_1910_desc_excerpt": "The effigy of a knight in the attitude of prayer, at full length upon his tomb. Vigilance, retreat, solitude, hermit's repose, exile, tomb and coffin.",
+        "story_tag_zh": "石棺上的骑士像",
+        "story_tag_en": "the knight statue on the tomb",
+        "story_beat_zh": "金色骑士像仰躺在石棺上，双手合十，墙上挂着三柄剑。",
+        "story_beat_en": "A golden knight figure lies on a stone tomb with hands pressed together, three swords hanging on the wall above.",
+        "story_gist_zh": "有人仰躺着闭眼合手",
+        "story_gist_en": "someone lies still with closed eyes and folded hands"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "战术休战与神经系统重启",
@@ -9865,7 +10402,11 @@
         "cross_card_hooks_en": [
           "If the Four of Swords appears after the Three of Swords or The Tower, it is a very healthy cushion (stop the bleeding first, then discuss the next step). If it appears beside the Eight of Pentacles or the Ten of Wands, it is a strong warning that overwork requires a forced work stoppage.",
           "Note that the knight's head is on the right and the three swords on the wall are at the upper right. If an action card (such as The Chariot or Knight of Swords) sits right next to it on the right, it often means the rest will be short and he will soon have to armour up and return to the fight."
-        ]
+        ],
+        "next_step_zh": "这周留出一个晚上，不回消息，先睡够再说。",
+        "next_step_en": "Set aside one evening this week to skip replies and get a full night of sleep.",
+        "reflection_question_zh": "彩窗的光透进来，你最想先歇一歇的是哪件事？",
+        "reflection_question_en": "Light comes in through the coloured window. Which matter would you most like to rest from first?"
       }
     },
     {
@@ -10004,7 +10545,13 @@
           "Two swords still lie on the ground that he cannot free a hand to pick up. Even if you flatten your opponent completely, you still cannot digest the whole mess and end up isolated and without help.",
           "Notice the two who are leaving walk toward the choppy water behind. Some people turn away in apparent defeat but their resentment has not dispersed, and they may cut ties completely or strike back later."
         ],
-        "waite_1910_desc_excerpt": "A disdainful man looks after two retreating and dejected figures. Their swords lie upon the ground. He carries two others on his left shoulder, and a third sword is in his right hand, point to earth. He is the master in possession of the field."
+        "waite_1910_desc_excerpt": "A disdainful man looks after two retreating and dejected figures. Their swords lie upon the ground. He carries two others on his left shoulder, and a third sword is in his right hand, point to earth. He is the master in possession of the field.",
+        "story_tag_zh": "扛剑冷笑的人",
+        "story_tag_en": "the smirking man with swords",
+        "story_beat_zh": "男子扛着剑冷笑，回头看两个垂头走向水边的人。",
+        "story_beat_en": "A man carrying swords smirks and looks back at two people walking away toward the water with heads lowered.",
+        "story_gist_zh": "有人拿着剑冷笑看人走远",
+        "story_gist_en": "someone smirks as two others walk away"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "惨胜空欢与伤敌一千自损八百",
@@ -10048,7 +10595,11 @@
         "cross_card_hooks_en": [
           "The man who holds the field sneers facing left. If a figure card or a Cups card sits immediately to the left, visually he is looking down on and crushing or mocking that relationship or role on the left.",
           "If the Six of Swords follows, this is the classic route of 'recognising the rotten situation and taking a boat away, wounds and all'. If the Seven of Swords follows, beware that the opponent (or you) is starting to switch to underhand scheming."
-        ]
+        ],
+        "next_step_zh": "想想最近一场争吵，写下赢了之后你到底得到什么。",
+        "next_step_en": "Think of a recent argument and write down what winning it actually gave you.",
+        "reflection_question_zh": "站在一堆剑中间冷笑，这场赢值得吗？",
+        "reflection_question_en": "The figure smirks among the swords while the others leave. Was winning worth it?"
       }
     },
     {
@@ -10186,7 +10737,13 @@
           "The six swords stand right in the boat planks and travel along. This reminds the querent that 'changing city / job / partner' may save your life, but if you have not pulled out the six swords of old thinking on this boat, you will replay similar patterns on the far shore.",
           "All three people on the boat have their backs to us and sail to the right. This is a classic card of 'saying goodbye to the past and sailing into an unknown transition zone'. You need not insist on seeing the whole far shore now; leaving the shore comes first."
         ],
-        "waite_1910_desc_excerpt": "A ferryman carrying passengers in his punt to the further shore. The course is smooth, and seeing that the freight is light, it may be noted that the work is not beyond his strength."
+        "waite_1910_desc_excerpt": "A ferryman carrying passengers in his punt to the further shore. The course is smooth, and seeing that the freight is light, it may be noted that the work is not beyond his strength.",
+        "story_tag_zh": "载剑的船夫",
+        "story_tag_en": "the boatman with the swords",
+        "story_beat_zh": "船夫撑篙推着木船，载着低头的女子和孩子，船头插着六柄剑。",
+        "story_beat_en": "A boatman poles a wooden boat carrying a woman and a child with bowed heads, six swords standing upright at the front.",
+        "story_gist_zh": "有人撑船载人驶向远岸",
+        "story_gist_en": "someone poles a boat toward a distant shore"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "带着余痛的理性撤离与平稳过渡",
@@ -10230,7 +10787,11 @@
         "cross_card_hooks_en": [
           "The boat has its back to the viewer and sails to the right. In a three-card spread, the left card is often the source of the choppy water they are fleeing, and the right card is the new situation on the far shore they are about to step onto.",
           "As an Air card, if it sits next to Water (Cups), it means emotions are still churning but reason is carrying you forward. Next to Earth (Pentacles), it helps the practical transition steps such as moving or changing posts to land steadily."
-        ]
+        ],
+        "next_step_zh": "写下一件想抽身的事，再定一个这周能迈出的小步。",
+        "next_step_en": "Write down one thing you want to step away from and pick a small move for this week.",
+        "reflection_question_zh": "船边一侧还有浪，前方已经平静，你在哪一边？",
+        "reflection_question_en": "Waves still churn beside the boat while the water ahead is calm. Which one are you in?"
       }
     },
     {
@@ -10368,7 +10929,13 @@
           "His feet go left while his eyes look right, and a group of people stands in the far left. If a scrutiny, exposure or conflict card sits immediately to the left in a spread, it shows he is walking straight into an unseen ambush or being caught red-handed.",
           "It is not always a morally corrupt betrayal. In a workplace or negotiation where a head-on clash would be a sure loss, it may also hint 'do not fight head-on; break the deadlock through strategy, information asymmetry or a lone flanking move'. The key is the neighbouring cards and the ethical bottom line."
         ],
-        "waite_1910_desc_excerpt": "A man in the act of carrying away five swords rapidly; the two others of the card remain stuck in the ground. A camp is close at hand."
+        "waite_1910_desc_excerpt": "A man in the act of carrying away five swords rapidly; the two others of the card remain stuck in the ground. A camp is close at hand.",
+        "story_tag_zh": "抱着五剑的男子",
+        "story_tag_en": "the man carrying five swords",
+        "story_beat_zh": "男子踮脚抱着五柄剑溜走，回头偷笑，营帐前还插着两柄剑。",
+        "story_beat_en": "A man tiptoes away hugging five swords and looks back with a sly smile, two swords still standing in the ground by the tents.",
+        "story_gist_zh": "有人抱着剑踮脚溜走",
+        "story_gist_en": "someone tiptoes away carrying swords"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "孤行奇谋、隐瞒捷径与自伤漏洞",
@@ -10412,7 +10979,11 @@
         "cross_card_hooks_en": [
           "The figure's body walks left while his gaze looks back right. If Justice, The Sun or Judgement sits immediately to the left, it shows the deception is about to run straight into a public reckoning. If a Pentacles or figure card sits immediately to the right, it shows he is trying to quietly pull resources or slip away from the situation on the right.",
           "As an Air card, next to Fire (Wands) it easily turns into impulsive, risky speculation. Next to Earth (Pentacles), you must scrutinise the accounts, contracts, asset ownership and profit-sharing details especially closely."
-        ]
+        ],
+        "next_step_zh": "找出一件你在省事绕路的事，这周直接说清楚。",
+        "next_step_en": "Pick one thing you have been sidestepping and say it plainly this week.",
+        "reflection_question_zh": "大白天抱着剑溜走，你在躲谁的目光？",
+        "reflection_question_en": "The figure sneaks off in full daylight. Whose gaze are you slipping away from?"
       }
     },
     {
@@ -10551,7 +11122,13 @@
           "But the mud puddles underfoot and the eight swords around her are also real. Breaking out does not come from a light 'cheer up'; you must first allow yourself to get your shoes wet and test your way out of the ring of swords step by step.",
           "She wears a passionate dark red dress yet has bound herself up in a bundle. This shows she does not lack vitality or desire inside; she is just held back by too many worries, public opinion or old rules."
         ],
-        "waite_1910_desc_excerpt": "A woman, bound and hoodwinked, with the swords of the card about her. Yet it is rather a card of temporary durance than of irretrievable bondage."
+        "waite_1910_desc_excerpt": "A woman, bound and hoodwinked, with the swords of the card about her. Yet it is rather a card of temporary durance than of irretrievable bondage.",
+        "story_tag_zh": "蒙眼的红衣女子",
+        "story_tag_en": "the blindfolded woman in red",
+        "story_beat_zh": "红衣女子蒙着眼站在泥地上，周围插着八柄剑，面前是空的。",
+        "story_beat_en": "A woman in a red dress stands blindfolded on muddy ground, eight swords planted around and open space ahead.",
+        "story_gist_zh": "有人蒙着眼站在剑中间",
+        "story_gist_en": "someone stands blindfolded among swords"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "自我设限的思维牢笼与未锁的出口",
@@ -10595,7 +11172,11 @@
         "cross_card_hooks_en": [
           "The woman stands facing forward with the exit right in front of her. In a three-card spread, if the Ace of Pentacles, The Chariot or the Ace of Swords sits right next to her, it shows a real-world way out has appeared and she only needs to open her eyes and step.",
           "If it comes out together with the Nine of Swords, it means 'restricted action' is quickly worsening into 'all-night anxious self-torment'. If it comes with The Hermit, it hints that you need to borrow a clear lamp to see the muddy road at your feet before moving."
-        ]
+        ],
+        "next_step_zh": "问自己迈出一步最坏会怎样，把答案写下来。",
+        "next_step_en": "Ask yourself what the worst result of taking one step would be, and write the answer down.",
+        "reflection_question_zh": "画面正前方是空的，你有没有漏看的出口？",
+        "reflection_question_en": "The space in front of the figure is open. Is there an exit you have not noticed?"
       }
     },
     {
@@ -10734,7 +11315,13 @@
           "He covers his face tightly with both hands and so fails to see the warm rose-and-star quilt on his legs. This shows that the safety bottom line and goodwill in real life are still there, and anxiety has simply shrunk your view into pure black.",
           "Note the conflict carved on the bed base: if insomnia recurs, the root is often not only a small matter at hand but an old script buried in the subconscious, 'fear of losing / fear of being abandoned / intense guilt', being triggered."
         ],
-        "waite_1910_desc_excerpt": "One seated on her couch in lamentation, with the swords over her. She is as one who knows no sorrow which is like unto hers. It is a card of utter desolation."
+        "waite_1910_desc_excerpt": "One seated on her couch in lamentation, with the swords over her. She is as one who knows no sorrow which is like unto hers. It is a card of utter desolation.",
+        "story_tag_zh": "捂脸坐起的人",
+        "story_tag_en": "the person covering their face",
+        "story_beat_zh": "白睡衣的人在黑屋里坐起，双手捂着脸，身后墙上横挂九柄剑。",
+        "story_beat_en": "A person in white nightclothes sits up in a dark room with hands over the face, nine swords hanging on the wall behind.",
+        "story_gist_zh": "有人半夜坐起捂着脸",
+        "story_gist_en": "someone sits up in the dark covering their face"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "午夜颅内风暴与灾难化内耗",
@@ -10778,7 +11365,11 @@
         "cross_card_hooks_en": [
           "All nine swords on the wall point from left to right. In a three-card spread, if The Sun, Pentacles or a gentle card sits immediately to the right, it shows the nightmare is mostly a false alarm and reality is far less bad after daybreak. If the Ten of Swords sits immediately to the right, it means the dreaded thing really has reached an end point that must be fully settled.",
           "When it comes right after the Eight of Swords, it forms the typical chain of 'action frozen, then mental drain at its peak'. The way out must begin with stopping the idle thinking and seeking outside help for a real-world check."
-        ]
+        ],
+        "next_step_zh": "把最担心的事写下来，旁边写上发生的可能和补救办法。",
+        "next_step_en": "Write down your biggest worry and next to it how likely it is and how you could fix it.",
+        "reflection_question_zh": "剑都挂在墙上，没有一把碰到你，你在怕什么？",
+        "reflection_question_en": "None of the swords on the wall touch the person. What exactly are you afraid of?"
       }
     },
     {
@@ -10917,7 +11508,13 @@
           "Note that his right hand in the foreground makes a blessing gesture. Sometimes a total failure, being kicked out of the game or a painful breakup is fate forcibly closing a book that should have ended long ago.",
           "One sword would settle it, yet ten are planted. Also honestly check: is part of this you, with a tragic sense, repeatedly stabbing the wound again? Admit the ending, and only then can you stand up and see the sunrise."
         ],
-        "waite_1910_desc_excerpt": "A prostrate figure, pierced by all the swords belonging to the card. Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death."
+        "waite_1910_desc_excerpt": "A prostrate figure, pierced by all the swords belonging to the card. Whatsoever is intimated by the design; also pain, affliction, tears, sadness, desolation. It is not especially a card of violent death.",
+        "story_tag_zh": "被十剑钉住的人",
+        "story_tag_en": "the man pinned by ten swords",
+        "story_beat_zh": "男子趴在沙地上，背上插着十柄剑，身后天边升起金黄的日出。",
+        "story_beat_en": "A man lies face down on sand with ten swords in the back while a golden sunrise spreads across the sky behind.",
+        "story_gist_zh": "有人趴在地上背插着剑",
+        "story_gist_en": "someone lies face down with swords in the back"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "彻底触底的终局与黑夜尽头的破晓",
@@ -10961,7 +11558,11 @@
         "cross_card_hooks_en": [
           "Compare the Nine of Swords and the Ten of Swords: the Nine is 'anxiety that frightens you to death before anything has landed', and the Ten is 'the pain and relief of the other shoe finally dropping dead on the floor'.",
           "The card that comes right after the Ten of Swords matters a great deal: it tells you directly where the first new light will fall after daybreak. If a Pentacles or figure card sits immediately to the left, it shows exactly which investment has gone completely to zero."
-        ]
+        ],
+        "next_step_zh": "选一件已经结束的事，列出要止损的两项，然后翻过这页。",
+        "next_step_en": "Choose something that has ended, list two things to cut losses on, and turn the page.",
+        "reflection_question_zh": "身后的天已经亮了，你什么时候回头看一眼？",
+        "reflection_question_en": "The sky behind is turning gold. When will you turn to look at it?"
       }
     },
     {
@@ -11106,7 +11707,13 @@
           "He needs both hands to hold this sword, which shows the ideas are sharp but the follow-through and emotional stamina are still green. Beware of 'analysing everything well in words, but standing unsteadily once he actually starts'.",
           "The flock of small birds in the sky often foretells that new information, new research leads, interview feedback or an unexpected rumour will arrive soon. Remember to verify it before taking a position."
         ],
-        "waite_1910_desc_excerpt": "A lithe, active figure holds a sword upright in both hands, while in the act of swift walking. He is passing over rugged land, and about his way the clouds are collocated wildly. He is alert and lithe, looking this way and that, as if an expected enemy might appear at any moment."
+        "waite_1910_desc_excerpt": "A lithe, active figure holds a sword upright in both hands, while in the act of swift walking. He is passing over rugged land, and about his way the clouds are collocated wildly. He is alert and lithe, looking this way and that, as if an expected enemy might appear at any moment.",
+        "story_tag_zh": "举剑回望的青年",
+        "story_tag_en": "the youth raising a sword",
+        "story_beat_zh": "青年在大风的土丘上双手举剑向前走，头却转向身后张望。",
+        "story_beat_en": "A young person climbs a windy hill holding a sword up with both hands, head turned to look behind.",
+        "story_gist_zh": "有人举着剑边走边回头",
+        "story_gist_en": "someone walks on holding a sword and glancing back"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "机敏侦察的学徒与风声警觉",
@@ -11150,7 +11757,11 @@
         "cross_card_hooks_en": [
           "The Page's body steps right while his head looks left. In a three-card spread, he cautiously looks back at the hidden problems/old matters of the card on his left while raising his sword toward the new direction of the card on his right, making him a transitional scout with strong directional tension.",
           "As Earth of Air, it is more willing than the Knight of Swords to check details, but if several Swords cards sit next to it (too much pure air), it easily turns into information anxiety and endless gossip and quarrels."
-        ]
+        ],
+        "next_step_zh": "选一个想弄懂的话题，查三份资料，有疑问就直接问对方。",
+        "next_step_en": "Pick one topic you want to understand, read three sources, and ask the person directly if you are unsure.",
+        "reflection_question_zh": "风这么大，你回头看的，是真有动静还是自己吓自己？",
+        "reflection_question_en": "The wind is strong and the figure keeps glancing back. Is something really there?"
       }
     },
     {
@@ -11294,7 +11905,13 @@
           "The knight's mouth is slightly open as if shouting, and his cloak is blood red. This is not a calm, objective scholar but a warrior who is 'sure he is absolutely right and in a hurry to settle or have it out right now'.",
           "The horse's hooves almost leave the ground, with no space to stop below. Check whether you are only trying to win the argument or grab speed, with no idea where the brakes are."
         ],
-        "waite_1910_desc_excerpt": "He is riding in full course, as if scattering his enemies. In the design he is really a prototypical hero of romantic chivalry. He might almost be Galahad, whose sword is swift and sure because he is clean of heart."
+        "waite_1910_desc_excerpt": "He is riding in full course, as if scattering his enemies. In the design he is really a prototypical hero of romantic chivalry. He might almost be Galahad, whose sword is swift and sure because he is clean of heart.",
+        "story_tag_zh": "持剑冲锋的骑士",
+        "story_tag_en": "the knight charging with a sword",
+        "story_beat_zh": "骑士骑着白马举剑猛冲，红披风被风扯向身后，树也被吹弯。",
+        "story_beat_en": "A rider on a white horse charges ahead with a raised sword, the red cloak streaming behind and the trees bent by wind.",
+        "story_gist_zh": "有人举着剑骑马猛冲",
+        "story_gist_en": "someone gallops ahead with a raised sword"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "极速破局的利刃与无刹车的冲锋",
@@ -11338,7 +11955,11 @@
         "cross_card_hooks_en": [
           "The knight charges at full speed toward the left side of the image. In a three-card spread, if he is in the leftmost position, visually he is 'charging out of the spread without looking back'; if he is in the middle or on the right, visually he is 'thrusting his sword straight at the card on his left'.",
           "As an air element, when it meets fire elements (such as The Tower or Wands), the wind feeds the fire (speed and conflict instantly multiply); when it meets earth elements (such as The Hermit or Pentacles), air and earth clash (an impatient push runs into the wall of a slow-paced reality)."
-        ]
+        ],
+        "next_step_zh": "发消息或签字前，多检查一遍细节，再按下发送。",
+        "next_step_en": "Before sending an important message or signing, check the details one more time.",
+        "reflection_question_zh": "马跑得这么快，你是看清了方向，还是急着甩开不确定？",
+        "reflection_question_en": "The horse runs flat out. Have you seen where you are heading, or are you hurrying away from doubt?"
       }
     },
     {
@@ -11483,7 +12104,13 @@
           "Only a single lone bird in the high sky, plus Waite's original emphasis on 'acquainted with sorrow': the Queen of Swords' sharpness is never naive arrogance, but a clear bottom line of 'never fooled a second time', forged after taking losses and shedding tears.",
           "Notice the black cord tassel hanging from her wrist and the straight upright sword: if you are dealing with a thorny boundary, a negotiation or a breakup, her stance of 'facts first, no yielding to emotional blackmail' is exactly what you need to call on now."
         ],
-        "waite_1910_desc_excerpt": "Her right hand raises the weapon vertically and the hilt rests on an arm of her royal chair; the left hand is extended, the arm raised; her countenance is severe but chastened; it suggests familiarity with sorrow."
+        "waite_1910_desc_excerpt": "Her right hand raises the weapon vertically and the hilt rests on an arm of her royal chair; the left hand is extended, the arm raised; her countenance is severe but chastened; it suggests familiarity with sorrow.",
+        "story_tag_zh": "云端持剑的王后",
+        "story_tag_en": "the queen on the cloud throne",
+        "story_beat_zh": "王后坐在云上的石座，一手竖剑，一手向前伸出，侧脸望向远处。",
+        "story_beat_en": "A queen sits on a stone throne above the clouds, holding a sword upright with one hand and reaching the other hand forward.",
+        "story_gist_zh": "有人坐在云端举着剑",
+        "story_gist_en": "someone sits above the clouds holding a sword upright"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "历经沧桑的澄澈边界与独立裁决",
@@ -11527,7 +12154,11 @@
         "cross_card_hooks_en": [
           "The Queen sits in strict right-side profile: when she appears on the left or middle of a three-card spread, her raised sword and outstretched left hand directly examine the card on the right. If the right card is a deception card (such as Seven of Swords or The Devil), she has seen through the trick at a glance; if the right card is a Cups card, it suggests 'examine first, then give your heart'.",
           "As Water of Air, when she meets Cups cards (water) it easily triggers 'reason suppressing emotion' or 'clear-headed decluttering on behalf of the emotions'; when she meets Pentacles cards (earth), air and earth clash, so beware of standards so ideal and clean that they cause sharp dissatisfaction with real-world compromise."
-        ]
+        ],
+        "next_step_zh": "把你的底线用一两句直白的话写下来，这周对一个人说出口。",
+        "next_step_en": "Write your limit in one or two plain sentences and say it to one person this week.",
+        "reflection_question_zh": "坐得这么高、看得这么远，你最想看清哪件事？",
+        "reflection_question_en": "From so high above the clouds, what do you most want to see clearly?"
       }
     },
     {
@@ -11671,7 +12302,13 @@
           "He stares straight at you from the front. In a reading this card acts like a demon-revealing mirror, pressing you: 'With emotions, fantasies and excuses removed, does this matter actually hold up in logic, law, contract and long-term strategy?'",
           "Notice the red lining hidden inside the blue robe: if he stands for an authority figure around you (boss, lawyer, doctor, partner), he is by no means an unfeeling block of wood, he just never gives in to emotional coercion. You must deal with him through professionalism, honesty and a structured plan."
         ],
-        "waite_1910_desc_excerpt": "He sits in judgment, holding the unsheathed sign of his suit. He recalls, of course, the conventional Symbol of justice in the Trumps Major, and he may represent this virtue, but he is rather the power of life and death, in virtue of his office."
+        "waite_1910_desc_excerpt": "He sits in judgment, holding the unsheathed sign of his suit. He recalls, of course, the conventional Symbol of justice in the Trumps Major, and he may represent this virtue, but he is rather the power of life and death, in virtue of his office.",
+        "story_tag_zh": "持剑的国王",
+        "story_tag_en": "the king with the sword",
+        "story_beat_zh": "国王端坐高背石座，手握出鞘的剑，直视前方，身后树笔直、双鸟飞过。",
+        "story_beat_en": "A king sits upright on a tall stone throne holding a drawn sword and staring straight ahead, with straight trees and two birds behind.",
+        "story_gist_zh": "有人端坐着手握长剑",
+        "story_gist_en": "someone sits steady holding a drawn sword"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "铁面战略权威与绝对理性裁决",
@@ -11715,7 +12352,11 @@
         "cross_card_hooks_en": [
           "The King faces the viewer directly, his sword leaning slightly left. If the spread involves legal or contract issues and is accompanied by nearby Justice, Ten of Pentacles or Three of Wands, it strongly favours going through formal contracts and senior sign-off; if reversed and next to The Devil or Seven of Swords, it strongly warns of high-IQ manipulation or an unequal-terms trap.",
           "As the peak of pure air (or Fire of Air), when it sits right next to Cups (water element) it often creates a mismatched exchange of 'one side extremely rational, the other extremely wronged', and a bridge must be built actively to translate between emotion and logic."
-        ]
+        ],
+        "next_step_zh": "做决定前，写下三条事实和一条你的原则，再拍板。",
+        "next_step_en": "Before deciding, write down three facts and one principle of yours, then make the call.",
+        "reflection_question_zh": "树都笔直不动，你现在的头脑有多平静？",
+        "reflection_question_en": "The trees stand perfectly still. How calm is your mind at this moment?"
       }
     },
     {
@@ -11853,7 +12494,13 @@
           "Notice that what shows behind the hedge archway is mountains, not a palace at the end. This is a card of 'giving the seed, giving the entry ticket', not one already lying back on its results and collecting rent.",
           "The Pentacle rests steadily on an open palm rather than being clutched by the fingers. This reminds you: staying open and practical is how you keep this abundance; over-calculating or delaying lets the opportunity slip from your palm."
         ],
-        "waite_1910_desc_excerpt": "A hand--issuing, as usual, from a cloud--holds up a pentacle."
+        "waite_1910_desc_excerpt": "A hand--issuing, as usual, from a cloud--holds up a pentacle.",
+        "story_tag_zh": "托金币的手",
+        "story_tag_en": "the hand holding the coin",
+        "story_beat_zh": "一只手从云里伸出，托着一枚金色星币，下方有花拱门和小路。",
+        "story_beat_en": "A hand reaches out of a cloud holding a large golden star coin, with a flowered archway and a path below.",
+        "story_gist_zh": "有一只手从云里托着金币",
+        "story_gist_en": "there is a hand holding a coin from a cloud"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "实打实的种子机会与物质显化起点",
@@ -11897,7 +12544,11 @@
         "cross_card_hooks_en": [
           "The gesture offers the Pentacle to the right: the card right next to it on the right directly reveals where this real opportunity will flow, or which core ability you need to invest in order to catch it.",
           "As the root of pure earth, when it meets the water element (Cups) it is nourished by water and earth (emotional and practical abundance together); when it meets the air element (Swords), air and earth clash (you may miss an excellent window through repeated weighing or verbal nitpicking)."
-        ]
+        ],
+        "next_step_zh": "今天选一件能立刻做完的小事，做完它。",
+        "next_step_en": "Pick one small concrete thing you can finish today and finish it.",
+        "reflection_question_zh": "小路穿过拱门通向远山，你想先走出哪一步？",
+        "reflection_question_en": "The path runs through the archway toward distant hills. What is your first step along it?"
       }
     },
     {
@@ -12026,7 +12677,13 @@
           "Each hand holds a Pentacle, and a green ribbon locks them into one loop. If you ask 'can I take on one more new project/relationship?', the image answers directly: 'the hands are already full, unless you put one down first'.",
           "The waves in the background are almost taller than the ships, showing that although the querent looks easygoing on the surface (even forcing a smile, echoing Waite's reversed 'enforced gaiety'), the environmental fluctuation they carry behind it is actually large."
         ],
-        "waite_1910_desc_excerpt": "A young man, in the act of dancing, has a pentacle in either hand, and they are joined by that endless cord which is like the number 8 reversed."
+        "waite_1910_desc_excerpt": "A young man, in the act of dancing, has a pentacle in either hand, and they are joined by that endless cord which is like the number 8 reversed.",
+        "story_tag_zh": "抛接星币的青年",
+        "story_tag_en": "the youth with two coins",
+        "story_beat_zh": "红帽青年单脚微抬，两手各托一枚星币，身后海浪里有两条船起伏。",
+        "story_beat_en": "A young person in a tall red hat balances on one foot, a coin in each hand, as two boats rock on big waves behind.",
+        "story_gist_zh": "有人两手各托一枚币",
+        "story_gist_en": "someone holds a coin in each hand"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "动中求衡的多线周旋与弹性调度",
@@ -12070,7 +12727,11 @@
         "cross_card_hooks_en": [
           "The figure sways underfoot with a Pentacle in each hand: the cards on his left and right often directly represent the 'two things / two options' he is trying to hold level at once.",
           "Although it belongs to earth, it carries Jupiter's change and the water-vapour of the waves. If The Tower or Ten of Swords appears next to it, it warns that the current fragile dynamic balance cannot withstand a sudden strike, so subtract early and leave a safety cushion."
-        ]
+        ],
+        "next_step_zh": "把手上两件事排出先后，写明每天各给多少时间。",
+        "next_step_en": "Rank your two tasks and write down how much time each gets per day.",
+        "reflection_question_zh": "身后浪这么大，你留了喘口气的空当吗？",
+        "reflection_question_en": "The waves behind are huge. Have you saved any room for yourself to catch your breath?"
       }
     },
     {
@@ -12199,7 +12860,13 @@
           "Although the craftsman stands on a low wooden bench with his back to the viewer, he stands higher than the two important people. This hints you should not belittle yourself: your hands-on ability is your best bargaining chip.",
           "The two figures on the right hold up plans to check details. This reminds you the matter must be 'aligned to the standard, speaking from the plans', not each doing their own thing and handing in work by feel."
         ],
-        "waite_1910_desc_excerpt": "A sculptor at his work in a monastery. Compare the design which illustrates the Eight of Pentacles. The apprentice or amateur therein has received his reward and is now at work in earnest."
+        "waite_1910_desc_excerpt": "A sculptor at his work in a monastery. Compare the design which illustrates the Eight of Pentacles. The apprentice or amateur therein has received his reward and is now at work in earnest.",
+        "story_tag_zh": "站凳上的石匠",
+        "story_tag_en": "the mason standing on the bench",
+        "story_beat_zh": "石匠站在木凳上，拿着木槌，和两位拿着图纸的人在教堂拱门里核对。",
+        "story_beat_en": "A mason stands on a wooden bench with a mallet, checking plans with two people holding paper in a church archway.",
+        "story_gist_zh": "有人站在凳上对着图纸商量",
+        "story_gist_en": "someone on a bench talks over plans with two others"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "专业认证与各司其职的匠心协作",
@@ -12243,7 +12910,11 @@
         "cross_card_hooks_en": [
           "The craftsman and the two reviewers face each other, their gazes meeting at the vault. If a Swords conflict card appears next to it, it often means the team is quarrelling internally over 'plan standards / division of responsibility'.",
           "Mars exalted in Capricorn gives this card very strong execution; meeting Wands (fire) or Pentacles (earth) both speed up landing; too many Cups, however, warn that personal favour may outweigh standards and that, to save face, no one will feel comfortable raising professional opinions."
-        ]
+        ],
+        "next_step_zh": "带着你的方案去请教一位比你强的人，听完记下建议。",
+        "next_step_en": "Take your plan to someone more skilled than you and write down their advice.",
+        "reflection_question_zh": "三个人都看着拱门，你的活儿让谁看过？",
+        "reflection_question_en": "All three look at the arch together. Who have you shown your work to?"
       }
     },
     {
@@ -12381,7 +13052,13 @@
           "He has thrown the bustling city entirely behind him. If asked about relationships or business expansion, it shows the person is, from fear of loss and betrayal, actively cutting off the network that could have brought growth.",
           "His alert gaze fixed on the viewer: this card often reminds you to ask whether 'the loss you are fiercely defending against' is a real objective risk or an over-tension driven by a sense of scarcity."
         ],
-        "waite_1910_desc_excerpt": "A crowned figure, having a pentacle over his crown, clasps another with hands and arms; two pentacles are under his feet. He holds to that which he has."
+        "waite_1910_desc_excerpt": "A crowned figure, having a pentacle over his crown, clasps another with hands and arms; two pentacles are under his feet. He holds to that which he has.",
+        "story_tag_zh": "抱着星币的男子",
+        "story_tag_en": "the man clutching the coins",
+        "story_beat_zh": "男子坐在石台上，头顶一枚、怀里抱一枚、脚下踩两枚星币，背对城镇。",
+        "story_beat_en": "A man sits on a stone block with a coin on the head, one clutched to the chest and two under the feet, back turned to the town.",
+        "story_gist_zh": "有人坐着死抱着星币",
+        "story_gist_en": "someone sits clutching coins tightly"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "守成保本的边界与控制欲反噬",
@@ -12425,7 +13102,11 @@
         "cross_card_hooks_en": [
           "He sits facing front with his whole body locked. If Five of Pentacles or The Tower flank it, this clinging comes from real scarcity trauma or an approaching storm; if it is right next to The Fool or Ace of Cups, it means 'clinging to the old shell, so you cannot catch the new gift'.",
           "Earth element stacked with Sun in Capricorn is extremely stubborn. Meeting air (Swords) it easily falls into petty calculating inner drain; meeting water (Cups) it suggests the hard shell needs softening with trust and a flow of feeling."
-        ]
+        ],
+        "next_step_zh": "列出你抓得最紧的一样东西，问问它是不是真的对你有好处。",
+        "next_step_en": "List the one thing you hold on to most tightly and ask whether it is really doing you good.",
+        "reflection_question_zh": "身后就是热闹的城，你怀里的东西让你不敢回头吗？",
+        "reflection_question_en": "A busy town lies just behind. Is what you are holding keeping you from turning around?"
       }
     },
     {
@@ -12554,7 +13235,13 @@
           "Both face right and hurry along with heads down, leaving the glowing church window high behind them. The querent may be sunk in the tunnel vision of scarcity, blindly keeping on grinding, without stopping to look up for the channels of help or public resources beside them.",
           "Two people walking together through the snow: this also explains why Waite mentions that old-school divination linked this card to a 'partner in adversity'. The crisis is real, but you may not be alone; you just need to tell whether you are warming each other or dragging each other into scarcity."
         ],
-        "waite_1910_desc_excerpt": "Two mendicants in a snow-storm pass a lighted casement."
+        "waite_1910_desc_excerpt": "Two mendicants in a snow-storm pass a lighted casement.",
+        "story_tag_zh": "雪夜拄拐的人",
+        "story_tag_en": "the man on crutches",
+        "story_beat_zh": "雪夜里，拄拐的男子和赤脚的女子低头赶路，身后墙上亮着五枚星币的彩窗。",
+        "story_beat_en": "On a snowy night a man on crutches and a barefoot woman trudge with heads down, a lit stained window of five coins on the wall behind them.",
+        "story_gist_zh": "有人在雪夜里低头赶路",
+        "story_gist_en": "someone trudges through the snow with head down"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "现实寒冬、边缘孤立与咫尺之遥的盲区援助",
@@ -12598,7 +13285,11 @@
         "cross_card_hooks_en": [
           "The two struggle to the right: the card right next to them on the right is critical. If it is a warm or resource card (such as Six of Pentacles, The Sun or Queen of Pentacles), getting through this wind and snow connects you to help; if the right is still a cold, hard card, you must stop at once, turn around and find another door.",
           "The Five of Pentacles (scarcity) and Six of Pentacles (giving) as an adjacent pair often suggest the querent needs to cross the barrier of pride and move from 'the beggar grinding on in the snow' to the position of 'calmly accepting a fair exchange of resources'."
-        ]
+        ],
+        "next_step_zh": "想一个能帮你的人，这周给对方发一条求助的消息。",
+        "next_step_en": "Think of one person who could help and send them a short request this week.",
+        "reflection_question_zh": "暖光的窗就在身后，你有没有回头看过？",
+        "reflection_question_en": "A warm lit window is just behind the walkers. Have you turned to look at what is behind you?"
       }
     },
     {
@@ -12727,7 +13418,13 @@
           "Look closely: the six Pentacles in the sky are 3 on the left, 1 in the middle and 2 on the right, and only the person on the left has received coins while the person on the right still looks up empty-handed. At work or in a relationship, watch whether there is favouritism or a tilt of resources.",
           "One hand scatters coins and the other holds the scales: a true Six of Pentacles is never being an endless good guy with no bottom line, but 'allocating resources precisely while keeping yourself stable'."
         ],
-        "waite_1910_desc_excerpt": "A person in the guise of a merchant weighs money in a pair of scales and distributes it to the needy and distressed. It is a testimony to his own success in life, as well as to his goodness of heart."
+        "waite_1910_desc_excerpt": "A person in the guise of a merchant weighs money in a pair of scales and distributes it to the needy and distressed. It is a testimony to his own success in life, as well as to his goodness of heart.",
+        "story_tag_zh": "举天平的商人",
+        "story_tag_en": "the merchant holding the scales",
+        "story_beat_zh": "红袍商人一手举着天平，一手向跪着的人撒下钱币，另一个跪者在旁等着。",
+        "story_beat_en": "A merchant in red holds up a pair of scales in one hand and drops coins to a kneeling beggar while another kneels waiting.",
+        "story_gist_zh": "有人一边举天平一边撒钱",
+        "story_gist_en": "someone holds scales and hands out coins"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "有尺度的资源流通与施受权力结构",
@@ -12771,7 +13468,11 @@
         "cross_card_hooks_en": [
           "The merchant looks down to the left to give, and his left hand lifts the scales toward the right. The card on the left often shows where the resources go or who benefits, while the card on the right exposes the standard of measurement, the conditions, or the side still waiting.",
           "Moon exalted in Taurus brings warm, practical benefit. With Cups it leans toward sincere mutual help; with Swords or The Devil the alarm sounds at once: this 'help' may carry high interest and leverage."
-        ]
+        ],
+        "next_step_zh": "想想最近一次帮别人或被人帮，写下双方各给了什么。",
+        "next_step_en": "Think of the last time you helped or were helped and write down what each side gave.",
+        "reflection_question_zh": "天平端得很平，你的付出和收获平吗？",
+        "reflection_question_en": "The scales hang level. Do what you give and what you receive balance out?"
       }
     },
     {
@@ -12900,7 +13601,13 @@
           "His hoe stands on the ground and he leans on it lost in thought, not swinging the tool at all. This shows that the biggest problem right now is often not 'not working hard enough' but 'being in an evaluation bottleneck, unsure whether to keep watering and pruning, or simply change the field'.",
           "Book T names the Seven of Pentacles directly 'Lord of Success Unfulfilled'. It tells you honestly that the reward is either delayed or a notch smaller than imagined, and needs a calm accounting."
         ],
-        "waite_1910_desc_excerpt": "A young man, leaning on his staff, looks intently at seven pentacles attached to a clump of greenery on his right; one would say that these were his treasures and that his heart was there."
+        "waite_1910_desc_excerpt": "A young man, leaning on his staff, looks intently at seven pentacles attached to a clump of greenery on his right; one would say that these were his treasures and that his heart was there.",
+        "story_tag_zh": "倚锄的农夫",
+        "story_tag_en": "the farmer leaning on the hoe",
+        "story_beat_zh": "农夫双手搭在锄柄上，低头看着灌木上的六枚星币，脚边还落着一枚。",
+        "story_beat_en": "A farmer rests both hands on a hoe, looking down at a bush hung with six coins, one more coin lying by the boots.",
+        "story_gist_zh": "有人倚着锄头看着收成",
+        "story_gist_en": "someone leans on a hoe looking at coins"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "中场复盘、延迟回报与沉没成本考问",
@@ -12944,7 +13651,11 @@
         "cross_card_hooks_en": [
           "The farmer looks down toward the branch at the lower left: the card on the left is often the investment he keeps weighing, reluctant to give up yet finding it too slow. The card on the right hints at what follows if he keeps waiting or changes strategy.",
           "Saturn in Taurus places great weight on the time dimension. If it sits next to the Eight of Pentacles, it says one must still bury oneself in honing the craft. If it sits next to the Eight of Cups or the Six of Swords, it strongly points to 'the evaluation is over, time to turn and leave to cultivate elsewhere'."
-        ]
+        ],
+        "next_step_zh": "用数据盘点已有的成果，再决定继续等还是改道。",
+        "next_step_en": "List what you have gained so far in numbers, then decide whether to keep going or change course.",
+        "reflection_question_zh": "那七枚币，你想再等，还是想改道？",
+        "reflection_question_en": "Seven coins are in view. Do you want to keep waiting or change course?"
       }
     },
     {
@@ -13073,7 +13784,13 @@
           "Look closely: every Pentacle hung up looks almost identical. This reminds you of the other side of the Sun in Virgo: do not become a mechanical contract worker for the certainty of repetitive labor. Remember to ask yourself whether you are 'upgrading the craft' or 'spinning in place in a rat race'.",
           "The broad expanse of plain blank grey sky has no dramatic elements at all. It means no soap-opera twist and no miracle arrival will come now, and the only thing that determines the outcome is the few hours of solid work done each day."
         ],
-        "waite_1910_desc_excerpt": "An artist in stone at his work, which he exhibits in the form of trophies."
+        "waite_1910_desc_excerpt": "An artist in stone at his work, which he exhibits in the form of trophies.",
+        "story_tag_zh": "敲凿星币的工匠",
+        "story_tag_en": "the craftsman carving the coin",
+        "story_beat_zh": "工匠坐在凳上低头凿着星币，一旁木柱上钉着六枚成品，身后是远处小镇。",
+        "story_beat_en": "A craftsman sits on a stool with a hammer and chisel carving a coin, six finished coins nailed to a post, a town far behind.",
+        "story_gist_zh": "有人低头一锤一凿刻币",
+        "story_gist_en": "someone bends over a hammer and chisel carving a coin"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "刻意练习、闭关打磨与复利匠心",
@@ -13117,7 +13834,11 @@
         "cross_card_hooks_en": [
           "The craftsman has his back to the town on the left and faces the post of finished work on the right. The card on the left often represents the distraction or old life he is deliberately moving away from, and the card on the right represents where the work he is polishing so hard is headed.",
           "The earthy diligence of Sun in Virgo, if it meets Swords (Air), easily turns into excessive nitpicking and mental rework. If it sits next to the Three of Pentacles or the Nine of Pentacles, it forms a complete progression chain from 'retreat to practice the craft' to 'fame and harvest'."
-        ]
+        ],
+        "next_step_zh": "选一项技能，今天专心练二十分钟，只做眼前这一步。",
+        "next_step_en": "Pick one skill and practise it for twenty focused minutes today, just the step in front of you.",
+        "reflection_question_zh": "身后小镇再热闹，你此刻手里专心做的是什么？",
+        "reflection_question_en": "The town behind is busy and the craftsman does not look back. What holds your full attention now?"
       }
     },
     {
@@ -13255,7 +13976,13 @@
           "The estate is beautiful, the grapes are plentiful and the money is enough to spend, but in the whole picture there is only her (plus a hooded bird and a snail). This is the classic double face of the Nine of Pentacles: extreme independence and freedom sometimes come with the refined loneliness of 'no one can easily walk into my garden'.",
           "Compare the Four of Pentacles (clutching the coin with both hands) with the Nine of Pentacles (right hand resting lightly on top of the coin): only someone truly free of the sense of scarcity dares to keep money within reach without fearing it will fly away."
         ],
-        "waite_1910_desc_excerpt": "A woman, with a bird upon her wrist, stands amidst a great abundance of grapevines in the garden of a manorial house. It is a wide domain, suggesting plenty in all things. Possibly it is her own possession and testifies to material well-being."
+        "waite_1910_desc_excerpt": "A woman, with a bird upon her wrist, stands amidst a great abundance of grapevines in the garden of a manorial house. It is a wide domain, suggesting plenty in all things. Possibly it is her own possession and testifies to material well-being.",
+        "story_tag_zh": "托猎隼的女子",
+        "story_tag_en": "the woman holding the falcon",
+        "story_beat_zh": "黄袍女子站在葡萄架间，戴手套的手托着蒙眼的猎隼，脚边有只蜗牛。",
+        "story_beat_en": "A woman in a yellow robe stands among grapevines, a hooded falcon on a gloved hand and a snail crawling on the path below.",
+        "story_gist_zh": "有人在葡萄园里托着隼",
+        "story_gist_en": "someone stands in a vineyard holding a falcon"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "自给自足的丰收、高配得感与精致边界",
@@ -13299,7 +14026,11 @@
         "cross_card_hooks_en": [
           "The figure stands in the middle of a bright yellow background, keeping an elegant distance from the outside world. In a love reading, if it sits next to The Lovers or the Two of Cups, it indicates a mature, independent high-level match. If it sits next to The Hermit or the Nine of Swords, it hints at 'looks glamorous but is actually lonely at the top'.",
           "As a high-level Earth card, it contrasts sharply with the Ten of Pentacles: the Nine of Pentacles is 'personal independent abundance', while the Ten of Pentacles is 'shared inheritance of family and generations'."
-        ]
+        ],
+        "next_step_zh": "这周给自己做或买一顿好饭，好好享受自己挣来的成果。",
+        "next_step_en": "Treat yourself to a good meal this week and enjoy something you earned.",
+        "reflection_question_zh": "隼蒙着眼很安稳，你有没有想摘掉的眼罩？",
+        "reflection_question_en": "The falcon sits calmly under its hood. Is there a hood you would like to take off?"
       }
     },
     {
@@ -13428,7 +14159,13 @@
           "Ten gold coins are pressed directly into a Tree of Life covering the picture, almost covering the figures behind a grid. This reminds you to check whether 'family property, reputation and institutional rules' are so heavy that they crush real human feeling and individual freedom.",
           "The upper-left stone arch is carved with a castle and balance scales. If the question involves inheritance, real estate, equity structure, marriage bride-price or a large platform or institution, be sure to sort out the black-and-white contracts and property rights."
         ],
-        "waite_1910_desc_excerpt": "A man and woman beneath an archway which gives entrance to a house and domain. They are accompanied by a child, who looks curiously at two dogs accosting an ancient personage seated in the foreground. The child's hand is on one of them."
+        "waite_1910_desc_excerpt": "A man and woman beneath an archway which gives entrance to a house and domain. They are accompanied by a child, who looks curiously at two dogs accosting an ancient personage seated in the foreground. The child's hand is on one of them.",
+        "story_tag_zh": "拱门前的一家人",
+        "story_tag_en": "the family under the arch",
+        "story_beat_zh": "白发老人坐着抚摸白犬，年轻夫妇在拱门下交谈，孩子拉着狗，上方铺满十枚星币。",
+        "story_beat_en": "An old man with white hair sits petting a dog while a couple talks under a stone arch and a child tugs at a dog, ten coins above.",
+        "story_gist_zh": "有人一家老小聚在拱门下",
+        "story_gist_en": "someone gathers with family under an arch"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "代际基业、长期归属与传统体制的重量",
@@ -13472,7 +14209,11 @@
         "cross_card_hooks_en": [
           "The ten Pentacles form the Tree of Life while the figures' gazes are scattered. If it sits next to the Ten of Cups, it means 'emotional and material fulfillment together'. If it sits next to The Tower or the Five of Swords, it warns that a seemingly unbreakable family or corporate system is brewing a split in assets or ideas internally.",
           "Mercury in the last degrees of Virgo values contracts and ledgers. Whenever you draw the Ten of Pentacles about cooperation or marriage, check the neighboring cards for the Seven of Swords or The Moon, and verify that accounts, property rights and verbal promises have been put in black and white."
-        ]
+        ],
+        "next_step_zh": "写下一条你从家里继承来的金钱观，想想自己是否认同。",
+        "next_step_en": "Write down one belief about money you inherited from your family and decide whether you agree with it.",
+        "reflection_question_zh": "三代人在同一座拱门下，哪一份传下来的东西你想留着？",
+        "reflection_question_en": "Three generations share one archway. Which thing handed down would you like to keep?"
       }
     },
     {
@@ -13607,7 +14348,13 @@
           "The Pentacle hovers almost at his fingertips, not yet firmly grasped. It represents a practical piece of good news just received, an offer, a learning opportunity or an entry-level budget: modest in size but solid in potential.",
           "He looks to the right toward the Pentacle and the plowed fields. If the card to the right is an action card or a high-level card, it shows this earnest study can soon connect to a bigger stage."
         ],
-        "waite_1910_desc_excerpt": "A youthful figure, looking intently at the pentacle which hovers over his raised hands. He moves slowly, insensible of that which is about him."
+        "waite_1910_desc_excerpt": "A youthful figure, looking intently at the pentacle which hovers over his raised hands. He moves slowly, insensible of that which is about him.",
+        "story_tag_zh": "仰望星币的青年",
+        "story_tag_en": "the youth gazing at the coin",
+        "story_beat_zh": "绿衣青年站在花草地上，双手托着一枚星币，抬头专注地望着它。",
+        "story_beat_en": "A young person in green stands in a flowery meadow, both hands holding up a coin and eyes fixed on it.",
+        "story_gist_zh": "有人专注地看着手上的币",
+        "story_gist_en": "someone stares at a coin held in both hands"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "笃实学徒、专注研习与初级落地消息",
@@ -13651,7 +14398,11 @@
         "cross_card_hooks_en": [
           "His body and gaze both turn to the Pentacle at the upper right: the card to the right directly tells what he is now fully focused on researching, waiting for or preparing to take over.",
           "Double Earth stacked is extremely steady and extremely slow. Meeting the Knight of Wands or the Knight of Swords can make up for the lack of momentum. If the whole spread is Earth, it warns that progress is too slow, with homework done but no action."
-        ]
+        ],
+        "next_step_zh": "选一件想学的事，今天先学最基础的一小节。",
+        "next_step_en": "Pick one thing you want to learn and study its most basic part today.",
+        "reflection_question_zh": "身边田已经犁好，你要先搞懂眼前哪一件事？",
+        "reflection_question_en": "The fields beside you are already ploughed. Which one thing do you want to understand first?"
       }
     },
     {
@@ -13786,7 +14537,13 @@
           "Waite precisely points out that 'he displays the Pentacle but does not look at it'. He looks at the distant furrows and overall progress, which shows that this person or matter values process, procedure and delivering on responsibility, and is definitely not a speculator who paints a rosy picture.",
           "He rides not a nimble warhorse but a heavy black horse, and is clad in a full suit of iron armor. The advantage is extremely strong resistance to pressure and risk. The drawback is that he is very hard to turn and extremely stubborn, and getting him to change plans at short notice is harder than climbing to heaven."
         ],
-        "waite_1910_desc_excerpt": "He rides a slow, enduring, heavy horse, to which his own aspect corresponds. He exhibits his symbol, but does not look therein."
+        "waite_1910_desc_excerpt": "He rides a slow, enduring, heavy horse, to which his own aspect corresponds. He exhibits his symbol, but does not look therein.",
+        "story_tag_zh": "停马举币的骑士",
+        "story_tag_en": "the knight on the still horse",
+        "story_beat_zh": "钢甲骑士骑着黑马一动不动，手举星币，目光越过它望向前方的田垄。",
+        "story_beat_en": "A knight in armour sits on a black horse standing still, holding up a coin and gazing past it at the ploughed fields ahead.",
+        "story_gist_zh": "有人骑着马停着望向田地",
+        "story_gist_en": "someone sits on a still horse gazing at fields"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "极致可靠的慢行履约与固执惯性",
@@ -13830,7 +14587,11 @@
         "cross_card_hooks_en": [
           "Horse and rider both face right yet are fully halted. If a fast-paced card (such as The Chariot, the Knight of Swords or the Eight of Wands) sits immediately to the right, it creates a sharp 'fast-slow split': one side is rushing ahead while the other stamps on the brakes, so the pace must be aligned first.",
           "Fire of Earth meeting an Air element (Swords) easily leads to mutual disdain (one finds the other too slow and dull, the other finds it too airy and ungrounded). Meeting the Queen of Pentacles or a soft Cups card can warm his cold, hard iron armor."
-        ]
+        ],
+        "next_step_zh": "这周加一个小改变，尝试一件平时不做的新事。",
+        "next_step_en": "Try one small new thing this week that is outside your usual routine.",
+        "reflection_question_zh": "马稳稳站着，你的日子里有没有想试试的新路？",
+        "reflection_question_en": "The horse stands perfectly still. Is there a new path in your routine you would like to try?"
       }
     },
     {
@@ -13974,7 +14735,13 @@
           "Do not overlook that her throne is carved with hard Capricorn goat heads and is a heavy stone seat throughout. She is generous but never naive, she has the accounts clearly in mind, and she is equally calm and decisive once a bottom line is touched.",
           "Notice the brown hare jumping out at the lower right: when overworking to care for others, it reminds the querent not to forget to share some nourishment with themselves, and not to spend all their energy as the 'all-purpose mother hen'."
         ],
-        "waite_1910_desc_excerpt": "The face suggests that of a dark woman, whose qualities might be summed up in the idea of greatness of soul; she has also the serious cast of intelligence; she contemplates her symbol and may see worlds therein."
+        "waite_1910_desc_excerpt": "The face suggests that of a dark woman, whose qualities might be summed up in the idea of greatness of soul; she has also the serious cast of intelligence; she contemplates her symbol and may see worlds therein.",
+        "story_tag_zh": "抱星币的王后",
+        "story_tag_en": "the queen cradling the coin",
+        "story_beat_zh": "红袍王后坐在花拱下的石座，低头双手轻捧膝上的星币，角落有只兔子。",
+        "story_beat_en": "A queen in a red robe sits on a carved stone throne under a flowery arch, cradling a large coin on the lap, a hare nearby.",
+        "story_gist_zh": "有人低头轻捧着大星币",
+        "story_gist_en": "someone looks down gently cradling a large coin"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "务实滋养的丰饶管家与落地关怀",
@@ -14018,7 +14785,11 @@
         "cross_card_hooks_en": [
           "The Queen of Pentacles' body and gaze both face lower left. In a multi-card spread, she is often carefully tending, nourishing or practically assessing the person or matter represented by the card immediately to her left.",
           "Water of Earth is naturally compatible with Cups cards (Water), bringing excellent nourishment both emotionally and practically. If it sits next to the King of Pentacles, it is the classic 'two practical sovereigns' pairing, where career and family join forces."
-        ]
+        ],
+        "next_step_zh": "这周好好吃一顿饭，整理一下住处，再看一眼账户余额。",
+        "next_step_en": "This week eat one proper meal, tidy your space, and check your account balance.",
+        "reflection_question_zh": "你双手轻托着的，是哪件需要你好好照顾的事？",
+        "reflection_question_en": "Something is held gently in the queen's lap. What in your life needs that same care?"
       }
     },
     {
@@ -14161,7 +14932,13 @@
           "Compare the Four of Pentacles (clutching the coin, guarded, looking straight out) with the King of Pentacles (one hand resting lightly on the coin, eyes lowered and steady): both are Earth-style control, but the former comes from fear of scarcity and the latter from a big enough enterprise and a deep enough moat.",
           "Waite's original text pointedly says his appearance is 'somewhat lethargic in tendency', brave and resolute yet a little weary and slow. A foundation too large often brings inertia and dependence on the comfort zone, so he seeks stability in everything and dislikes taking risks."
         ],
-        "waite_1910_desc_excerpt": "The face is rather dark, suggesting also courage, but somewhat lethargic in tendency. The bull's head should be noted as a recurrent symbol on the throne."
+        "waite_1910_desc_excerpt": "The face is rather dark, suggesting also courage, but somewhat lethargic in tendency. The bull's head should be noted as a recurrent symbol on the throne.",
+        "story_tag_zh": "持币的国王",
+        "story_tag_en": "the king with the coin",
+        "story_beat_zh": "国王坐在牛头石座上，一手握金杖，一手搭着膝上的星币，袍下露出铁靴。",
+        "story_beat_en": "A king sits on a throne carved with bull heads, one hand on a golden sceptre, the other on a coin, an iron boot showing under the robe.",
+        "story_gist_zh": "有人坐着稳稳握着权杖",
+        "story_gist_en": "someone sits at ease holding a sceptre and a coin"
       },
       "dim3_interpretation": {
         "core_archetype_zh": "化土成金的实业掌舵者与铁甲丰盛",
@@ -14205,7 +14982,11 @@
         "cross_card_hooks_en": [
           "He sits steadily in the center, his gaze slightly lowered toward the Pentacle and castle on the right. If a young card (such as the Page of Pentacles or the Page of Wands) appears on the left, it often forms a pattern of a senior helmsman mentoring or sizing up a newcomer. If the Seven of Swords or The Tower appears on the right, it warns that the castle and accounts are facing a plot or a sudden risk-control crisis.",
           "A very strong Earth sovereignty card: meeting Wands (Fire) speeds up industrial expansion, and meeting Swords (Air) calls for great vigilance about head-on clashes in legal affairs, compliance or power struggles."
-        ]
+        ],
+        "next_step_zh": "查一次你的现金流和预算，找出一处该调整的地方。",
+        "next_step_en": "Check your cash flow and budget once and find one place to adjust.",
+        "reflection_question_zh": "袍子下露出铁靴，你在丰盛里还保持着哪份警觉？",
+        "reflection_question_en": "Iron boots show under the robe. What kind of alertness do you keep even in comfort?"
       }
     }
   ],
