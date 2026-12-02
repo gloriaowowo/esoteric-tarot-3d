@@ -59,13 +59,21 @@ That story comes from which way the figures face and what they look at. The data
 npx skills add gloriaowowo/esoteric-tarot-3d
 ```
 
-Or clone it into your skills folder:
+Or with the GitHub CLI:
 
 ```bash
-git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esoteric-tarot-3d
+gh skill install gloriaowowo/esoteric-tarot-3d
 ```
 
-Then ask your agent for a tarot reading. Instructions: [SKILL.md](SKILL.md) (English), [SKILL_ZH.md](SKILL_ZH.md) (Chinese).
+Or by hand: clone the repo and copy the skill folder into your agent's skills folder.
+
+```bash
+git clone https://github.com/gloriaowowo/esoteric-tarot-3d && cp -R esoteric-tarot-3d/skills/esoteric-tarot-3d ~/.claude/skills/
+```
+
+If you cloned the whole repo into your skills folder before December 2026, the skill has moved to `skills/esoteric-tarot-3d`; reinstall with one of the commands above.
+
+Then ask your agent for a tarot reading. Instructions: [SKILL.md](skills/esoteric-tarot-3d/SKILL.md) (English), [SKILL_ZH.md](skills/esoteric-tarot-3d/SKILL_ZH.md) (Chinese).
 
 ### MCP server (Claude Desktop, Cursor, Windsurf, Antigravity)
 
@@ -76,7 +84,7 @@ Python 3 standard library only. No `pip install`.
   "mcpServers": {
     "esoteric-tarot-3d": {
       "command": "python3",
-      "args": ["/ABSOLUTE/PATH/TO/esoteric-tarot-3d/scripts/mcp_server.py"]
+      "args": ["/ABSOLUTE/PATH/TO/esoteric-tarot-3d/skills/esoteric-tarot-3d/scripts/mcp_server.py"]
     }
   }
 }
@@ -92,6 +100,8 @@ Four tools:
 Every tool takes `lang`: `"en"` (default) or `"zh"`.
 
 ### Command line
+
+Run these from the skill folder, `skills/esoteric-tarot-3d`.
 
 ```bash
 # Draw three cards at random and print a one-page reading sheet
@@ -116,7 +126,7 @@ Add `--lang zh` for Chinese output.
 
 ## Dataset
 
-[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json), also on [Hugging Face](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d). Each of the 78 cards has:
+[tarot_3d_master_78.json](skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json), also on [Hugging Face](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d). Each of the 78 cards has:
 
 - facing, gaze and figure count, plus 290 picture details across the deck
 - upright and reversed meanings

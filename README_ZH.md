@@ -53,13 +53,21 @@
 npx skills add gloriaowowo/esoteric-tarot-3d
 ```
 
-或者克隆到 skills 目录：
+或者用 GitHub CLI：
 
 ```bash
-git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esoteric-tarot-3d
+gh skill install gloriaowowo/esoteric-tarot-3d
 ```
 
-装好后让 agent 帮你抽塔罗就行。说明见 [SKILL_ZH.md](SKILL_ZH.md)。
+也可以手动装：克隆仓库，把里面的 skill 文件夹复制到 agent 的 skills 目录。
+
+```bash
+git clone https://github.com/gloriaowowo/esoteric-tarot-3d && cp -R esoteric-tarot-3d/skills/esoteric-tarot-3d ~/.claude/skills/
+```
+
+2026 年 12 月之前把整个仓库克隆进 skills 目录的，skill 已经搬到 `skills/esoteric-tarot-3d`，请用上面任意一条命令重装。
+
+装好后让 agent 帮你抽塔罗就行。说明见 [SKILL_ZH.md](skills/esoteric-tarot-3d/SKILL_ZH.md)。
 
 ### MCP server（Claude Desktop、Cursor、Windsurf、Antigravity）
 
@@ -70,7 +78,7 @@ git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esot
   "mcpServers": {
     "esoteric-tarot-3d": {
       "command": "python3",
-      "args": ["/绝对路径/esoteric-tarot-3d/scripts/mcp_server.py"]
+      "args": ["/绝对路径/esoteric-tarot-3d/skills/esoteric-tarot-3d/scripts/mcp_server.py"]
     }
   }
 }
@@ -79,6 +87,8 @@ git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esot
 提供 4 个工具：`tarot_draw_spread`、`tarot_analyze_physical_cards`、`tarot_lookup_card`、`tarot_journal_retro`。传 `"lang": "zh"` 输出中文。
 
 ### 命令行
+
+下面的命令在 skill 文件夹 `skills/esoteric-tarot-3d` 里运行。
 
 ```bash
 # 随机抽三张，输出一页中文解读表
@@ -101,7 +111,7 @@ python3 scripts/tarot_engine.py manual --cards "宝剑骑士,圣杯五:rev,隐�
 
 ## 数据集
 
-[tarot_3d_master_78.json](data/processed/tarot_3d_master_78.json)（也在 [Hugging Face](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)）。每张牌有：
+[tarot_3d_master_78.json](skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json)（也在 [Hugging Face](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d)）。每张牌有：
 
 - 人物朝向、视线、人数，290 条画面细节
 - 正位和逆位的意思

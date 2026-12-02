@@ -6,6 +6,9 @@ data/processed/parts/
 journal/
 LAUNCH_KIT.md
 
+# Hugging Face package: the card images live in skills/esoteric-tarot-3d/images; this is a local copy for upload
+dataset/images/
+
 # Python / OS artifacts
 __pycache__/
 *.pyc

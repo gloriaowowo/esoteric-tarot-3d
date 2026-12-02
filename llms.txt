@@ -6,8 +6,8 @@ Use it when a user wants a tarot reading, wants cards from their own physical de
 
 ## Install
 
-- Agent Skill: `npx skills add gloriaowowo/esoteric-tarot-3d`, or `git clone https://github.com/gloriaowowo/esoteric-tarot-3d ~/.claude/skills/esoteric-tarot-3d`
-- MCP server (Python 3 standard library only, no pip install): clone the repo, then add `{"command": "python3", "args": ["/ABSOLUTE/PATH/esoteric-tarot-3d/scripts/mcp_server.py"]}` to the client's `mcpServers` config
+- Agent Skill: `npx skills add gloriaowowo/esoteric-tarot-3d` or `gh skill install gloriaowowo/esoteric-tarot-3d`; the skill lives in `skills/esoteric-tarot-3d`
+- MCP server (Python 3 standard library only, no pip install): clone the repo, then add `{"command": "python3", "args": ["/ABSOLUTE/PATH/esoteric-tarot-3d/skills/esoteric-tarot-3d/scripts/mcp_server.py"]}` to the client's `mcpServers` config
 - Dataset: `load_dataset("gigiiii2025/esoteric-tarot-3d")`
 
 ## MCP tools
@@ -22,12 +22,12 @@ All card tools take `lang`: "en" (default) or "zh".
 ## Docs
 
 - [README](https://github.com/gloriaowowo/esoteric-tarot-3d/blob/main/README.md): overview and quick start
-- [SKILL.md](https://github.com/gloriaowowo/esoteric-tarot-3d/blob/main/SKILL.md): instructions an agent follows when giving a reading
-- [SKILL_ZH.md](https://github.com/gloriaowowo/esoteric-tarot-3d/blob/main/SKILL_ZH.md): the same in Chinese
+- [SKILL.md](https://github.com/gloriaowowo/esoteric-tarot-3d/blob/main/skills/esoteric-tarot-3d/SKILL.md): instructions an agent follows when giving a reading
+- [SKILL_ZH.md](https://github.com/gloriaowowo/esoteric-tarot-3d/blob/main/skills/esoteric-tarot-3d/SKILL_ZH.md): the same in Chinese
 - [Dataset card](https://huggingface.co/datasets/gigiiii2025/esoteric-tarot-3d): fields and statistics
 - [Live demo](https://gloriaowowo.github.io/esoteric-tarot-3d/): draw a spread in the browser
 
 ## Data
 
-- [tarot_3d_master_78.json](https://gloriaowowo.github.io/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json): all 78 cards, bilingual
+- [tarot_3d_master_78.json](https://gloriaowowo.github.io/esoteric-tarot-3d/skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json): all 78 cards, bilingual
 - Card images are scans of the 1971 U.S. Games Systems printing of Pamela Colman Smith's 1909 artwork; the MIT licence does not cover them.

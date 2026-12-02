@@ -11,7 +11,7 @@ import tempfile
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-IMG_DIR = os.path.join(ROOT, "dataset/images")
+IMG_DIR = os.path.join(ROOT, "skills/esoteric-tarot-3d/images")
 OUT_PATH = os.path.join(ROOT, "assets/social_preview.png")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 

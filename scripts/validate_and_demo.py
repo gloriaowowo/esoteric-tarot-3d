@@ -16,7 +16,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PILOT_PATH = os.path.join(ROOT, "data/processed/pilot_5_cards.json")
-DIGNITY_PATH = os.path.join(ROOT, "data/processed/elemental_dignities_rules.json")
+DIGNITY_PATH = os.path.join(ROOT, "skills/esoteric-tarot-3d/data/processed/elemental_dignities_rules.json")
 IMAGE_DIR = os.path.join(ROOT, "data/raw/tarot-json/cards")
 
 

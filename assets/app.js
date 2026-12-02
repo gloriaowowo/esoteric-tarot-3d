@@ -336,7 +336,7 @@
     return obj[base + "_zh"] != null ? obj[base + "_zh"] : (obj[base] != null ? obj[base] : "");
   }
   const cname = (c) => tx(c.identity, "name");
-  const img = (c) => `${BASE}dataset/images/${c.identity.rws_image_file}`;
+  const img = (c) => `${BASE}skills/esoteric-tarot-3d/images/${c.identity.rws_image_file}`;
 
   let CARDS = [], BY_ID = {}, DIGNITY = null, ICHING = {};
   let deck = [], picked = [], topic = "general", lastSpread = null, lastIching = null;
@@ -883,9 +883,9 @@
     $("status").textContent = T.loading;
     try {
       const [m, d, ic] = await Promise.all([
-        fetch(BASE + "data/processed/tarot_3d_master_78.json").then((r) => r.json()),
-        fetch(BASE + "data/processed/elemental_dignities_rules.json").then((r) => r.json()),
-        fetch(BASE + "data/processed/iching_64.json").then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json").then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/elemental_dignities_rules.json").then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/iching_64.json").then((r) => r.json()),
       ]);
       CARDS = m.cards; DIGNITY = d; ICHING = ic;
       CARDS.forEach((c) => { BY_ID[c.identity.id] = c; });

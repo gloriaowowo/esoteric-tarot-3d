@@ -18,7 +18,9 @@ IMG_SRC = os.path.join(ROOT, "data/raw/tarot-json/cards")
 
 DIM1_PATH = os.path.join(PROCESSED, "dim1_esoteric_78.json")
 PILOT_PATH = os.path.join(PROCESSED, "pilot_5_cards.json")
-MASTER_JSON = os.path.join(PROCESSED, "tarot_3d_master_78.json")
+SKILL_DIR = os.path.join(ROOT, "skills", "esoteric-tarot-3d")
+MASTER_JSON = os.path.join(SKILL_DIR, "data/processed/tarot_3d_master_78.json")
+SKILL_IMG_DIR = os.path.join(SKILL_DIR, "images")
 
 HF_DIR = os.path.join(ROOT, "dataset")
 HF_JSONL = os.path.join(HF_DIR, "metadata.jsonl")
@@ -219,6 +221,7 @@ def main():
         for c in merged_cards:
             img_name = c["identity"]["rws_image_file"]
             shutil.copy2(os.path.join(IMG_SRC, img_name), os.path.join(HF_IMG_DIR, img_name))
+            shutil.copy2(os.path.join(IMG_SRC, img_name), os.path.join(SKILL_IMG_DIR, img_name))
 
             row = {
                 "file_name": f"images/{img_name}",
