@@ -1,6 +1,7 @@
 ---
 name: esoteric-tarot-3d
-description: Tarot readings grounded in what is actually drawn on the cards. Use when the user asks for a tarot reading or card draw, wants cards from their own physical deck interpreted (typed names or a photo), asks what a tarot card shows or means (which way the figure faces, symbols, astrology, Kabbalah, reversed meanings), or wants to review past readings. Bundled Python scripts draw the cards and compute facing, gaze, cross-card sightlines and Golden Dawn elemental dignities for all 78 Rider-Waite-Smith cards, so the reading never invents picture details. Runs the reading turn by turn like a human reader: one card at a time, with a check-in after each. English and Chinese.
+description: "Tarot readings grounded in what is actually drawn on the cards. Use when the user asks for a tarot reading or card draw, wants cards from their own physical deck interpreted (typed names or a photo), asks what a tarot card shows or means (which way the figure faces, symbols, astrology, Kabbalah, reversed meanings), or wants to review past readings. Bundled Python scripts draw the cards and compute facing, gaze, cross-card sightlines and Golden Dawn elemental dignities for all 78 Rider-Waite-Smith cards, so the reading never invents picture details. Runs the reading turn by turn like a human reader: one card at a time, with a check-in after each. English and Chinese."
+license: MIT
 ---
 
 # Esoteric Tarot 3D — tarot reading skill
