@@ -163,3 +163,6 @@ a.btn.ghost:hover{border-color:var(--gold-dim)}
 .peek{margin-top:10px}
 .peek summary{cursor:pointer;color:var(--muted);font-size:13px}
 .peek textarea{margin-top:8px;font-size:13px;line-height:1.55;min-height:220px}
+
+.endline{color:var(--muted);font-size:14px;margin:16px 0 0}
+#details .cta{margin-top:22px}
