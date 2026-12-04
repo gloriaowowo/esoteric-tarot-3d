@@ -72,7 +72,8 @@
       },
       oneLine: "The three pictures:",
       askedLine: (q) => `You asked: “${q}”`,
-      noQ: "You did not type a question, so this is read as an open one. Add a question above and this part is rebuilt.",
+      qEcho: (q) => `Your question: ${q}`,
+      noQ: "You did not type a question, so this is read as an open one. Go back to step 1 and add one, and this part is rebuilt.",
       qKind: {
         decide: "This is a should-I question, read here as: if things go on as they are, what does this path look like? The decision stays with you.",
         will: "This is a question about how something turns out, read here as: if things go on as they are, which way does it lean in the near term?",
@@ -85,7 +86,7 @@
       thirdParty: "Cards cannot tell what another person thinks. This reads your side: what you need to see about this.",
       sensitive: "Questions about health, pregnancy, court cases, death or lottery numbers are not for cards; please ask the right professional. Treat what follows only as a way to sort your thoughts.",
       crisis: "If you are in a very hard place or thinking about harming yourself, please reach out now to someone you trust or a local crisis line.",
-      readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
+      readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; you can change it in step 1)" : ""}.`,
       leanLabel: "Where it is heading:",
       lean: {
         decide: {
@@ -262,7 +263,8 @@
       },
       oneLine: "画面总结：",
       askedLine: (q) => `你问的是「${q}」。`,
-      noQ: "你没有填问题，这里按开放的问题来读。在上面填上问题，这一段会重新生成。",
+      qEcho: (q) => `你问的是：${q}`,
+      noQ: "你没有填问题，这里按开放的问题来读。回到第一步填上问题，这一段会重新生成。",
       qKind: {
         decide: "这是一个「该不该」的问题，这里把它读成：照现在这样走，这条路会怎样。决定在你手上。",
         will: "这是一个问结果的问题，这里把它读成：照现在这样走，近期会往哪边去。",
@@ -275,7 +277,7 @@
       thirdParty: "别人心里怎么想，牌说不准。这里读你这一侧：关于这件事，你需要看清什么。",
       sensitive: "健康、怀孕、官司、生死、彩票这类问题不适合用牌来答，请找对应的专业人士。下面的内容只当作整理心情的参考。",
       crisis: "如果你现在很难受，或者有伤害自己的念头，请马上联系你信任的人或当地的心理援助热线。",
-      readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
+      readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以回第一步改）" : ""}。`,
       leanLabel: "走向预测：",
       lean: {
         decide: {
@@ -463,7 +465,7 @@
     picked.push(deck[+b.dataset.i]);
     placeFaceDown(picked.length - 1);
     $("pickHint").textContent = T.pickLeft(3 - picked.length);
-    if (picked.length === 3) reveal(picked);
+    if (picked.length === 3) { const mine = picked; setTimeout(() => { if (picked === mine) reveal(mine); }, 450); }
   }
   function resetSlots() {
     for (let i = 0; i < 3; i++) {
@@ -496,6 +498,7 @@
     $("details").innerHTML = "";
     $("story").innerHTML = `<div id="log" class="log"></div>`;
     $("storyWrap").classList.remove("hidden");
+    setStep("read");
     say(`<p>${esc(T.sess.positions)}</p>`, [{ label: T.sess.turnFirst, fn: () => turnCard(0) }]);
   }
   /* add one message from the reader; buttons are the visitor's possible answers */
@@ -976,6 +979,20 @@
     $("modalBg").classList.remove("hidden");
   }
 
+  /* ---------- the three step pages: question, draw, reading ---------- */
+  let markWay = () => {};
+  function setStep(name, push) {
+    if (name === "read" && !lastSpread) name = "draw";
+    ["ask", "draw", "read"].forEach((p) => $("page-" + p).classList.toggle("hidden", p !== name));
+    const q = $("question").value.trim();
+    ["qEcho", "qEcho2"].forEach((id) => { $(id).textContent = q ? T.qEcho(q) : ""; $(id).classList.toggle("hidden", !q); });
+    if (name === "draw" && (!deck.length || picked.length || lastSpread)) { markWay(""); $("manualBox").classList.add("hidden"); shuffle(); }
+    document.querySelectorAll("#stepsBar .stp").forEach((b) => { b.classList.toggle("on", b.dataset.step === name); if (b.dataset.step === "read") b.disabled = !lastSpread; });
+    $("btnBackRead").classList.toggle("hidden", !lastSpread);
+    window.scrollTo(0, 0);
+    if (push !== false && (history.state || {}).step !== name) history.pushState({ step: name }, "");
+  }
+
   /* ---------- boot ---------- */
   function setTab(name) {
     document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
@@ -1007,9 +1024,19 @@
     }));
     ["question", "background"].forEach((id) => $(id).addEventListener("change", refreshSession));
     /* the four ways to get three cards look alike until one is picked; the picked one lights up */
-    const WAYS = ["btnShuffle", "btnAuto", "btnExample", "btnManual"];
-    const markWay = (id) => WAYS.forEach((w) => $(w).classList.toggle("chosen", w === id));
-    $("btnShuffle").onclick = () => { markWay("btnShuffle"); $("manualBox").classList.add("hidden"); shuffle(); };
+    const WAYS = ["btnAuto", "btnExample", "btnManual"];
+    markWay = (id) => WAYS.forEach((w) => $(w).classList.toggle("chosen", w === id));
+    $("btnShuffle").onclick = () => { markWay(""); $("manualBox").classList.add("hidden"); shuffle(); };
+    $("allowRev").addEventListener("change", () => { markWay(""); shuffle(); });
+    document.querySelectorAll("#stepsBar .stp").forEach((b) => b.addEventListener("click", () => setStep(b.dataset.step)));
+    $("btnToDraw").onclick = () => setStep("draw");
+    $("question").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("question").blur(); setStep("draw"); } });
+    $("btnBackRead").onclick = () => setStep("read");
+    $("btnBackAsk").onclick = () => setStep("ask");
+    $("btnEditQ").onclick = () => setStep("ask");
+    $("btnRedraw").onclick = () => setStep("draw");
+    window.addEventListener("popstate", (e) => setStep((e.state && e.state.step) || "ask", false));
+    history.replaceState({ step: "ask" }, "");
     $("btnAuto").onclick = () => { markWay("btnAuto"); $("manualBox").classList.add("hidden"); drawForMe(); };
     $("btnExample").onclick = () => { markWay("btnExample"); $("manualBox").classList.add("hidden"); example(); };
     $("btnManual").onclick = () => { const open = $("manualBox").classList.toggle("hidden") === false; markWay(open ? "btnManual" : ""); };

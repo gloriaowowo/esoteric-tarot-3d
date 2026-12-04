@@ -15,9 +15,9 @@
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../assets/app.css?v=19" />
+  <link rel="stylesheet" href="../assets/app.css?v=20" />
   <script>window.APP_LANG="zh";window.APP_BASE="../";window.APP_AI_RELAY="https://tarot-beta.gloriaowowo.workers.dev/";</script>
-  <script src="../assets/app.js?v=19" defer></script>
+  <script src="../assets/app.js?v=20" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -32,10 +32,12 @@
     <p class="hint" id="status"></p>
     <div id="app" class="hidden">
       <section id="tab-read">
+        <div class="stepsbar" id="stepsBar"><button class="stp on" data-step="ask"><b>1</b>写下问题</button><span class="ln"></span><button class="stp" data-step="draw"><b>2</b>抽三张牌</button><span class="ln"></span><button class="stp" data-step="read" disabled><b>3</b>看解读</button></div>
+        <div class="page" id="page-ask">
         <h1>来，看看牌怎么说</h1>
         <p class="lede">牌给你的是眼下最可能的走向，和一个换角度看这件事的机会。走向可以变，决定在你手里。我一次翻一张，每翻一张问你一句。</p>
         <div class="panel">
-          <div class="step-title"><span class="step-num">1</span>心里那件事是什么？</div>
+          <div class="step-title">心里那件事是什么？</div>
           <label class="fld" for="question">想问什么？细节可以不说</label>
           <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
           <label class="fld" for="background">想多说两句也行（可不填）</label>
@@ -45,10 +47,18 @@
           <label class="fld">这件事关于什么？</label>
           <div class="chips" id="topics"><span class="chip on" data-topic="general">都可以</span><span class="chip" data-topic="love">感情</span><span class="chip" data-topic="work">工作</span><span class="chip" data-topic="self">自己</span></div>
         </div>
-        <div class="panel">
-          <div class="step-title"><span class="step-num">2</span>把这件事在心里默念一遍，再凭直觉选三张</div>
-          <div class="row" style="margin-top:0">
-            <button class="ghost" id="btnShuffle">洗牌</button>
+        <div class="row nextrow"><button class="primary big" id="btnToDraw">下一步：抽牌 →</button><button class="ghost hidden" id="btnBackRead">回到这次的解读</button></div>
+        </div>
+        <div class="page hidden" id="page-draw">
+        <h1>把这件事在心里默念一遍，再凭直觉选三张</h1>
+        <p class="lede qecho" id="qEcho"></p>
+        <div class="panel drawpanel">
+          <div id="pickPanel">
+            <p class="pickhint" id="pickHint">点「洗牌」开始。</p>
+            <div class="deck" id="deck"></div>
+          </div>
+          <div class="row">
+            <button class="ghost" id="btnShuffle">重新洗牌</button>
             <button class="ghost" id="btnAuto">帮我选</button>
             <button class="ghost" id="btnExample">看一个示例牌阵</button>
             <button class="ghost" id="btnManual">我自己抽好了实体牌</button>
@@ -61,18 +71,20 @@
             <div class="manual"><div><select id="pick0"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev0"> 逆位</label></div><div><select id="pick1"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev1"> 逆位</label></div><div><select id="pick2"></select><label class="check" style="margin-top:6px"><input type="checkbox" id="pickRev2"> 逆位</label></div></div>
             <div class="row"><button class="primary" id="btnManualGo">解读这三张</button></div>
           </div>
-          <div id="pickPanel" class="hidden">
-            <p class="hint" id="pickHint">点「洗牌」开始。</p>
-            <div class="deck" id="deck"></div>
-          </div>
         </div>
+        <div class="row"><button class="ghost" id="btnBackAsk">← 改问题</button></div>
+        </div>
+        <div class="page hidden" id="page-read">
+        <p class="lede qecho" id="qEcho2"></p>
         <div class="panel">
-          <div class="step-title"><span class="step-num">3</span>你的牌</div>
+          <div class="step-title">你的牌</div>
           <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在的处境</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">下一步</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
         </div>
         <div id="storyWrap" class="hidden">
           <div class="panel story" id="story"></div>
           <div id="details"></div>
+        </div>
+        <div class="row readnav"><button class="ghost" id="btnRedraw">重新抽三张</button><button class="ghost" id="btnEditQ">改问题</button></div>
         </div>
       </section>
       <section id="tab-atlas" class="hidden">
