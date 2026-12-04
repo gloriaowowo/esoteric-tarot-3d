@@ -151,7 +151,7 @@ a.btn.primary{background:linear-gradient(180deg,#e2c178,#c79f4d);color:#1b1608;p
 .msg.synth,.msg.closing{border-left-color:var(--gold)}
 .choices{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
 .choices button:disabled{opacity:.35;cursor:default}
-.choices button.chosen,.choices button.ghost.chosen{opacity:1;background:linear-gradient(180deg,#e2c178,#c79f4d);color:#1b1608;border-color:transparent;font-weight:650}
+.choices button.chosen,.choices button.ghost.chosen,button.ghost.chosen{opacity:1;background:linear-gradient(180deg,#e2c178,#c79f4d);color:#1b1608;border-color:transparent;font-weight:650}
 .extra{display:flex;gap:14px;align-items:flex-start}
 .extra img{width:92px;border-radius:8px;border:1px solid var(--gold-dim);flex:none}
 @keyframes msgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}

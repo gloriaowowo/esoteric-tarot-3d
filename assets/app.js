@@ -1006,10 +1006,13 @@
       refreshSession();
     }));
     ["question", "background"].forEach((id) => $(id).addEventListener("change", refreshSession));
-    $("btnShuffle").onclick = shuffle;
-    $("btnAuto").onclick = drawForMe;
-    $("btnExample").onclick = example;
-    $("btnManual").onclick = () => $("manualBox").classList.toggle("hidden");
+    /* the four ways to get three cards look alike until one is picked; the picked one lights up */
+    const WAYS = ["btnShuffle", "btnAuto", "btnExample", "btnManual"];
+    const markWay = (id) => WAYS.forEach((w) => $(w).classList.toggle("chosen", w === id));
+    $("btnShuffle").onclick = () => { markWay("btnShuffle"); $("manualBox").classList.add("hidden"); shuffle(); };
+    $("btnAuto").onclick = () => { markWay("btnAuto"); $("manualBox").classList.add("hidden"); drawForMe(); };
+    $("btnExample").onclick = () => { markWay("btnExample"); $("manualBox").classList.add("hidden"); example(); };
+    $("btnManual").onclick = () => { const open = $("manualBox").classList.toggle("hidden") === false; markWay(open ? "btnManual" : ""); };
     $("btnManualGo").onclick = manualRead;
     $("deck").addEventListener("click", onPick);
     $("deck").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(e); } });
