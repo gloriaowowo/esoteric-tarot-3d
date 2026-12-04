@@ -15,9 +15,9 @@
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../assets/app.css?v=14" />
+  <link rel="stylesheet" href="../assets/app.css?v=15" />
   <script>window.APP_LANG="zh";window.APP_BASE="../";</script>
-  <script src="../assets/app.js?v=14" defer></script>
+  <script src="../assets/app.js?v=15" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -40,6 +40,7 @@
           <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
           <label class="fld" for="background">想多说两句也行（可不填）</label>
           <textarea id="background" placeholder="例如：在同一家公司待了五年，手上有个钱少一点但更感兴趣的机会。"></textarea>
+          <p class="hint" id="bgNote">这段话会带进最后一步「复制给我的 AI」，让你的 AI 结合你的情况来讲。网页上的解读只看牌和你问的是哪类问题。</p>
           <p class="hint" id="privacyNote">你写的内容只留在你自己的浏览器里，不会上传，也不会保存，我看不到。</p>
           <label class="fld">这件事关于什么？</label>
           <div class="chips" id="topics"><span class="chip on" data-topic="general">都可以</span><span class="chip" data-topic="love">感情</span><span class="chip" data-topic="work">工作</span><span class="chip" data-topic="self">自己</span></div>
@@ -67,7 +68,7 @@
         </div>
         <div class="panel">
           <div class="step-title"><span class="step-num">3</span>你的牌</div>
-          <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在卡在哪</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">下一步</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
+          <div class="slots"><div class="slot"><div class="slot-role" id="role0">怎么走到这里</div><div class="flip" id="flip0"><div class="flip-inner"></div></div><div class="slot-name" id="name0"></div><div class="slot-gaze" id="gaze0"></div></div><div class="link" id="link0"></div><div class="slot"><div class="slot-role" id="role1">现在的处境</div><div class="flip" id="flip1"><div class="flip-inner"></div></div><div class="slot-name" id="name1"></div><div class="slot-gaze" id="gaze1"></div></div><div class="link" id="link1"></div><div class="slot"><div class="slot-role" id="role2">下一步</div><div class="flip" id="flip2"><div class="flip-inner"></div></div><div class="slot-name" id="name2"></div><div class="slot-gaze" id="gaze2"></div></div></div>
         </div>
         <div id="storyWrap" class="hidden">
           <div class="panel story" id="story"></div>
