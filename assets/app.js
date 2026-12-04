@@ -26,8 +26,9 @@
       facing: { left: "faces left", right: "faces right", front: "faces forward", back: "seen from behind", mixed: "several, facing each other", falling: "falling", none: "none in the picture" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
       sess: {
-        positions: "All three are down. The left card shows how you got here, the middle one where you are now, the right one the next step. I will turn them one at a time and check with you after each.",
+        positions: "All three are down. The left card shows how you got here, the middle one where you are now, the right one the next step. Tap the first card to turn it. We go one at a time, and I check with you after each.",
         turnFirst: "Turn the first card", turnNext: "Turn the next card", toSynth: "Put the three together",
+        tapHint: "Tap this card to turn it", tapWait: "This one comes later. Turn the glowing card first.", tapAnswer: "Answer the question below first, then the next card turns.",
         heavy: "This one looks heavy. No need to panic; I will tell you plainly what it shows.",
         light: "This is a kind card to find here.",
         major: "A Major Arcana card, so it carries more weight than the others.",
@@ -217,8 +218,9 @@
       facing: { left: "朝左", right: "朝右", front: "朝正面", back: "背对画面", mixed: "几个人彼此相对", falling: "在坠落", none: "画面里没有人" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
       sess: {
-        positions: "三张都在这了，先别急。左边这张看你怎么走到这里，中间看你现在的处境，右边看下一步。我一张一张翻，每翻一张问你一句。",
+        positions: "三张都在这了，先别急。左边这张看你怎么走到这里，中间看你现在的处境，右边看下一步。点第一张牌把它翻开，一张一张来，每翻一张我问你一句。",
         turnFirst: "翻开第一张", turnNext: "翻开下一张", toSynth: "三张合起来看",
+        tapHint: "点这张牌翻开", tapWait: "这张晚一点翻，先翻发光的那张。", tapAnswer: "先回答下面那句，下一张就会翻开。",
         heavy: "这张看着重。别慌，我照实讲它在说什么。",
         light: "这张在这个位置上，是张让人松口气的牌。",
         major: "这是一张大牌，分量比另外几张重。",
@@ -469,7 +471,7 @@
   }
   function resetSlots() {
     for (let i = 0; i < 3; i++) {
-      $("flip" + i).classList.remove("flipped");
+      $("flip" + i).classList.remove("flipped", "next");
       $("flip" + i).querySelector(".flip-inner").innerHTML = `<div class="face empty">${i + 1}</div>`;
       $("name" + i).innerHTML = ""; $("gaze" + i).textContent = "";
     }
@@ -499,13 +501,13 @@
     $("story").innerHTML = `<div id="log" class="log"></div>`;
     $("storyWrap").classList.remove("hidden");
     setStep("read");
-    say(`<p>${esc(T.sess.positions)}</p>`, [{ label: T.sess.turnFirst, fn: () => turnCard(0) }]);
+    say(`<p>${esc(T.sess.positions)}</p>`, [{ label: T.sess.turnFirst, fn: () => turnCard(0), turn: 0 }]);
   }
   /* add one message from the reader; buttons are the visitor's possible answers */
   function say(html, buttons, cls) {
     const m = document.createElement("div");
     m.className = "msg" + (cls ? " " + cls : "");
-    m.innerHTML = html + (buttons && buttons.length ? `<div class="choices">${buttons.map((b, k) => `<button class="${b.ghost ? "ghost" : "primary"}" data-k="${k}">${esc(b.label)}</button>`).join("")}</div>` : "");
+    m.innerHTML = html + (buttons && buttons.length ? `<div class="choices">${buttons.map((b, k) => `<button class="${b.ghost ? "ghost" : "primary"}" data-k="${k}"${b.turn != null ? ` data-turn="${b.turn}"` : ""}>${esc(b.label)}</button>`).join("")}</div>` : "");
     $("log").appendChild(m);
     if (buttons && buttons.length) m.querySelector(".choices").addEventListener("click", (e) => {
       const b = e.target.closest("button"); if (!b || b.disabled) return;
@@ -514,11 +516,25 @@
       b.classList.add("chosen");
       pick.fn();
     });
+    (buttons || []).forEach((b) => { if (b.turn != null) armCard(b.turn); });
     m.scrollIntoView({ behavior: "smooth", block: "nearest" });
     return m;
   }
+  /* the next card to turn glows and can be tapped; tapping it presses the matching button */
+  function armCard(i) {
+    for (let k = 0; k < 3; k++) $("flip" + k).classList.toggle("next", k === i);
+    $("gaze" + i).textContent = T.sess.tapHint;
+  }
+  function onCardTap(i) {
+    const f = $("flip" + i);
+    if (!S || f.classList.contains("flipped")) return;
+    const b = document.querySelector(`#log .choices button[data-turn="${i}"]:not(:disabled)`);
+    if (b) { b.click(); return; }
+    toast(document.querySelector(".flip.next") ? T.sess.tapWait : T.sess.tapAnswer);
+  }
   function turnCard(i) {
     const item = S.spread[i], g = geo(item);
+    for (let k = 0; k < 3; k++) $("flip" + k).classList.remove("next");
     $("flip" + i).classList.add("flipped");
     $("name" + i).innerHTML = esc(cname(item.card)) + (item.reversed ? ` <span class="rv">(${T.reversed})</span>` : "");
     $("gaze" + i).textContent = "";
@@ -563,7 +579,7 @@
     if (v !== "no") { say(`<p>${esc(v === "yes" ? T.sess.rYes : T.sess.rPartly)}</p>`, null, "reply"); setTimeout(next, 700); return; }
     const alt = altReading(S.spread[i]);
     say(`<p>${esc(T.sess.rNo)}</p>${alt ? `<p><strong>${S.spread[i].reversed ? T.sess.altRev : T.sess.altUp}</strong>${EN ? " " : ""}${rich(alt)}</p>` : ""}<p class="muted">${esc(T.sess.altEnd)}</p>`,
-      [{ label: i < 2 ? T.sess.turnNext : T.sess.toSynth, fn: next }], "reply");
+      [i < 2 ? { label: T.sess.turnNext, fn: next, turn: i + 1 } : { label: T.sess.toSynth, fn: next }], "reply");
   }
   function synthHtml() {
     const sp = EN ? " " : "", spread = S.spread;
@@ -1041,6 +1057,7 @@
     $("btnExample").onclick = () => { markWay("btnExample"); $("manualBox").classList.add("hidden"); example(); };
     $("btnManual").onclick = () => { const open = $("manualBox").classList.toggle("hidden") === false; markWay(open ? "btnManual" : ""); };
     $("btnManualGo").onclick = manualRead;
+    [0, 1, 2].forEach((i) => $("flip" + i).addEventListener("click", () => onCardTap(i)));
     $("deck").addEventListener("click", onPick);
     $("deck").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(e); } });
     ["aSearch", "aSuit"].forEach((id) => $(id).addEventListener("input", renderAtlas));

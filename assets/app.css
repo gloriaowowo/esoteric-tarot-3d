@@ -195,3 +195,10 @@ button.primary.big{font-size:17px;padding:14px 28px}
 .drawpanel .deck{padding-left:32px}
 .readnav{margin-top:18px}
 @media(max-width:720px){.stp{font-size:13.5px}.stp:not(.on){font-size:0;gap:0}.stp b{font-size:13px}.stepsbar{gap:8px;flex-wrap:nowrap;margin-bottom:16px}.stepsbar .ln{flex:1 1 14px}.drawpanel{padding:14px 10px}.drawpanel .back{width:36px;height:58px;margin:0 0 10px -21px}.drawpanel .deck{padding:18px 4px 4px 25px;min-height:0}.page{min-height:calc(100vh - 250px)}#page-ask,#page-draw{justify-content:flex-start}}
+/* the card that is next to turn: glows and can be tapped */
+.flip.next{cursor:pointer}
+.flip.next .face.bk{border-color:var(--gold);animation:glow 1.6s ease-in-out infinite}
+.flip.next:hover .flip-inner{transform:translateY(-4px)}
+.flip.next+.slot-name+.slot-gaze{color:var(--gold);font-weight:650;font-size:13.5px}
+@keyframes glow{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 10px rgba(214,178,98,.35)}50%{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(214,178,98,.75)}}
+@media(prefers-reduced-motion:reduce){.flip.next .face.bk{animation:none;box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(214,178,98,.6)}}
