@@ -473,7 +473,7 @@
     h += `<p><strong>${T.sess.youLead[i]}</strong>${sp}${esc(answerText(x, true, i))}</p>`;
     h += `<p class="ask">${esc(T.sess.checks[i])}</p>`;
     say(h, [
-      { label: T.sess.yes, fn: () => feedback(i, "yes") },
+      { label: T.sess.yes, ghost: true, fn: () => feedback(i, "yes") },
       { label: T.sess.partly, ghost: true, fn: () => feedback(i, "partly") },
       { label: T.sess.no, ghost: true, fn: () => feedback(i, "no") },
     ], "card");
