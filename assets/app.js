@@ -19,7 +19,7 @@
       pickLeft: (n) => (n === 0 ? "Three cards chosen." : `Pick ${n} more card${n > 1 ? "s" : ""}.`),
       shuffleFirst: "Click “Shuffle the deck” first.",
       gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks out of the picture", blind: "blindfolded", mixed: "several gazes", none: "no figure" },
-      facing: { left: "figure faces left", right: "figure faces right", front: "figure faces forward", back: "figure seen from behind", mixed: "figures face each other", falling: "figure falling", none: "no figure" },
+      facing: { left: "faces left", right: "faces right", front: "faces forward", back: "seen from behind", mixed: "several, facing each other", falling: "falling", none: "none in the picture" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
       sess: {
         positions: "All three are down. The left card shows how you got here, the middle one where you are now, the right one the next step. I will turn them one at a time and check with you after each.",
@@ -179,7 +179,7 @@
       pickLeft: (n) => (n === 0 ? "三张牌选好了。" : `再选 ${n} 张。`),
       shuffleFirst: "先点「洗牌」。",
       gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "看向画面外", blind: "蒙着眼", mixed: "多道视线", none: "画面无人物" },
-      facing: { left: "人物朝左", right: "人物朝右", front: "人物朝正面", back: "人物背对画面", mixed: "人物相对", falling: "人物在坠落", none: "画面无人物" },
+      facing: { left: "朝左", right: "朝右", front: "朝正面", back: "背对画面", mixed: "几个人彼此相对", falling: "在坠落", none: "画面里没有人" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
       sess: {
         positions: "三张都在这了，先别急。左边这张看你怎么走到这里，中间看你现在的处境，右边看下一步。我一张一张翻，每翻一张问你一句。",
