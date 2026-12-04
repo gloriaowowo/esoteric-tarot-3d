@@ -168,3 +168,9 @@ a.btn.ghost:hover{border-color:var(--gold-dim)}
 #details .cta{margin-top:16px;border-color:var(--gold)}
 .cta h3{margin:0 0 6px;font-size:17px;color:var(--gold)}
 .morelead{margin:20px 0 8px}
+
+.beta{margin:4px 0 14px;padding:12px 14px;border:1px dashed var(--gold-dim);border-radius:10px}
+.beta h4{margin:0 0 10px;font-size:15px;color:var(--cyan)}
+.beta .note{margin:0 0 10px}
+.beta #betaAfter{margin:10px 0 0}
+.beta-out{margin-top:12px;white-space:pre-wrap;line-height:1.75;font-size:15.5px;border-top:1px solid var(--border);padding-top:12px}
