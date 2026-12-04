@@ -88,14 +88,35 @@
       readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
       leanLabel: "Where it is heading:",
       lean: {
-        toward: "As things stand, this leans toward going ahead: the middle card already faces the next step, and what you meet there is what the third card shows.",
-        back: "As things stand, this leans toward pausing: the middle card still has its back to the next step, and what is in front of you needs dealing with first.",
-        front: "The cards lean neither way: the middle card looks straight at you, and the decision is in your hands.",
-        none: "The cards show no clear lean: prepare for what the third card shows.",
-        futRev: "The third card is upside-down: the next step is held back or delayed for now, so do not rush it.",
+        decide: {
+          toward: "This leans toward going ahead.",
+          back: "This leans toward waiting: what is in front of you needs dealing with first.",
+          front: "The cards do not choose for you. Both ways are open, and it comes down to which one you want more.",
+          none: "The cards show no clear lean.",
+        },
+        other: {
+          toward: "As things stand, this moves forward.",
+          back: "As things stand, this stalls for a while: what is in front of you needs dealing with first.",
+          front: "Which way this goes depends mostly on what you do next.",
+          none: "It is too early to tell which way this goes.",
+        },
+        decideLate: {
+          toward: "You are ready to move, but the timing is not there yet. This leans toward waiting a little.",
+          back: "This leans toward staying put: what is in front of you is unfinished, and the next step is not ready either.",
+          front: "The cards do not choose for you, and there is no need to decide yet: the next step is not ready.",
+          none: "This leans toward waiting: the next step is not ready yet.",
+        },
+        otherLate: {
+          toward: "You are already moving forward, but the next step will come later than you want. Do not rush it.",
+          back: "As things stand, this stalls for a while: what is in front of you comes first, and the next step will be late too.",
+          front: "Which way this goes depends mostly on what you do next. The next step will come late, so there is no need to decide yet.",
+          none: "The next step will come later than you want. Do not rush it.",
+        },
+        ahead: "What you are likely to meet:",
+        watch: "What to watch for:",
       },
-      leanNote: "This describes the near term as things stand. If the situation changes, so does the reading.",
-      leanRule: "Why: the way the middle card faces shows whether you are ready; the third card shows what you meet if you go on.",
+      leanNote: "This describes the near term as things stand. If the situation changes, so does the outcome.",
+      leanRule: (a, b) => `This rests on ${a} and ${b}.`,
       stepLabel: "One thing to do this week:",
       stepLabelRev: "While that is held back, one small thing for this week:",
       takeLabel: "A question to take with you:",
@@ -257,14 +278,35 @@
       readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
       leanLabel: "走向预测：",
       lean: {
-        toward: "照现在这样走，偏向往前：中间那张牌已经朝着下一步，走过去会遇到的就是第三张牌画的事。",
-        back: "照现在这样走，偏向先停一停：中间那张牌还背对着下一步，眼前这件事要先处理。",
-        front: "牌面没有偏向哪一边：中间那张牌直视着你，决定在你手上。",
-        none: "牌面没有明显的偏向：照第三张牌画的事去准备。",
-        futRev: "第三张牌是倒着的：下一步现在被压住或延后，先别急。",
+        decide: {
+          toward: "偏向可以去做。",
+          back: "偏向先等一等，眼前还有事没处理完。",
+          front: "牌没有替你选。两条路都走得通，看你自己更想要哪一边。",
+          none: "牌没有给出明显的倾向。",
+        },
+        other: {
+          toward: "照现在这样走，这件事会往前推进。",
+          back: "照现在这样走，这件事会先停一阵，眼前的事得先处理完。",
+          front: "接下来往哪边走，主要看你自己怎么做。",
+          none: "接下来往哪边走，现在还看不出来。",
+        },
+        decideLate: {
+          toward: "你自己已经想动了，只是时机还没到，偏向再等一等。",
+          back: "偏向先不动：眼前的事还没处理完，下一步也还没到时候。",
+          front: "牌没有替你选，眼下也不用急着定：下一步还没到时候。",
+          none: "偏向先等一等，下一步还没到时候。",
+        },
+        otherLate: {
+          toward: "你这边已经在往前走，只是下一步会来得晚一些，先别急。",
+          back: "照现在这样走，这件事会先停一阵：眼前的事要先处理，下一步也会来得晚。",
+          front: "接下来往哪边走，主要看你自己怎么做。下一步会来得晚一些，不用急着定。",
+          none: "下一步会来得晚一些，先别急。",
+        },
+        ahead: "接下来会遇到的：",
+        watch: "要留意的是：",
       },
-      leanNote: "这说的是照现在走的近期走向。情况变了，牌的话也会变。",
-      leanRule: "依据：中间那张牌的朝向说明你准备好了没有，第三张牌画的是走下去会遇到的事。",
+      leanNote: "这说的是照现在走的近期走向。情况变了，结果也会变。",
+      leanRule: (a, b) => `这个判断看的是【${a}】和【${b}】两张牌。`,
       stepLabel: "这周可以做的一件事：",
       stepLabelRev: "在它松动之前，这周可以先做一件小事：",
       takeLabel: "带走一个问题：",
@@ -535,9 +577,12 @@
     if (q && OTHER.test(q.toLowerCase()) && (kind === "will" || kind === "why" || kind === "when")) k += sp + T.thirdParty;
     if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
     h += `<p class="kind">${esc(k)}</p>`;
-    let lean = T.lean[stance(spread[1])];
-    if (spread[2].reversed) lean += sp + T.lean.futRev;
-    h += `<div class="answer"><p class="lean" style="border-top:0;padding-top:0;margin-top:0"><strong>${T.leanLabel}</strong> ${esc(lean)}</p><p class="rule">${T.leanNote}${sp}${T.leanRule}</p></div>`;
+    const late = spread[2].reversed;
+    const lean = T.lean[(kind === "decide" ? "decide" : "other") + (late ? "Late" : "")][stance(spread[1])];
+    const ahead = firstSentence(answerText(spread[2], true, 2));
+    h += `<div class="answer"><p class="lean" style="border-top:0;padding-top:0;margin-top:0"><strong>${T.leanLabel}</strong> ${esc(lean)}</p>`;
+    if (ahead) h += `<p class="lean" style="border-top:0;padding-top:0"><strong>${late ? T.lean.watch : T.lean.ahead}</strong> ${esc(ahead)}</p>`;
+    h += `<p class="rule">${T.leanNote}${sp}${esc(T.leanRule(S.names[1], S.names[2]))}</p></div>`;
     return h;
   }
   function synth() {
