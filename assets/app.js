@@ -66,7 +66,7 @@
         leaves: (a, b) => `${cap(b)} looks the other way, past ${a}.`,
         none: (a, b) => `${cap(a)} and ${b} each keep to their own scene.`,
       },
-      oneLine: "In one line:",
+      oneLine: "The three pictures:",
       askedLine: (q) => `You asked: “${q}”`,
       noQ: "You did not type a question, so this is read as an open one. Add a question above and this part is rebuilt.",
       qKind: {
@@ -82,7 +82,7 @@
       sensitive: "Questions about health, pregnancy, court cases, death or lottery numbers are not for cards; please ask the right professional. Treat what follows only as a way to sort your thoughts.",
       crisis: "If you are in a very hard place or thinking about harming yourself, please reach out now to someone you trust or a local crisis line.",
       readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; change it above)" : ""}.`,
-      leanLabel: "Plainly:",
+      leanLabel: "Where it is heading:",
       lean: {
         toward: "As things stand, this leans toward going ahead: the middle card already faces the next step, and what you meet there is what the third card shows.",
         back: "As things stand, this leans toward pausing: the middle card still has its back to the next step, and what is in front of you needs dealing with first.",
@@ -223,7 +223,7 @@
         leaves: (a, b) => `${b}朝着另一边，没有看${a}。`,
         none: (a, b) => `${a}和${b}各在各的画面里，谁也没看谁。`,
       },
-      oneLine: "一句话：",
+      oneLine: "画面总结：",
       askedLine: (q) => `你问的是「${q}」。`,
       noQ: "你没有填问题，这里按开放的问题来读。在上面填上问题，这一段会重新生成。",
       qKind: {
@@ -239,7 +239,7 @@
       sensitive: "健康、怀孕、官司、生死、彩票这类问题不适合用牌来答，请找对应的专业人士。下面的内容只当作整理心情的参考。",
       crisis: "如果你现在很难受，或者有伤害自己的念头，请马上联系你信任的人或当地的心理援助热线。",
       readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以在上面改）" : ""}。`,
-      leanLabel: "直接说：",
+      leanLabel: "走向预测：",
       lean: {
         toward: "照现在这样走，偏向往前：中间那张牌已经朝着下一步，走过去会遇到的就是第三张牌画的事。",
         back: "照现在这样走，偏向先停一停：中间那张牌还背对着下一步，眼前这件事要先处理。",
