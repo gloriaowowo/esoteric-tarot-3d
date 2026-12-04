@@ -2,7 +2,7 @@
 
 # Esoteric Tarot 3D
 
-### AI tarot that actually sees the cards
+### An AI tarot reader, online. A full simulation of an in-person reading.
 
 Ask a chatbot to read a tarot card and it usually has only the card's name, so it describes the picture from memory and often gets it wrong. This tool has the AI look at the card first.
 
