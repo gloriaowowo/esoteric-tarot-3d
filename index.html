@@ -15,9 +15,9 @@
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="./assets/app.css?v=10" />
+  <link rel="stylesheet" href="./assets/app.css?v=12" />
   <script>window.APP_LANG="en";window.APP_BASE="./";</script>
-  <script src="./assets/app.js?v=10" defer></script>
+  <script src="./assets/app.js?v=12" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -75,10 +75,8 @@
       </section>
       <section id="tab-atlas" class="hidden">
         <div class="filters">
-          <input type="text" id="aSearch" placeholder="Search by card name, symbol or zodiac sign (e.g. lantern, Scorpio)" />
-          <select id="aElement"><option value="">All elements</option><option value="Fire">Fire</option><option value="Water">Water</option><option value="Air">Air</option><option value="Earth">Earth</option></select>
-          <select id="aFacing"><option value="">Any facing</option><option value="left">Faces left</option><option value="right">Faces right</option><option value="front">Faces you</option><option value="back">Back to you</option><option value="mixed">Figures face each other</option><option value="falling">Falling</option><option value="none">No figure</option></select>
-          <select id="aGaze"><option value="">Any gaze</option><option value="left">←</option><option value="right">→</option><option value="down_left">↙</option><option value="up_left">↖</option><option value="down_right">↘</option><option value="up_right">↗</option><option value="front">At you</option><option value="mixed">Several</option><option value="none">None</option></select>
+          <input type="text" id="aSearch" placeholder="Search by card name, keyword or something in the picture (e.g. hope, lantern)" />
+          <select id="aSuit"><option value="">All 78 cards</option><option value="major">Major Arcana (22)</option><option value="wands">Wands</option><option value="cups">Cups</option><option value="swords">Swords</option><option value="pentacles">Pentacles</option></select>
         </div>
         <p class="hint" id="aCount"></p>
         <div class="grid" id="grid"></div>

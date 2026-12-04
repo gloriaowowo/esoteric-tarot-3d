@@ -18,8 +18,8 @@
       reversed: "reversed",
       pickLeft: (n) => (n === 0 ? "Three cards chosen." : `Pick ${n} more card${n > 1 ? "s" : ""}.`),
       shuffleFirst: "Click “Shuffle the deck” first.",
-      gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks straight at you", blind: "blindfolded", mixed: "several gazes", none: "no figure" },
-      facing: { left: "faces left", right: "faces right", front: "faces you", back: "back to you", mixed: "figures face each other", falling: "falling", none: "no figure" },
+      gaze: { left: "looks ←", right: "looks →", down_left: "looks ↙", up_left: "looks ↖", down_right: "looks ↘", up_right: "looks ↗", front: "looks out of the picture", blind: "blindfolded", mixed: "several gazes", none: "no figure" },
+      facing: { left: "figure faces left", right: "figure faces right", front: "figure faces forward", back: "figure seen from behind", mixed: "figures face each other", falling: "figure falling", none: "no figure" },
       link: { face: ["⇄", "face to face"], apart: ["⇠ ⇢", "turned apart"], behind: ["⇠ ⇠", "back turned"], onward: ["⇢ ⇢", "moving on"], toward: ["⇢", "looks over"], away: ["⇠", "looks away"], seen: ["⇠", "is watched"], leaves: ["⇢", "moves on"], none: ["·", "side by side"] },
       sess: {
         positions: "All three are down. The left card shows how you got here, the middle one where it is stuck, the right one the next step. I will turn them one at a time and check with you after each.",
@@ -175,8 +175,8 @@
       reversed: "逆位",
       pickLeft: (n) => (n === 0 ? "三张牌选好了。" : `再选 ${n} 张。`),
       shuffleFirst: "先点「洗牌」。",
-      gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "直视着你", blind: "蒙着眼", mixed: "多道视线", none: "画面无人物" },
-      facing: { left: "面朝左", right: "面朝右", front: "正对着你", back: "背对着你", mixed: "人物相对", falling: "坠落中", none: "无人物" },
+      gaze: { left: "看向 ←", right: "看向 →", down_left: "看向 ↙", up_left: "看向 ↖", down_right: "看向 ↘", up_right: "看向 ↗", front: "看向画面外", blind: "蒙着眼", mixed: "多道视线", none: "画面无人物" },
+      facing: { left: "人物朝左", right: "人物朝右", front: "人物朝正面", back: "人物背对画面", mixed: "人物相对", falling: "人物在坠落", none: "画面无人物" },
       link: { face: ["⇄", "面对面"], apart: ["⇠ ⇢", "各朝一边"], behind: ["⇠ ⇠", "背对着"], onward: ["⇢ ⇢", "一路向前"], toward: ["⇢", "望过去"], away: ["⇠", "别过头"], seen: ["⇠", "被看着"], leaves: ["⇢", "往前走"], none: ["·", "并排"] },
       sess: {
         positions: "三张都在这了，先别急。左边这张看你怎么走到这里，中间看现在卡在哪，右边看下一步。我一张一张翻，每翻一张问你一句。",
@@ -448,7 +448,7 @@
     const item = S.spread[i], g = geo(item);
     $("flip" + i).classList.add("flipped");
     $("name" + i).innerHTML = esc(cname(item.card)) + (item.reversed ? ` <span class="rv">(${T.reversed})</span>` : "");
-    $("gaze" + i).textContent = `${T.facing[g.face] || g.face} · ${T.gaze[g.gaze] || g.gaze}`;
+    $("gaze" + i).textContent = "";
     if (i > 0) {
       const r = S.rels[i - 1];
       $("link" + (i - 1)).innerHTML = `<b>${T.link[r][0]}</b>${T.link[r][1]}`;
@@ -779,8 +779,8 @@
     en: { Fire: "what I myself want", Water: "how I feel about it and the people in it", Air: "thinking it through and saying it out loud", Earth: "money, health and the day-to-day practicalities" },
   };
   const GAZE_WORDS = {
-    zh: { front: "直视着你", blind: "蒙着眼", left: "看向左边", right: "看向右边", down_left: "看向左下", down_right: "看向右下", up_left: "看向左上", up_right: "看向右上", mixed: "几道视线方向不同", none: "" },
-    en: { front: "looking straight at you", blind: "blindfolded", left: "looking left", right: "looking right", down_left: "looking down to the left", down_right: "looking down to the right", up_left: "looking up to the left", up_right: "looking up to the right", mixed: "gazes in different directions", none: "" },
+    zh: { front: "看向画面外", blind: "蒙着眼", left: "看向左边", right: "看向右边", down_left: "看向左下", down_right: "看向右下", up_left: "看向左上", up_right: "看向右上", mixed: "几道视线方向不同", none: "" },
+    en: { front: "looking straight out of the picture", blind: "blindfolded", left: "looking left", right: "looking right", down_left: "looking down to the left", down_right: "looking down to the right", up_left: "looking up to the left", up_right: "looking up to the right", mixed: "gazes in different directions", none: "" },
   };
   /* the text a visitor pastes into their own assistant: card facts in the page language plus how to answer */
   function aiPrompt(spread, A, rels, lights) {
@@ -846,29 +846,30 @@
   function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); }
 
   /* ---------- atlas ---------- */
+  /* upright keywords shown under each card in the atlas: [zh, en] */
+  const KEYWORDS = {"major_00":["新的开始 · 冒险 · 天真","new beginnings · leap of faith · innocence"],"major_01":["行动力 · 资源在手 · 专注","willpower · skill · making it happen"],"major_02":["直觉 · 沉默 · 没说出口的事","intuition · silence · what is hidden"],"major_03":["丰盛 · 滋养 · 享受","abundance · nurture · pleasure"],"major_04":["秩序 · 掌控 · 责任","structure · authority · responsibility"],"major_05":["传统 · 规矩 · 求教","tradition · rules · guidance"],"major_06":["选择 · 亲密 · 心意相通","choice · intimacy · shared values"],"major_07":["意志 · 前进 · 掌握方向","drive · victory · self-control"],"major_08":["温柔的力量 · 耐心 · 勇气","gentle strength · patience · courage"],"major_09":["独处 · 内省 · 寻找答案","solitude · reflection · seeking"],"major_10":["转变 · 时机 · 起落","change · timing · ups and downs"],"major_11":["公平 · 因果 · 做决定","fairness · consequences · decision"],"major_12":["暂停 · 换个角度 · 放手","pause · new perspective · surrender"],"major_13":["结束 · 告别 · 转变","endings · letting go · transformation"],"major_14":["平衡 · 调和 · 慢慢来","balance · moderation · patience"],"major_15":["束缚 · 欲望 · 上瘾","bondage · temptation · attachment"],"major_16":["突变 · 崩塌 · 真相暴露","sudden upheaval · collapse · revelation"],"major_17":["希望 · 疗愈 · 平静","hope · healing · calm"],"major_18":["不安 · 迷雾 · 潜意识","uncertainty · illusion · the subconscious"],"major_19":["喜悦 · 成功 · 明朗","joy · success · clarity"],"major_20":["觉醒 · 清算 · 重新开始","awakening · reckoning · second chance"],"major_21":["完成 · 圆满 · 新的阶段","completion · wholeness · next chapter"],"wands_01":["新的热情 · 灵感 · 起步","spark · inspiration · fresh start"],"wands_02":["规划 · 远望 · 做选择","planning · looking ahead · decision"],"wands_03":["扩展 · 远见 · 等待成果","expansion · foresight · waiting for results"],"wands_04":["庆祝 · 安定 · 归属","celebration · home · stability"],"wands_05":["竞争 · 摩擦 · 各说各话","competition · friction · clashing views"],"wands_06":["胜利 · 被认可 · 自信","victory · recognition · confidence"],"wands_07":["坚守立场 · 防御 · 不退让","standing your ground · defense · persistence"],"wands_08":["进展迅速 · 消息 · 行动","swift movement · news · momentum"],"wands_09":["带伤坚持 · 戒备 · 最后一关","resilience · guardedness · last stretch"],"wands_10":["负担过重 · 责任 · 硬撑","overload · burden · pushing through"],"wands_11":["好奇 · 探索 · 新消息","curiosity · exploration · eager start"],"wands_12":["冲劲 · 冒险 · 急躁","energy · adventure · impulsiveness"],"wands_13":["自信 · 热情 · 有魅力","confidence · warmth · magnetism"],"wands_14":["领导力 · 远见 · 果断","leadership · vision · boldness"],"cups_01":["新的感情 · 情感涌动 · 敞开","new feeling · overflowing emotion · openness"],"cups_02":["相互吸引 · 结合 · 对等","mutual attraction · partnership · connection"],"cups_03":["友情 · 庆祝 · 相聚","friendship · celebration · community"],"cups_04":["倦怠 · 无动于衷 · 没看见的机会","apathy · boredom · missed offer"],"cups_05":["失落 · 懊悔 · 只看到失去的","loss · regret · dwelling on what's gone"],"cups_06":["回忆 · 旧人旧事 · 单纯","nostalgia · the past · innocence"],"cups_07":["选择太多 · 幻想 · 看不清","too many options · fantasy · confusion"],"cups_08":["离开 · 放下 · 去找更重要的","walking away · letting go · seeking more"],"cups_09":["心满意足 · 愿望成真 · 享受","contentment · wish fulfilled · satisfaction"],"cups_10":["家庭幸福 · 圆满 · 情感安定","family happiness · harmony · fulfilment"],"cups_11":["敏感 · 好奇 · 情感的消息","sensitivity · curiosity · a tender message"],"cups_12":["浪漫 · 邀请 · 追随内心","romance · an offer · following the heart"],"cups_13":["体贴 · 共情 · 直觉","compassion · empathy · intuition"],"cups_14":["情绪稳定 · 包容 · 成熟","emotional balance · tolerance · maturity"],"swords_01":["清晰 · 真相 · 决断","clarity · truth · breakthrough"],"swords_02":["僵持 · 回避 · 难以抉择","stalemate · avoidance · hard choice"],"swords_03":["心碎 · 伤痛 · 难过","heartbreak · grief · painful truth"],"swords_04":["休息 · 恢复 · 暂停","rest · recovery · pause"],"swords_05":["赢了也输 · 冲突 · 不欢而散","hollow victory · conflict · hard feelings"],"swords_06":["离开困境 · 过渡 · 慢慢好转","moving on · transition · calmer waters"],"swords_07":["取巧 · 隐瞒 · 独自行动","cunning · secrecy · going it alone"],"swords_08":["受困 · 自我设限 · 无力感","feeling trapped · self-limitation · helplessness"],"swords_09":["焦虑 · 失眠 · 担忧","anxiety · sleepless nights · worry"],"swords_10":["跌到谷底 · 彻底结束 · 痛到尽头","rock bottom · painful ending · finality"],"swords_11":["警觉 · 好奇 · 观察","alertness · curiosity · watchfulness"],"swords_12":["冲动 · 直言 · 快速行动","haste · bluntness · charging ahead"],"swords_13":["清醒 · 独立 · 有话直说","clear-sighted · independent · honest"],"swords_14":["理性 · 权威 · 公正","intellect · authority · fairness"],"pentacles_01":["新的机会 · 踏实的起点 · 收入","new opportunity · solid start · prosperity"],"pentacles_02":["平衡 · 应变 · 两头兼顾","juggling · adaptability · balance"],"pentacles_03":["合作 · 手艺 · 被认可","teamwork · craft · recognition"],"pentacles_04":["守住 · 不安全感 · 抓得太紧","holding on · security · control"],"pentacles_05":["匮乏 · 困难 · 被冷落","hardship · lack · feeling left out"],"pentacles_06":["给予 · 接受 · 资源分配","giving · receiving · sharing resources"],"pentacles_07":["耐心 · 评估 · 等待收成","patience · assessment · waiting for harvest"],"pentacles_08":["专注 · 练习 · 打磨技能","diligence · practice · craftsmanship"],"pentacles_09":["独立 · 富足 · 享受成果","independence · comfort · enjoying the results"],"pentacles_10":["家业 · 长久的富足 · 传承","legacy · lasting wealth · family"],"pentacles_11":["学习 · 踏实 · 新的计划","study · diligence · a new plan"],"pentacles_12":["稳健 · 勤恳 · 慢但可靠","steady · hardworking · reliable"],"pentacles_13":["务实 · 照顾 · 安稳","practical · nurturing · security"],"pentacles_14":["富足 · 稳重 · 经营有成","wealth · stability · business success"]};
+  const kw = (c) => (KEYWORDS[c.identity.id] || ["", ""])[EN ? 1 : 0];
   function renderAtlas() {
-    const q = $("aSearch").value.trim().toLowerCase(), el = $("aElement").value, fc = $("aFacing").value, gz = $("aGaze").value;
+    const q = $("aSearch").value.trim().toLowerCase(), st = $("aSuit").value;
     const list = CARDS.filter((c) => {
       const g = c.dim2_visual_clairvoyant.spatial_geometry;
-      if (el && c.dim1_esoteric.element_primary !== el) return false;
-      if (fc && g.body_facing !== fc) return false;
-      if (gz && g.primary_gaze_direction !== gz) return false;
+      if (st && (c.identity.suit || "major") !== st) return false;
       if (!q) return true;
-      const hay = [c.identity.name_en, c.identity.name_zh, c.identity.id, c.dim1_esoteric.book_t_title_en, c.dim1_esoteric.book_t_title_zh, c.dim1_esoteric.astrology.zodiac || "",
+      const hay = [c.identity.name_en, c.identity.name_zh, c.identity.id, (KEYWORDS[c.identity.id] || []).join(" "), c.dim1_esoteric.book_t_title_en, c.dim1_esoteric.book_t_title_zh, c.dim1_esoteric.astrology.zodiac || "",
         (c.dim2_visual_clairvoyant.iconography || []).map((o) => o.object_en + " " + o.object_zh).join(" ")].join(" ").toLowerCase();
       return hay.indexOf(q) >= 0;
     });
     $("aCount").textContent = T.atlasCount(list.length);
     $("grid").innerHTML = list.map((c) => {
       const g = c.dim2_visual_clairvoyant.spatial_geometry;
-      return `<div class="acard" data-id="${c.identity.id}"><img loading="lazy" src="${img(c)}" alt="${esc(c.identity.name_en)}"><div class="n">${esc(cname(c))}</div><div class="g">${T.facing[g.body_facing] || g.body_facing}</div></div>`;
+      return `<div class="acard" data-id="${c.identity.id}"><img loading="lazy" src="${img(c)}" alt="${esc(c.identity.name_en)}"><div class="n">${esc(cname(c))}</div><div class="g">${esc(kw(c))}</div></div>`;
     }).join("");
   }
   function openCard(id) {
     const c = BY_ID[id], g = c.dim2_visual_clairvoyant.spatial_geometry, d3 = c.dim3_interpretation;
     $("modalBody").innerHTML = `<div class="modal-top"><img src="${img(c)}" alt="${esc(c.identity.name_en)}"><div>
       <h2 style="margin:0">${esc(cname(c))}</h2><div class="muted">${esc(tx(d3, "core_archetype"))}</div>
-      <div class="tagrow"><span class="tag-s">${c.dim1_esoteric.element_primary}</span><span class="tag-s">${T.facing[g.body_facing] || g.body_facing}</span><span class="tag-s">${T.gaze[g.primary_gaze_direction] || g.primary_gaze_direction}</span></div></div></div><div class="inner" style="padding:0">${cardDetail(c)}</div>`;
+      <div class="tagrow">${kw(c).split(" · ").map((k) => `<span class="tag-s">${esc(k)}</span>`).join("")}</div></div></div><div class="inner" style="padding:0">${cardDetail(c)}</div>`;
     $("modalBg").classList.remove("hidden");
   }
 
@@ -908,7 +909,7 @@
     $("btnManualGo").onclick = manualRead;
     $("deck").addEventListener("click", onPick);
     $("deck").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(e); } });
-    ["aSearch", "aElement", "aFacing", "aGaze"].forEach((id) => $(id).addEventListener("input", renderAtlas));
+    ["aSearch", "aSuit"].forEach((id) => $(id).addEventListener("input", renderAtlas));
     $("grid").addEventListener("click", (e) => { const a = e.target.closest(".acard"); if (a) openCard(a.dataset.id); });
     $("modalClose").onclick = () => $("modalBg").classList.add("hidden");
     $("modalBg").addEventListener("click", (e) => { if (e.target === $("modalBg")) $("modalBg").classList.add("hidden"); });
