@@ -8,6 +8,8 @@ Ask a chatbot to read a tarot card and it usually has only the card's name, so i
 
 **[Open the web page and draw now](https://gloriaowowo.github.io/esoteric-tarot-3d/)** · [简体中文](README_ZH.md)
 
+**Closed beta**: the web page can also give an AI reading that uses your own situation. Message me for a beta code.
+
 ![Esoteric Tarot 3D](assets/social_preview.png)
 
 </div>

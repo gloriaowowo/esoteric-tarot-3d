@@ -8,6 +8,8 @@ AI 解塔罗，以前只拿到一个牌名，凭记忆硬讲，经常把画说�
 
 **[打开网页，马上抽牌](https://gloriaowowo.github.io/esoteric-tarot-3d/zh/)** · [English](README.md)
 
+**内测中**：网页里可以直接看 AI 结合你的情况讲的版本。私信我拿内测码。
+
 ![Esoteric Tarot 3D](assets/social_preview.png)
 
 </div>
