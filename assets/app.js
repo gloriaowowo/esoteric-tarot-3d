@@ -137,6 +137,30 @@
           front: "Which way this goes depends mostly on what you do next. The next step will come late, so there is no need to decide yet.",
           none: "The next step will come later than you want. Do not rush it.",
         },
+        decideGo: {
+          toward: "This leans toward going ahead.",
+          back: "This leans toward going ahead, once you have dealt with what is in front of you.",
+          front: "The cards do not choose for you. If you do take this step, the way ahead is open.",
+          none: "The way ahead is open, so this leans toward going ahead.",
+        },
+        otherGo: {
+          toward: "As things stand, this moves forward.",
+          back: "What is in front of you needs dealing with first. After that, this moves forward.",
+          front: "The way ahead is open, and whether you take it depends mostly on what you do next.",
+          none: "As things stand, this has forward momentum.",
+        },
+        decideHard: {
+          toward: "You want to move, but the next step is a hard one. Weigh the cost before you decide.",
+          back: "What is in front of you is unfinished, and the next step is a hard one too. Weigh the cost before you decide.",
+          front: "The cards do not choose for you. If you do take this step, weigh the cost first.",
+          none: "The next step is a hard one. Weigh the cost before you decide.",
+        },
+        otherHard: {
+          toward: "You want to move forward, but the stretch ahead is a hard one.",
+          back: "What is in front of you is unfinished, and the stretch ahead is a hard one too.",
+          front: "The stretch ahead is a hard one, and which way it goes depends mostly on what you do next.",
+          none: "The stretch ahead is a hard one. Steady yourself first.",
+        },
         ahead: "What you are likely to meet:",
         watch: "What to watch for:",
       },
@@ -350,6 +374,30 @@
           front: "接下来往哪边走，主要看你自己怎么做。下一步会来得晚一些，不用急着定。",
           none: "下一步会来得晚一些，先别急。",
         },
+        decideGo: {
+          toward: "偏向可以去做。",
+          back: "偏向可以去做，只是眼前没处理完的事要先处理掉。",
+          front: "牌没有替你选。真要走这一步的话，前面的路是通的。",
+          none: "前面的路是通的，偏向可以去做。",
+        },
+        otherGo: {
+          toward: "照现在这样走，这件事会往前推进。",
+          back: "眼前还有事要先处理，处理完之后这件事会往前走。",
+          front: "前面的路是通的，能不能接住这个机会主要看你自己怎么做。",
+          none: "照现在这样走，这件事有往前走的势头。",
+        },
+        decideHard: {
+          toward: "你自己想往前走，只是下一步不轻松，先想清楚代价再定。",
+          back: "眼前还有事没处理完，下一步也不轻松，先想清楚代价再定。",
+          front: "牌没有替你选。真要走这一步的话，先想清楚代价。",
+          none: "下一步不轻松，先想清楚代价再定。",
+        },
+        otherHard: {
+          toward: "你这边想往前走，只是前面这一段不好走。",
+          back: "眼前的事还没处理完，前面这一段也不好走。",
+          front: "接下来这一段不轻松，往哪边走主要看你自己怎么做。",
+          none: "接下来这一段不轻松，先稳住。",
+        },
         ahead: "接下来会遇到的：",
         watch: "要留意的是：",
       },
@@ -527,6 +575,21 @@
   /* ---------- the guided session: one card at a time, with a check-in after each ---------- */
   let S = null;
   const HEAVY = ["major_13", "major_15", "major_16", "swords_03", "swords_08", "swords_09", "swords_10", "cups_05", "pentacles_05", "wands_10"];
+  /* what the third card, upright, says about the way ahead; the forecast wording must not run against it.
+     Checked against upright_core; AHEAD_TOPIC holds the cards whose love / work text points another way. */
+  const AHEAD_GO = ["major_00", "major_01", "major_03", "major_07", "major_10", "major_17", "major_19", "major_21", "wands_01", "wands_03", "wands_04", "wands_06", "wands_08", "wands_11", "wands_12", "wands_13", "wands_14", "cups_01", "cups_02", "cups_03", "cups_09", "cups_10", "cups_11", "cups_12", "swords_01", "swords_06", "swords_12", "pentacles_01", "pentacles_03", "pentacles_06", "pentacles_09", "pentacles_10", "pentacles_14"];
+  const AHEAD_HOLD = ["major_02", "major_09", "major_12", "major_14", "cups_04", "cups_07", "swords_02", "swords_04", "pentacles_04", "pentacles_07"];
+  const AHEAD_HARD = ["major_13", "major_15", "major_16", "major_18", "wands_05", "wands_09", "wands_10", "cups_05", "cups_08", "swords_03", "swords_05", "swords_08", "swords_09", "swords_10", "pentacles_05"];
+  const AHEAD_TOPIC = {
+    love: { Go: ["major_06", "major_08", "major_14", "major_20", "cups_13", "cups_14", "pentacles_13"], Late: ["pentacles_12"], Hard: ["swords_07"], "": ["swords_01", "swords_06", "pentacles_09"] },
+    work: { Hard: ["swords_07"], Go: ["major_04", "major_05", "major_11", "major_14", "major_20", "wands_02", "cups_06", "cups_13", "cups_14", "swords_11", "swords_13", "swords_14", "pentacles_08", "pentacles_11", "pentacles_12", "pentacles_13"] },
+  };
+  function aheadTone(item) {
+    if (item.reversed) return "Late";
+    const id = item.card.identity.id, ov = AHEAD_TOPIC[useTopic];
+    if (ov) for (const k of Object.keys(ov)) if (ov[k].indexOf(id) >= 0) return k;
+    return AHEAD_GO.indexOf(id) >= 0 ? "Go" : AHEAD_HOLD.indexOf(id) >= 0 ? "Late" : AHEAD_HARD.indexOf(id) >= 0 ? "Hard" : "";
+  }
   const LIGHT = ["major_17", "major_19", "major_21", "cups_01", "cups_03", "cups_09", "cups_10", "wands_04", "wands_06", "pentacles_10"];
   function reveal(spread) {
     lastSpread = spread;
@@ -642,7 +705,7 @@
     if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
     h += `<p class="kind">${esc(k)}</p>`;
     const late = spread[2].reversed;
-    const lean = T.lean[(kind === "decide" ? "decide" : "other") + (late ? "Late" : "")][stance(spread[1])];
+    const lean = T.lean[(kind === "decide" ? "decide" : "other") + aheadTone(spread[2])][stance(spread[1])];
     const ahead = firstSentence(answerText(spread[2], true, 2));
     h += `<div class="answer"><p class="lean" style="border-top:0;padding-top:0;margin-top:0"><strong>${T.leanLabel}</strong> ${esc(lean)}</p>`;
     if (ahead) h += `<p class="lean" style="border-top:0;padding-top:0"><strong>${late ? T.lean.watch : T.lean.ahead}</strong> ${esc(ahead)}</p>`;
@@ -727,9 +790,17 @@
     ["when", /什么时候|啥时候|何时|几时|多久|哪天|哪年|\bwhen\b|how long|how soon/],
     ["howmuch", /多少|几成|几斤|几公斤|多大程度|\bhow (much|many)\b/],
     ["why", /为什么|为啥|为何|怎么会|什么原因|\bwhy\b|how come/],
+    /* plain should-I wording wins even when the sentence ends in 怎么样 */
+    ["decide", /要不要|该不该|应不应该|值不值得|适不适合|可不可以|^should (i|we)\b|[,.;?!] ?(and |or |so |but )?should (i|we)\b/],
+    ["how", /该怎么|该如何|该怎样|应该怎么|我(要|能|可以)?怎么(办|做)|\b(what|how) should (i|we)\b/],
+    /* "how will it go / how are things" asks for an outlook */
+    ["open", /会怎么|会怎样|会如何|(^|[^该要能以])(怎么样|怎样|如何)[了呢啊呀吧]?\s*[？?。!！…]*$|\bhow (is|are|will|does|do) (my|this|the|our|things|it)\b.*\b(go|going|look|looking|turn out|develop|unfold|play out)\b/],
     ["how", /怎么办|怎么做|怎样|如何|怎么|\bhow (do|can|should|could|to)\b|what (should|can|do) i do/],
-    ["decide", /要不要|该不该|应不应该|应该|是否|值不值得|值得|可不可以|适不适合|适合|要.{0,8}吗|\bshould (i|we)\b|shall i|is it worth|do i (need|have) to|is it (time|right|wise)/],
-    ["will", /会不会|能不能|能否|有没有可能|有没有机会|会.{0,10}吗|能.{0,10}吗|吗\s*[？?]?\s*$|^(will|is|are|does|do|can|could|am|would)\b|\bwill (i|he|she|it|we|they|this|my)\b/],
+    /* 要…了吗 and 他/公司 要…吗 ask what will happen, not what to do */
+    ["will", /(^|[^不])要[^不，,]{0,8}了吗|^(他|她|它|他们|她们|对方|公司|老板|领导|前任|房价)[^，,]{0,6}要[^，,]{0,8}吗/],
+    /* 要…吗 counts as should-I only when 要 is the verb itself: 能要回来吗 / 想要…吗 / 重要吗 are not decisions */
+    ["decide", /应该|是否(应该|该|要|值得|可以|适合)|值得|适合|(去|做|换|辞|留|走|接|试|买|搬|考|分手|复合|表白|结婚|在一起|创业|跳槽|这样|现在)[^，,。？?]{0,10}(好不好|行不行)|(^|[^能会想重主只将快])要(?!是|求|紧).{0,8}吗|(^|[^活应])该(?!不会|得)[^，,。？?]{1,8}吗|\bshould (i|we)\b|shall i|is it worth|do i (need|have) to|is it (time|right|wise)|\bis (this|that|it|now) (the |a )?(right|best|good) (time|moment|idea|move|choice|decision|step)\b|\bis (this|that|it) (the |a )?(right|best) \w+( \w+)? for (me|us)\b/],
+    ["will", /会不会|能不能|能否|是否|有没有可能|有没有机会|会.{0,10}吗|能.{0,10}吗|吗\s*[？?]?\s*$|^(will|is|are|does|do|can|could|am|would)\b|\bwill (i|he|she|it|we|they|this|my)\b/],
     ["choice", /还是|或者|哪个|哪一个|选哪|二选一|\bor\b|\bwhich\b/],
   ];
   function qKind(q) {
@@ -740,8 +811,8 @@
   }
   const TOPIC_WORDS = {
     work: /工作|上班|跳槽|辞职|离职|裸辞|老板|领导|同事|面试|升职|加薪|创业|项目|公司|事业|职业|裁员|转行|读博|考研|学业|offer|\b(job|work|career|boss|manager|interview|promotion|quit|resign|startup|business|company|layoff|laid off|school|degree|salary)\b/g,
-    love: /感情|恋爱|喜欢|爱|他|她|男友|女友|男朋友|女朋友|老公|老婆|丈夫|妻子|前任|复合|分手|暧昧|曖昧|结婚|离婚|对象|相亲|表白|在一起|\b(relationship|love|boyfriend|girlfriend|husband|wife|ex|partner|dating|date|marriage|marry|divorce|breakup|break up|crush)\b/g,
-    self: /自己|焦虑|迷茫|状态|情绪|成长|内耗|自信|拖延|\b(myself|anxiety|anxious|lost|stuck|growth|confidence|burnout|burned out)\b/g,
+    love: /感情|恋爱|喜欢|爱|他|她|男友|女友|男朋友|女朋友|老公|老婆|丈夫|妻子|前任|复合|分手|暧昧|曖昧|结婚|离婚|对象|相亲|表白|在一起|脱单|单身|桃花|暗恋|\b(relationship|love|boyfriend|girlfriend|husband|wife|ex|partner|dating|date|marriage|marry|divorce|breakup|break up|crush)\b/g,
+    self: /自己|焦虑|迷茫|状态|情绪|成长|内耗|自信|拖延|提不起劲|没劲|没动力|没精神|\b(myself|anxiety|anxious|lost|stuck|growth|confidence|burnout|burned out|procrastinat\w*|motivation|unmotivated)\b/g,
   };
   function guessTopic(text) {
     const t = text.toLowerCase();
