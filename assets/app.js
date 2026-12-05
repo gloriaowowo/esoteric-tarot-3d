@@ -5,6 +5,8 @@
   "use strict";
   const LANG = window.APP_LANG === "zh" ? "zh" : "en";
   const BASE = window.APP_BASE || "./";
+  /* data files share the page's asset version, so a data fix reaches visitors with the next release instead of waiting on their browser cache */
+  const QV = ((document.currentScript && document.currentScript.src.split("?")[1]) || "").replace(/^/, "?").replace(/^\?$/, "");
   const EN = LANG === "en";
   /* closed beta: a relay that calls a model for testers who open the page with #beta=<passcode> */
   const RELAY = window.APP_AI_RELAY || (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8792/" : "");
@@ -99,9 +101,13 @@
         how: "This is a question about what to do, so the third card matters most.",
         when: "This is a question about timing, read here as an order of events: what has to shift first, and what comes after.",
         choice: "This is a question about choosing between options, read here as the state you are choosing from.",
+        howmuch: "This is a how-much question. Cards cannot give a number, so it is read here as: if things go on as they are, how much momentum does this have?",
         open: "It is read here in the order of the three cards.",
       },
       thirdParty: "Cards cannot tell what another person thinks. This reads your side: what you need to see about this.",
+      generalNote: "Your question falls outside love, work and yourself, so what follows uses each card's general meaning, and matching it to your matter is left to you. For a reading that speaks to your own situation, use the version at the bottom of the page.",
+      stepFrom: (n) => `(from the third card, ${n})`,
+      takeFrom: (n) => `(asked from the picture on the second card, ${n}; hold it up against the thing you asked about)`,
       sensitive: "Questions about health, pregnancy, court cases, death or lottery numbers are not for cards; please ask the right professional. Treat what follows only as a way to sort your thoughts.",
       crisis: "If you are in a very hard place or thinking about harming yourself, please reach out now to someone you trust or a local crisis line.",
       readAs: (t, auto) => `Read as a question about ${t.toLowerCase()}${auto ? " (guessed from what you wrote; you can change it in step 1)" : ""}.`,
@@ -308,9 +314,13 @@
         how: "这是一个问怎么做的问题，重点看第三张牌。",
         when: "这是一个问时间的问题，这里把它读成先后顺序：什么先松动，什么才会来。",
         choice: "这是一个做选择的问题，这里读的是你做选择时的状态。",
+        howmuch: "这是一个问「多少」的问题。牌给不出具体数字，这里把它读成：照现在这样走，这件事的势头怎么样。",
         open: "这里按三张牌的先后顺序来读。",
       },
       thirdParty: "别人心里怎么想，牌说不准。这里读你这一侧：关于这件事，你需要看清什么。",
+      generalNote: "你问的事不在感情、工作、自己这三类里，下面用的是每张牌通用的意思，和你这件事怎么对上，需要你自己对一下。想让解读直接对上你的情况，看最下面结合你情况的版本。",
+      stepFrom: (n) => `（来自第三张【${n}】）`,
+      takeFrom: (n) => `（照着第二张【${n}】的画面问的，拿它对照你问的这件事来想）`,
       sensitive: "健康、怀孕、官司、生死、彩票这类问题不适合用牌来答，请找对应的专业人士。下面的内容只当作整理心情的参考。",
       crisis: "如果你现在很难受，或者有伤害自己的念头，请马上联系你信任的人或当地的心理援助热线。",
       readAs: (t, auto) => `按「${t}」来读${auto ? "（从你写的内容里判断的，可以回第一步改）" : ""}。`,
@@ -628,6 +638,7 @@
     else if (SENS.test(all)) h += `<p class="warn">${T.sensitive}</p>`;
     let k = q ? T.askedLine(q) + " " + T.qKind[kind] : T.noQ;
     if (q && OTHER.test(q.toLowerCase()) && (kind === "will" || kind === "why" || kind === "when")) k += sp + T.thirdParty;
+    if (q && useTopic === "general") k += sp + T.generalNote;
     if (useTopic !== "general") k += sp + T.readAs(T.topics[useTopic], topicGuessed);
     h += `<p class="kind">${esc(k)}</p>`;
     const late = spread[2].reversed;
@@ -656,9 +667,9 @@
     const spread = S.spread;
     let h = `<h2>${T.sess.closeTitle}</h2><div class="answer">`;
     const step = tx(spread[2].card.dim3_interpretation, "next_step");
-    if (step) h += `<p class="step" style="margin-top:0"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)}</p>`;
+    if (step) h += `<p class="step" style="margin-top:0"><strong>${spread[2].reversed ? T.stepLabelRev : T.stepLabel}</strong> ${esc(step)} <span class="src">${esc(T.stepFrom(S.names[2]))}</span></p>`;
     const ask = tx(spread[1].card.dim3_interpretation, "reflection_question");
-    if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)}</p>`;
+    if (ask) h += `<p class="take"><strong>${T.takeLabel}</strong> ${esc(ask)} <span class="src">${esc(T.takeFrom(S.names[1]))}</span></p>`;
     h += `</div>`;
     h += `<p class="endline">${T.endLine}</p>`;
     say(h, null, "closing");
@@ -714,6 +725,7 @@
   /* ---------- reading the question ---------- */
   const Q_RULES = [
     ["when", /什么时候|啥时候|何时|几时|多久|哪天|哪年|\bwhen\b|how long|how soon/],
+    ["howmuch", /多少|几成|几斤|几公斤|多大程度|\bhow (much|many)\b/],
     ["why", /为什么|为啥|为何|怎么会|什么原因|\bwhy\b|how come/],
     ["how", /怎么办|怎么做|怎样|如何|怎么|\bhow (do|can|should|could|to)\b|what (should|can|do) i do/],
     ["decide", /要不要|该不该|应不应该|应该|是否|值不值得|值得|可不可以|适不适合|适合|要.{0,8}吗|\bshould (i|we)\b|shall i|is it worth|do i (need|have) to|is it (time|right|wise)/],
@@ -1055,9 +1067,9 @@
     $("status").textContent = T.loading;
     try {
       const [m, d, ic] = await Promise.all([
-        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json").then((r) => r.json()),
-        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/elemental_dignities_rules.json").then((r) => r.json()),
-        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/iching_64.json").then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/tarot_3d_master_78.json" + QV).then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/elemental_dignities_rules.json" + QV).then((r) => r.json()),
+        fetch(BASE + "skills/esoteric-tarot-3d/data/processed/iching_64.json" + QV).then((r) => r.json()),
       ]);
       CARDS = m.cards; DIGNITY = d; ICHING = ic;
       CARDS.forEach((c) => { BY_ID[c.identity.id] = c; });

@@ -210,3 +210,4 @@ button.primary.big{font-size:17px;padding:14px 28px}
 button.chip.ex{font:inherit;font-size:13px;padding:5px 12px;line-height:1.35;text-align:left}
 button.chip.ex:hover{color:var(--text);border-color:var(--gold)}
 button.linkbtn{background:none;border:0;padding:4px 2px;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.answer .src{color:var(--muted);font-size:13px;font-weight:400}
