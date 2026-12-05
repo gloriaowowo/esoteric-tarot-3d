@@ -202,3 +202,11 @@ button.primary.big{font-size:17px;padding:14px 28px}
 .flip.next+.slot-name+.slot-gaze{color:var(--gold);font-weight:650;font-size:13.5px}
 @keyframes glow{0%,100%{box-shadow:0 0 0 1px var(--gold),0 0 10px rgba(214,178,98,.35)}50%{box-shadow:0 0 0 2px var(--gold),0 0 26px rgba(214,178,98,.75)}}
 @media(prefers-reduced-motion:reduce){.flip.next .face.bk{animation:none;box-shadow:0 0 0 2px var(--gold),0 0 18px rgba(214,178,98,.6)}}
+
+/* example questions under the question box */
+.exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px}
+.exrow .hint{margin:0}
+.exrow .chips{gap:6px}
+button.chip.ex{font:inherit;font-size:13px;padding:5px 12px;line-height:1.35;text-align:left}
+button.chip.ex:hover{color:var(--text);border-color:var(--gold)}
+button.linkbtn{background:none;border:0;padding:4px 2px;color:var(--gold);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}

@@ -15,9 +15,9 @@
   <meta property="og:url" content="https://gloriaowowo.github.io/esoteric-tarot-3d/zh/" />
   <meta property="og:image" content="https://gloriaowowo.github.io/esoteric-tarot-3d/assets/social_preview.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="../assets/app.css?v=21" />
+  <link rel="stylesheet" href="../assets/app.css?v=23" />
   <script>window.APP_LANG="zh";window.APP_BASE="../";window.APP_AI_RELAY="https://tarot-beta.gloriaowowo.workers.dev/";</script>
-  <script src="../assets/app.js?v=21" defer></script>
+  <script src="../assets/app.js?v=23" defer></script>
 </head>
 <body>
   <header><div class="nav">
@@ -39,9 +39,10 @@
         <div class="panel">
           <div class="step-title">心里那件事是什么？</div>
           <label class="fld" for="question">想问什么？细节可以不说</label>
-          <input type="text" id="question" placeholder="例如：接下来三个月要不要换工作？" />
+          <input type="text" id="question" placeholder="例如：这段感情接下来会怎么走？" />
+          <div class="exrow"><span class="hint" id="exLabel"></span><div class="chips" id="exChips"></div><button type="button" class="linkbtn" id="exMore"></button></div>
           <label class="fld" for="background">想多说两句也行（可不填）</label>
-          <textarea id="background" placeholder="例如：在同一家公司待了五年，手上有个钱少一点但更感兴趣的机会。"></textarea>
+          <textarea id="background" placeholder="例如：在一起半年，最近对方回消息越来越慢。"></textarea>
           <p class="hint" id="bgNote">这段话会带进最后一步「复制给我的 AI」，让你的 AI 结合你的情况来讲。网页上的解读只看牌和你问的是哪类问题。</p>
           <p class="hint" id="privacyNote">你写的内容只留在你自己的浏览器里，不会上传，也不会保存，我看不到。</p>
           <label class="fld">这件事关于什么？</label>

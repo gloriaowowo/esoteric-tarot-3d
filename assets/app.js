@@ -17,6 +17,23 @@
       loadFail: "Could not load the card data. If you opened this file directly, run `python3 -m http.server 8000` in the repo folder and visit http://localhost:8000",
       roles: ["What led here", "Where you are now", "The next step"],
       roleInline: ["what led here", "where you are now", "the next step"],
+      eg: "e.g. ",
+      exLabel: "Not sure how to ask? Tap one to try:",
+      exMore: "Show others",
+      examples: [
+        ["Where is this relationship heading?", "Together for six months; lately the replies come slower."],
+        ["Should I reach out to them first?", "We argued last month and neither of us has spoken since."],
+        ["How do they really feel about me?", "Three months of talking and still no word on what we are."],
+        ["When will I meet the right person?", "Single for two years, and everyone keeps asking."],
+        ["Is there still a chance with my ex?", "Six months apart, then a message from them last week."],
+        ["Should I take on this new project?", "My plate is already full, but a chance like this is rare."],
+        ["How can I ease things with my manager?", "I pushed back in a meeting and it has been tense since."],
+        ["A coworker keeps handing me their work. What should I do?", "I find it hard to say no, and I have stayed late several times this month."],
+        ["Why have I felt so flat lately?", "I sleep enough, but I wake up tired every day."],
+        ["Where should I put my energy in the next three months?", "Too many things I want to do, and none of them finished."],
+        ["How do I bring this up with my family?", "I have thought about it for a long time, and I fear it turns into a fight."],
+        ["Should I keep this friendship going?", "Ten years in, and for the last two every meetup has felt off."],
+      ],
       topics: { general: "Anything", love: "Love", work: "Work", self: "Myself" },
       topicLead: { love: "In love:", work: "At work:", self: "For you:" },
       reversed: "reversed",
@@ -209,6 +226,23 @@
       loadFail: "牌面数据加载失败。如果你是直接双击打开文件，请在仓库目录运行 `python3 -m http.server 8000` 后访问 http://localhost:8000",
       roles: ["怎么走到这里", "现在的处境", "下一步"],
       roleInline: ["过去的成因", "现在的处境", "下一步"],
+      eg: "例如：",
+      exLabel: "不知道怎么问？点一个试试：",
+      exMore: "换一批",
+      examples: [
+        ["这段感情接下来会怎么走？", "在一起半年，最近对方回消息越来越慢。"],
+        ["我该不该主动联系 TA？", "上个月吵了一架，之后谁都没先开口。"],
+        ["TA 对我到底是什么想法？", "聊了三个月，一直没说清楚是什么关系。"],
+        ["我什么时候会遇到合适的人？", "单身两年，身边的人都在催。"],
+        ["我和前任还有可能吗？", "分开半年，上周对方突然发来消息。"],
+        ["要不要接下这个新项目？", "手上的事已经很满，但这样的机会不常有。"],
+        ["我和领导的关系怎么才能缓和？", "上次开会顶了一句，之后气氛一直很僵。"],
+        ["同事总把活推给我，我该怎么办？", "我不太会拒绝，这个月已经加了好几次班。"],
+        ["我最近为什么总是提不起劲？", "睡得不少，但每天醒来都觉得累。"],
+        ["接下来三个月我该把心思放在哪？", "想做的事太多，哪件都没做完。"],
+        ["我该怎么跟家里说这件事？", "已经想了很久，一开口就怕吵起来。"],
+        ["这段友情还要不要维持？", "认识十年，这两年每次见面都不太舒服。"],
+      ],
       topics: { general: "都可以", love: "感情", work: "工作", self: "自己" },
       topicLead: { love: "放到感情里：", work: "放到工作里：", self: "对你自己：" },
       reversed: "逆位",
@@ -1052,6 +1086,31 @@
     $("btnEditQ").onclick = () => setStep("ask");
     $("btnRedraw").onclick = () => setStep("draw");
     window.addEventListener("popstate", (e) => setStep((e.state && e.state.step) || "ask", false));
+    /* example questions: three random ones to tap, a fourth as the grey placeholder; "show others" never repeats the current set */
+    let exShown = [];
+    const drawExamples = () => {
+      const pool = T.examples.map((_, i) => i).filter((i) => !exShown.includes(i));
+      for (let i = pool.length - 1; i > 0; i--) { const j = rnd(i + 1); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+      exShown = pool.slice(0, 3);
+      const ph = T.examples[pool[3]];
+      $("question").placeholder = T.eg + ph[0];
+      $("background").placeholder = T.eg + ph[1];
+      $("exChips").innerHTML = exShown.map((i) => `<button type="button" class="chip ex" data-ex="${i}">${esc(T.examples[i][0])}</button>`).join("");
+    };
+    $("exLabel").textContent = T.exLabel;
+    $("exMore").textContent = T.exMore;
+    $("exMore").onclick = drawExamples;
+    $("exChips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-ex]");
+      if (!b) return;
+      const pair = T.examples[+b.dataset.ex];
+      $("question").value = pair[0];
+      $("background").placeholder = T.eg + pair[1];
+      $("exChips").querySelectorAll(".chip").forEach((x) => x.classList.toggle("on", x === b));
+      refreshSession();
+    });
+    $("question").addEventListener("input", () => $("exChips").querySelectorAll(".chip.on").forEach((x) => { if (x.textContent !== $("question").value) x.classList.remove("on"); }));
+    drawExamples();
     history.replaceState({ step: "ask" }, "");
     $("btnAuto").onclick = () => { markWay("btnAuto"); $("manualBox").classList.add("hidden"); drawForMe(); };
     $("btnExample").onclick = () => { markWay("btnExample"); $("manualBox").classList.add("hidden"); example(); };
